@@ -3,7 +3,10 @@ export const site = {
   name: 'Chithii',
   domain: 'chithii.com',
   url: 'https://chithii.com',
-  appUrl: 'https://app.chithii.com/login',
+  // Sign in: every customer signs in on their own address; this page finds it (Google, or by email).
+  appUrl: 'https://signup.chithii.com/signin',
+  // Self sign-up: a free account in a minute (Google, or email + a code).
+  signupUrl: 'https://signup.chithii.com',
   tagline: 'Every conversation. Every team. Every channel. One place.',
   description:
     'Chithii brings WhatsApp, Messenger, Instagram, Telegram and website chat into one inbox, answered by your team and AI together, with routing, SLAs, reports and commerce built in.',
