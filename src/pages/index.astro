@@ -40,7 +40,7 @@ const faqs = [
   { q: 'Does it understand Bangla and Banglish?', a: 'Yes. Chithii is built in Dhaka and understands Bangla, English and romanised Bangla (Banglish) such as “bill kivabe generate korbo?” or “call koren”, and can reply in the customer’s language.' },
   { q: 'What kind of Instagram account do I need?', a: 'An Instagram professional account (business or creator) linked to a Facebook Page you manage. Personal accounts cannot be connected.' },
   { q: 'Can I take payments and book deliveries from a chat?', a: 'Yes. Send a bKash or SSLCOMMERZ payment link into your own merchant account, create the order, and book Steadfast, Pathao or RedX delivery, all from the conversation. Shopify and WooCommerce stores stay in sync.' },
-  { q: 'Where do I sign in?', a: `Sign in to your workspace at <a href="${site.appUrl}">app.chithii.com</a>. It works on desktop and mobile, and can be added to your phone’s home screen.` },
+  { q: 'How do I start, and where do I sign in?', a: `Create a free account at <a href="${site.signupUrl}">signup.chithii.com</a> with Google or your email: your workspace opens on its own address (for example yourshop.chithii.com), which we also email you. To come back, use <a href="${site.appUrl}">Sign in</a>. It works on desktop and mobile, and can be added to your phone’s home screen.` },
   { q: 'How much does Chithii cost?', a: `There is a free plan for one person. Paid plans start at ${money('bdt', starter.price!.bdt.monthly)} (${money('usd', starter.price!.usd.monthly)}) a month, with AI included and no charge per AI reply, and each can be tried free for ${trialDays} days. <a href="/pricing">See all plans and prices</a>.` },
 ];
 
@@ -76,8 +76,8 @@ const faqSchema = {
           reports and payments built in.
         </p>
         <div class="mt-9 flex flex-wrap justify-center gap-3">
-          <a href="/contact" class="btn btn-light">Book a demo</a>
-          <a href="/features" class="btn btn-ghost-dark">Explore every feature <Icon name="arrow" size={18} /></a>
+          <a href={site.signupUrl} class="btn btn-light">Start free</a>
+          <a href="/contact" class="btn btn-ghost-dark">Book a demo</a>
         </div>
         <ul class="mt-10 flex flex-wrap justify-center gap-2" aria-label="Supported channels">
           {

@@ -215,7 +215,7 @@ const faqSchema = {
                     </div>
                   )}
 
-                  <a href={mail(plan.cta.subject)} class:list={['btn mt-4 w-full', plan.popular ? 'btn-primary' : free ? 'btn-secondary' : 'btn-primary']}>
+                  <a href={free ? site.signupUrl : mail(plan.cta.subject)} class:list={['btn mt-4 w-full', plan.popular ? 'btn-primary' : free ? 'btn-secondary' : 'btn-primary']}>
                     {plan.cta.label}
                   </a>
 
