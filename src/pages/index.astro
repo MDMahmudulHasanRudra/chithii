@@ -4,6 +4,8 @@ import InboxMock from '../components/InboxMock.astro';
 import Icon from '../components/Icon.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
+import LaunchBanner from '../components/LaunchBanner.astro';
+import LaunchPopup from '../components/LaunchPopup.astro';
 import { site } from '../config/site';
 import { featureGroups, totalFeatures, totalReports } from '../data/features';
 import { isFree, money, plans, trialDays } from '../data/pricing';
@@ -58,6 +60,9 @@ const faqSchema = {
 ---
 
 <Base jsonLd={[faqSchema]}>
+  <!-- Grand launch: countdown banner, then the popup (public/js/launch.js) -->
+  <LaunchBanner />
+
   <!-- Hero -->
   <section class="relative overflow-hidden bg-tide-deep text-tide-text">
     <div class="pointer-events-none absolute -top-40 -right-40 size-[44rem] rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
@@ -424,4 +429,7 @@ const faqSchema = {
   </section>
 
   <CTA />
+
+  <LaunchPopup />
+  <script is:inline src="/js/launch.js" defer></script>
 </Base>

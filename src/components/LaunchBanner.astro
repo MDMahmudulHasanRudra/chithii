@@ -1,0 +1,53 @@
+---
+// Homepage announcement bar: a live countdown to the grand launch, then "We're open" from the launch moment.
+// public/js/launch.js runs the clock and switches the text (html.launch-open). Without JavaScript the bar
+// still says when Chithii launches.
+import { site } from '../config/site';
+
+const units = [
+  { key: 'd', label: 'days' },
+  { key: 'h', label: 'hrs' },
+  { key: 'm', label: 'min' },
+  { key: 's', label: 'sec' },
+];
+---
+
+<section aria-label="Grand launch" class="launch-banner relative overflow-hidden bg-tide-night text-tide-text" data-launch-at={site.launch.at}>
+  <div class="bg-brand-gradient absolute inset-x-0 top-0 h-[2px]" aria-hidden="true"></div>
+  <div class="container-site flex flex-col items-center gap-3 py-3.5 text-center sm:flex-row sm:justify-center sm:gap-5 sm:text-left">
+    <p class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[0.95rem]">
+      <span class="launch-pill inline-flex items-center gap-1.5 rounded-full border border-tide-line bg-tide-surface px-2.5 py-0.5 text-xs font-semibold tracking-wide text-white uppercase">
+        <span class="launch-dot size-1.5 rounded-full bg-accent-bright" aria-hidden="true"></span>
+        <span class="[.launch-open_&]:hidden">Coming soon</span>
+        <span class="hidden [.launch-open_&]:inline">Now open</span>
+      </span>
+      <span class="[.launch-open_&]:hidden">
+        Chithii launches on <strong class="font-semibold text-white">{site.launch.label}</strong>
+      </span>
+      <span class="hidden [.launch-open_&]:inline">
+        <strong class="font-semibold text-white">We’re open!</strong> Celebrate the grand opening of Chithii.
+      </span>
+    </p>
+
+    <div class="flex items-center gap-3">
+    <div role="timer" aria-label={`Time until the launch on ${site.launch.label}`} class="hidden items-center gap-1 sm:gap-1.5 [.js-launch:not(.launch-open)_&]:flex">
+      {
+        units.map((u, i) => (
+          <>
+            {i > 0 && <span class="text-tide-muted" aria-hidden="true">:</span>}
+            <span class="inline-flex min-w-[2.6rem] flex-col items-center rounded-lg border border-tide-line bg-tide-surface px-1.5 py-1 leading-none sm:min-w-[3.1rem] sm:px-2">
+              <span class="launch-digit font-semibold text-white tabular-nums" data-unit={u.key}>00</span>
+              <span class="mt-1 text-[0.65rem] tracking-wide text-tide-muted uppercase">{u.label}</span>
+            </span>
+          </>
+        ))
+      }
+    </div>
+
+    <a href={site.signupUrl} class="btn btn-light min-h-10 shrink-0 px-4 py-1.5 text-sm">
+      <span class="[.launch-open_&]:hidden"><span class="sm:hidden">Join</span><span class="hidden sm:inline">Get early access</span></span>
+      <span class="hidden [.launch-open_&]:inline">Start free now</span>
+    </a>
+    </div>
+  </div>
+</section>

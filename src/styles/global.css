@@ -155,6 +155,213 @@
   }
 }
 
+/* ---- Grand launch: banner and popup (src/components/Launch*.astro, public/js/launch.js) ---------------- */
+:root {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* The popup: a native <dialog>, centred, sized for phones, scrolling inside itself if the screen is short. */
+.launch-dialog {
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transition:
+    opacity 320ms var(--ease-out-strong),
+    transform 320ms var(--ease-out-strong),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+.launch-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .launch-dialog[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+.launch-dialog::backdrop {
+  background: rgb(4 6 48 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 320ms var(--ease-out-strong),
+    backdrop-filter 320ms var(--ease-out-strong),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+.launch-dialog[open]::backdrop {
+  background: rgb(4 6 48 / 0.62);
+  backdrop-filter: blur(4px);
+}
+@starting-style {
+  .launch-dialog[open]::backdrop {
+    background: rgb(4 6 48 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+/* The page behind does not scroll while the popup is open. */
+html:has(.launch-dialog[open]) {
+  overflow: hidden;
+}
+
+.launch-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  color: var(--color-tide-text);
+  background: rgb(255 255 255 / 0.06);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.launch-close:hover {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+
+/* Decoration: two soft glows in the logo colours and a faint field of stars. */
+.launch-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+}
+.launch-glow-a {
+  width: 22rem;
+  height: 22rem;
+  top: -9rem;
+  right: -7rem;
+  background: rgb(67 24 255 / 0.45);
+}
+.launch-glow-b {
+  width: 18rem;
+  height: 18rem;
+  bottom: -9rem;
+  left: -6rem;
+  background: rgb(245 3 104 / 0.28);
+}
+.launch-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 38%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 81% 66%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 20%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 90%, #fff 50%, transparent 51%);
+}
+
+/* A gentle pulse on the "coming soon / now open" dot. */
+.launch-dot {
+  box-shadow: 0 0 0 0 rgb(24 198 255 / 0.6);
+  animation: launch-pulse 2.4s ease-out infinite;
+}
+@keyframes launch-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(24 198 255 / 0.55); }
+  70%, 100% { box-shadow: 0 0 0 7px rgb(24 198 255 / 0); }
+}
+
+/* A number in the countdown settles into place when it changes (launch.js adds .tick). */
+.launch-digit.tick {
+  animation: launch-tick 240ms var(--ease-out-strong);
+}
+@keyframes launch-tick {
+  from { opacity: 0.25; transform: translateY(-35%); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Confetti in the logo colours, only once Chithii is open. Positions and timing vary by piece. */
+.launch-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+.launch-open .launch-confetti { display: block; }
+.launch-confetti span {
+  position: absolute;
+  top: -12%;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  background: #fca601;
+  animation: launch-fall 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 3 both;
+}
+.launch-confetti span:nth-child(5n + 1) { background: #4318ff; }
+.launch-confetti span:nth-child(5n + 2) { background: #f50368; }
+.launch-confetti span:nth-child(5n + 3) { background: #18c6ff; width: 6px; height: 6px; border-radius: 9999px; }
+.launch-confetti span:nth-child(5n + 4) { background: #9f03fb; }
+.launch-confetti span:nth-child(3n) { animation-duration: 3.4s; }
+.launch-confetti span:nth-child(4n) { animation-duration: 2.4s; }
+.launch-confetti span:nth-child(1) { left: 3%; animation-delay: 0s; }
+.launch-confetti span:nth-child(2) { left: 10%; animation-delay: 0.6s; }
+.launch-confetti span:nth-child(3) { left: 16%; animation-delay: 0.2s; }
+.launch-confetti span:nth-child(4) { left: 22%; animation-delay: 1.1s; }
+.launch-confetti span:nth-child(5) { left: 27%; animation-delay: 0.4s; }
+.launch-confetti span:nth-child(6) { left: 33%; animation-delay: 0.9s; }
+.launch-confetti span:nth-child(7) { left: 38%; animation-delay: 0.1s; }
+.launch-confetti span:nth-child(8) { left: 43%; animation-delay: 1.3s; }
+.launch-confetti span:nth-child(9) { left: 48%; animation-delay: 0.5s; }
+.launch-confetti span:nth-child(10) { left: 53%; animation-delay: 0.8s; }
+.launch-confetti span:nth-child(11) { left: 58%; animation-delay: 0.3s; }
+.launch-confetti span:nth-child(12) { left: 63%; animation-delay: 1.2s; }
+.launch-confetti span:nth-child(13) { left: 68%; animation-delay: 0.7s; }
+.launch-confetti span:nth-child(14) { left: 73%; animation-delay: 0s; }
+.launch-confetti span:nth-child(15) { left: 78%; animation-delay: 1s; }
+.launch-confetti span:nth-child(16) { left: 83%; animation-delay: 0.45s; }
+.launch-confetti span:nth-child(17) { left: 88%; animation-delay: 0.25s; }
+.launch-confetti span:nth-child(18) { left: 93%; animation-delay: 1.15s; }
+.launch-confetti span:nth-child(19) { left: 97%; animation-delay: 0.65s; }
+.launch-confetti span:nth-child(20) { left: 7%; animation-delay: 1.4s; }
+.launch-confetti span:nth-child(21) { left: 19%; animation-delay: 1.6s; }
+.launch-confetti span:nth-child(22) { left: 31%; animation-delay: 1.8s; }
+.launch-confetti span:nth-child(23) { left: 46%; animation-delay: 1.5s; }
+.launch-confetti span:nth-child(24) { left: 56%; animation-delay: 1.9s; }
+.launch-confetti span:nth-child(25) { left: 66%; animation-delay: 1.7s; }
+.launch-confetti span:nth-child(26) { left: 76%; animation-delay: 2s; }
+.launch-confetti span:nth-child(27) { left: 86%; animation-delay: 1.55s; }
+.launch-confetti span:nth-child(28) { left: 95%; animation-delay: 1.85s; }
+@keyframes launch-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  10% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(24px, 640px, 0) rotate(560deg); }
+}
+
+/* Less motion when the visitor asks for it: no movement, no confetti, a plain fade for the popup. */
+@media (prefers-reduced-motion: reduce) {
+  .launch-dialog,
+  .launch-dialog[open] {
+    transform: none;
+    transition: opacity 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete;
+  }
+  @starting-style {
+    .launch-dialog[open] { transform: none; }
+  }
+  .launch-dot,
+  .launch-digit.tick { animation: none; }
+  .launch-open .launch-confetti { display: none; }
+}
+
 @media print {
   .no-print { display: none !important; }
 }

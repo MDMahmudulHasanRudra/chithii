@@ -1,0 +1,84 @@
+---
+// Grand-launch popup on the homepage: a native <dialog> (focus moves in, Esc closes, focus returns to where it
+// was). public/js/launch.js opens it once a day before the launch, once more when Chithii opens, and runs the
+// countdown. Before the launch it counts down; from the launch moment it celebrates the grand opening.
+import { site } from '../config/site';
+
+const tiles = [
+  { key: 'd', label: 'Days' },
+  { key: 'h', label: 'Hours' },
+  { key: 'm', label: 'Minutes' },
+  { key: 's', label: 'Seconds' },
+];
+---
+
+<dialog id="launch-dialog" class="launch-dialog" aria-labelledby="launch-title" aria-describedby="launch-desc" data-launch-at={site.launch.at}>
+  <div class="launch-card relative overflow-hidden rounded-[1.75rem] bg-tide-deep text-tide-text shadow-[var(--shadow-float)]">
+    <!-- Decoration -->
+    <div class="bg-brand-gradient absolute inset-x-0 top-0 h-1" aria-hidden="true"></div>
+    <div class="launch-glow launch-glow-a" aria-hidden="true"></div>
+    <div class="launch-glow launch-glow-b" aria-hidden="true"></div>
+    <div class="launch-stars" aria-hidden="true"></div>
+    <div class="launch-confetti" aria-hidden="true">
+      {Array.from({ length: 28 }, () => <span></span>)}
+    </div>
+
+    <button type="button" class="launch-close" data-launch-close aria-label="Close">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+
+    <div class="relative px-6 pt-10 pb-7 text-center sm:px-10 sm:pt-12 sm:pb-9">
+      <img src="/brand/chithii-logo-light.webp" width="243" height="96" alt="Chithii" class="mx-auto h-12 w-auto sm:h-14" />
+
+      <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-tide-line bg-tide-surface/70 px-3.5 py-1 text-xs font-semibold tracking-[0.12em] text-white uppercase">
+        <span class="launch-dot size-1.5 rounded-full bg-accent-bright" aria-hidden="true"></span>
+        <span class="[.launch-open_&]:hidden">Grand launch</span>
+        <span class="hidden [.launch-open_&]:inline">Grand opening</span>
+      </p>
+
+      <h2 id="launch-title" tabindex="-1" class="mt-4 text-[2rem] leading-[1.1] font-semibold text-white outline-none sm:text-[2.6rem]">
+        <span class="[.launch-open_&]:hidden">We open on <span class="text-brand-gradient whitespace-nowrap">{site.launch.label}</span></span>
+        <span class="hidden [.launch-open_&]:inline">We’re open! <span class="text-brand-gradient">Grand opening</span></span>
+      </h2>
+
+      <p id="launch-desc" class="mx-auto mt-3 max-w-md text-[1.02rem] leading-relaxed text-tide-muted">
+        <span class="[.launch-open_&]:hidden">
+          Every customer conversation in one place: WhatsApp, Facebook, Instagram, Telegram and your website, answered by your team and AI
+          together. Be among the first to use it.
+        </span>
+        <span class="hidden [.launch-open_&]:inline">
+          Chithii is live. Bring WhatsApp, Facebook, Instagram, Telegram and your website chat into one inbox today, free to start.
+        </span>
+      </p>
+
+      <!-- Countdown (before the launch, with JavaScript) -->
+      <div role="timer" aria-label={`Time until the launch on ${site.launch.label}`} class="mt-7 hidden grid-cols-4 gap-2 sm:gap-3 [.js-launch:not(.launch-open)_&]:grid">
+        {
+          tiles.map((t) => (
+            <div class="launch-tile rounded-2xl border border-tide-line bg-tide-surface/80 px-1 py-3 sm:py-4">
+              <span class="launch-digit block text-[1.9rem] leading-none font-semibold text-white tabular-nums sm:text-[2.6rem]" data-unit={t.key}>
+                00
+              </span>
+              <span class="mt-2 block text-[0.62rem] font-medium tracking-[0.04em] text-tide-muted uppercase sm:text-xs sm:tracking-[0.12em]">{t.label}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-8 flex flex-col-reverse items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+        <button type="button" class="btn btn-ghost-dark" data-launch-close>
+          <span class="[.launch-open_&]:hidden">Maybe later</span>
+          <span class="hidden [.launch-open_&]:inline">Keep browsing</span>
+        </button>
+        <a href={site.signupUrl} class="btn btn-light">
+          <span class="[.launch-open_&]:hidden">Get early access</span>
+          <span class="hidden [.launch-open_&]:inline">Start free now</span>
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-tide-muted">
+        <span class="[.launch-open_&]:hidden">{site.launch.label}, 00:00 Bangladesh time.</span>
+        <span class="hidden [.launch-open_&]:inline">Free to start. No card needed.</span>
+      </p>
+    </div>
+  </div>
+</dialog>

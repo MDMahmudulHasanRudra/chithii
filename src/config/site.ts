@@ -15,6 +15,9 @@ export const site = {
     support: 'support@chithii.com',
     privacy: 'privacy@chithii.com',
   },
+  // Grand launch: 1 January 2027, 00:00 in Dhaka (UTC+6). Before it the homepage counts down; from it on,
+  // the banner and popup say Chithii is open (public/js/launch.js).
+  launch: { at: '2026-12-31T18:00:00Z', label: '1 January 2027' },
   founders: ['MD Mahmudul Hasan Rudra', 'Sifat A Rabbi'],
   location: 'Dhaka, Bangladesh',
   // Legal pages: effective date of the original policies and date of this revision.
