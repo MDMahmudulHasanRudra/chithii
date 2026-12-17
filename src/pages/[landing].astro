@@ -1,0 +1,12 @@
+---
+// English landing pages: /facebook-page-auto-reply, /whatsapp-business-api-bangladesh and the rest of landing.ts.
+import LandingPage from '../components/LandingPage.astro';
+import { landings } from '../data/landing';
+
+export function getStaticPaths() {
+  return landings.map((page) => ({ params: { landing: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+
+<LandingPage page={page} lang="en" />

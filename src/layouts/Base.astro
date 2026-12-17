@@ -8,8 +8,12 @@ interface Props {
   title?: string;
   description?: string;
   jsonLd?: Record<string, unknown>[];
+  /** Language of this page. Bangla pages live under /bn. */
+  lang?: 'en' | 'bn';
+  /** The same page in the other language, as a path ('/bn/pricing' or '/pricing'). Adds hreflang links. */
+  alternate?: string;
 }
-const { title, description = site.description, jsonLd = [] } = Astro.props;
+const { title, description = site.description, jsonLd = [], lang = 'en', alternate } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: WhatsApp, Messenger & Instagram inbox with AI`;
 // build.format is 'file', so at build time Astro.url.pathname is /pricing.html and /index.html. Cloudflare serves
 // and links those pages without .html (/pricing, /), so the canonical and og:url must drop it too: a canonical that
@@ -17,6 +21,17 @@ const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: WhatsApp, M
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
 const canonical = new URL(path || '/', site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
+// hreflang: each page names itself and its translation; the English page is the default for everyone else.
+const self = path || '/';
+const enPath = lang === 'en' ? self : alternate;
+const bnPath = lang === 'bn' ? self : alternate;
+const hreflang = alternate
+  ? [
+      { lang: 'en', href: new URL(enPath!, site.url).href },
+      { lang: 'bn', href: new URL(bnPath!, site.url).href },
+      { lang: 'x-default', href: new URL(enPath!, site.url).href },
+    ]
+  : [];
 
 const schema = [
   {
@@ -47,7 +62,7 @@ const schema = [
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -58,6 +73,7 @@ const schema = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {hreflang.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
     <meta name="theme-color" content="#060b4f" />
     <!-- Favicons on every page (all pages use this layout). ?v= makes browsers fetch a new icon. -->
     <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
@@ -76,7 +92,7 @@ const schema = [
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${site.name} — ${site.tagline}`} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={lang === 'bn' ? 'bn_BD' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />

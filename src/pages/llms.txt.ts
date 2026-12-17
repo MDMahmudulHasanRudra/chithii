@@ -4,6 +4,7 @@
 import type { APIRoute } from 'astro';
 import { site } from '../config/site';
 import { isFree, money, plans, trialDays, yearlyDiscount } from '../data/pricing';
+import { landings } from '../data/landing';
 
 const page = (path: string) => new URL(path, site.url).href;
 
@@ -15,6 +16,7 @@ export const GET: APIRoute = () => {
         ? `- ${p.name}: free, no time limit`
         : `- ${p.name}: ${money('bdt', p.price!.bdt.monthly)} a month in Bangladesh, ${money('usd', p.price!.usd.monthly)} a month elsewhere`,
     );
+  const useLines = landings.map((l) => `- ${l.nav.en}: ${page(`/${l.slug}`)} (Bangla: ${page(`/bn/${l.slug}`)})`);
 
   const body = `# ${site.name}
 
@@ -40,6 +42,14 @@ ${site.email.contact}
 - WhatsApp integration: ${page('/integrations/whatsapp')}
 - About: ${page('/about')}
 - AI transparency: ${page('/ai-transparency')}
+
+## Use cases
+${useLines.join('\n')}
+
+## In Bangla
+- Home: ${page('/bn')}
+- Features: ${page('/bn/features')}
+- Pricing: ${page('/bn/pricing')}
 `;
 
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

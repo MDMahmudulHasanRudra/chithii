@@ -1,0 +1,147 @@
+---
+// Bangla homepage: the short version of / for searchers in Bangladesh. Facts from features.ts and pricing.json.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { site } from '../../config/site';
+import { featureGroups } from '../../data/features';
+import { groupsBn } from '../../data/bn';
+import { landings } from '../../data/landing';
+import { isFree, money, plans, trialDays } from '../../data/pricing';
+
+const starter = plans.find((p) => p.price && !isFree(p))!;
+
+const steps = [
+  { title: 'চ্যানেল যুক্ত করুন', body: 'WhatsApp, ফেসবুক পেজ, ইনস্টাগ্রাম professional account, Telegram bot আর website chat যুক্ত করুন। কোন account যুক্ত হবে, আপনি ঠিক করেন।' },
+  { title: 'ব্যবসার তথ্য শেখান', body: 'উত্তর, নিয়ম আর পণ্যের তথ্য যোগ বা import করুন। আসল কথোপকথন থেকে Chithii আপনার টিমের লেখার ধরনও শেখে।' },
+  { title: 'AI কী করবে ঠিক করুন', body: 'AI শুধু খসড়া লিখবে নাকি নিজে উত্তর দেবে, কতটা নিশ্চিত হলে দেবে, ঠিক করুন। সীমা আর এক চাপে সব বন্ধের ব্যবস্থা আপনার হাতে।' },
+  { title: 'টিম হিসেবে সাপোর্ট চালান', body: 'কথোপকথন ঠিক মানুষের কাছে যায়, SLA অনুযায়ী সময় গোনা হয়, আর AI-র উত্তর দেওয়া ঠিক না হলে পুরো ইতিহাসসহ মানুষের কাছে যায়।' },
+];
+
+const faqs = [
+  { q: 'Chithii কোন কোন চ্যানেলে কাজ করে?', a: 'WhatsApp (অফিসিয়াল WhatsApp Business Platform দিয়ে), Facebook Messenger, Instagram Direct Message, Telegram আর আপনার ওয়েবসাইটের chat box। সব আসে এক shared inbox-এ।' },
+  { q: 'AI কি কেউ না দেখেই উত্তর দেয়?', a: 'শুধু আপনি সেভাবে সাজালে। AI টিমের অনুমোদনের জন্য খসড়া লিখতে পারে, অথবা যথেষ্ট নিশ্চিত হলে নিজে উত্তর দিতে পারে। আপনার ঠিক করা মাত্রার নিচে হলে কারণসহ মানুষের কাছে দেয়।' },
+  { q: 'বাংলা আর Banglish কি বোঝে?', a: 'হ্যাঁ। Chithii ঢাকায় তৈরি, আর বাংলা, ইংরেজি আর “bill kivabe generate korbo?” বা “call koren” ধরনের Banglish বোঝে, গ্রাহকের ভাষাতেই উত্তর দিতে পারে।' },
+  { q: 'চ্যাট থেকেই কি টাকা নেওয়া আর ডেলিভারি বুক করা যায়?', a: 'হ্যাঁ। নিজের merchant account-এ bKash বা SSLCOMMERZ পেমেন্ট লিংক পাঠান, অর্ডার তৈরি করুন, আর Steadfast, Pathao বা RedX ডেলিভারি বুক করুন, সব কথোপকথন থেকেই।' },
+  { q: 'কীভাবে শুরু করব?', a: `<a href="${site.signupUrl}">signup.chithii.com</a>-এ Google বা email দিয়ে বিনামূল্যে account খুলুন। আপনার workspace নিজের ঠিকানায় খোলে (যেমন yourshop.chithii.com), যেটা আমরা email-এও পাঠাই। ফিরে আসতে <a href="${site.appUrl}">Sign in</a> ব্যবহার করুন।` },
+  { q: 'Chithii-র দাম কত?', a: `একজনের জন্য Free প্ল্যান আছে। পেইড প্ল্যান মাসে ${money('bdt', starter.price!.bdt.monthly)} থেকে, AI অন্তর্ভুক্ত, প্রতি AI উত্তরে আলাদা চার্জ নেই, আর প্রতিটা ${trialDays} দিন বিনামূল্যে চালিয়ে দেখা যায়। <a href="/bn/pricing">সব প্ল্যান আর দাম দেখুন</a>।` },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'bn',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
+  },
+];
+---
+
+<Base
+  title="WhatsApp, Messenger আর Instagram-এর জন্য এক inbox, বাংলায় AI"
+  description="WhatsApp, Messenger, Instagram আর website chat-এর উত্তর দিন এক shared inbox থেকে। AI বাংলা, ইংরেজি আর Banglish-এ উত্তর দেয়। বিনামূল্যের প্ল্যান আছে।"
+  lang="bn"
+  alternate="/"
+  jsonLd={jsonLd}
+>
+  <section class="relative overflow-hidden bg-tide-deep text-tide-text">
+    <div class="pointer-events-none absolute -top-40 -right-40 size-[44rem] rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
+    <div class="container-site font-bangla relative pt-16 pb-20 sm:pt-24">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="inline-flex items-center gap-2 rounded-full border border-tide-line bg-tide-surface/60 px-3.5 py-1.5 text-sm font-medium">
+          <span class="size-1.5 rounded-full bg-accent-bright"></span>
+          কাস্টমার সাপোর্ট আর অপারেশন, ঢাকায় তৈরি
+        </p>
+        <h1 class="mt-6 text-[2.4rem] leading-tight font-semibold text-white sm:text-6xl">
+          গ্রাহকের সব কথোপকথন, <span class="text-brand-gradient">এক জায়গায়।</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-tide-muted sm:text-xl">
+          WhatsApp, Messenger, Instagram, Telegram আর আপনার website chat, উত্তর দেয় আপনার টিম আর AI একসাথে, সাথে routing, SLA, রিপোর্ট আর
+          পেমেন্ট।
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
+          <a href={site.signupUrl} class="btn btn-light">বিনামূল্যে শুরু করুন</a>
+          <a href="/contact" class="btn btn-ghost-dark">ডেমো বুক করুন</a>
+        </div>
+        <p class="mt-6 text-sm"><a href="/" hreflang="en" lang="en" class="text-tide-muted hover:text-white">Read in English</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section font-bangla bg-white">
+    <div class="container-site">
+      <div class="max-w-2xl">
+        <p class="eyebrow">পুরো প্ল্যাটফর্ম</p>
+        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">শুধু inbox নয়। সাপোর্ট টিমের যা যা লাগে, সব।</h2>
+      </div>
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          featureGroups.map((g) => (
+            <li class="card flex flex-col p-6">
+              <span class="flex size-10 items-center justify-center rounded-lg bg-accent-soft text-accent-ink">
+                <Icon name={g.icon} />
+              </span>
+              <p class="mt-4 text-sm font-semibold text-accent-ink">{groupsBn[g.id]?.eyebrow ?? g.eyebrow}</p>
+              <h3 class="mt-1 text-lg font-semibold">{groupsBn[g.id]?.title ?? g.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted">{groupsBn[g.id]?.intro ?? g.intro}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8"><a href="/bn/features">সব feature দেখুন</a></p>
+    </div>
+  </section>
+
+  <section class="section font-bangla bg-mist">
+    <div class="container-site">
+      <h2 class="text-3xl font-semibold sm:text-4xl">চার ধাপে চালু</h2>
+      <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map((s, i) => (
+            <li class="card p-6">
+              <span class="text-sm font-semibold text-accent-ink">ধাপ {i + 1}</span>
+              <h3 class="mt-2 text-lg font-semibold">{s.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted">{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section font-bangla bg-white">
+    <div class="container-site">
+      <h2 class="text-3xl font-semibold sm:text-4xl">আপনার ব্যবসার জন্য</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          landings.map((l) => (
+            <li>
+              <a href={`/bn/${l.slug}`} class="card flex h-full flex-col p-5 no-underline hover:border-accent">
+                <span class="flex items-center gap-2 font-semibold text-ink">
+                  <Icon name={l.icon} size={18} class="text-accent" />
+                  {l.nav.bn}
+                </span>
+                <span class="mt-2 text-[0.95rem] leading-relaxed text-muted">{l.bn.description}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section font-bangla bg-mist">
+    <div class="container-site grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <h2 class="text-3xl font-semibold sm:text-4xl">সাধারণ প্রশ্ন</h2>
+      <FAQ items={faqs} />
+    </div>
+  </section>
+
+  <CTA
+    title="নিজের কথোপকথন দিয়ে Chithii দেখুন"
+    body="আপনার টিম এখন কীভাবে গ্রাহকের মেসেজ সামলায় বলুন। আমরা আপনার চ্যানেল, তথ্য আর টিম দিয়ে সাজানো Chithii দেখাব।"
+    startLabel="বিনামূল্যে শুরু করুন"
+    demoLabel="ডেমো বুক করুন"
+  />
+</Base>

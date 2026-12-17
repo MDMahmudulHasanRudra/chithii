@@ -1,6 +1,14 @@
 ---
 import Logo from './Logo.astro';
 import { footerNav, site } from '../config/site';
+import { landingLinks } from '../data/landing';
+
+// The landing pages and the Bangla home go in their own column, after Product and Channels.
+const columns = [
+  ...footerNav.slice(0, 2),
+  { title: 'Solutions', links: [...landingLinks, { href: '/bn', label: 'বাংলা' }] },
+  ...footerNav.slice(2),
+];
 const year = new Date().getFullYear();
 ---
 
@@ -17,9 +25,9 @@ const year = new Date().getFullYear();
         <a href={site.appUrl} class="btn btn-ghost-dark min-h-10 py-2 text-sm">Sign in</a>
       </div>
     </div>
-    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 xl:grid-cols-5">
       {
-        footerNav.map((col) => (
+        columns.map((col) => (
           <div>
             <h2 class="text-sm font-semibold tracking-normal text-tide-text">{col.title}</h2>
             <ul class="mt-4 space-y-2.5 text-[0.95rem]">

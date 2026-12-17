@@ -1,0 +1,12 @@
+---
+// Bangla landing pages under /bn, the translations of the English ones.
+import LandingPage from '../../components/LandingPage.astro';
+import { landings } from '../../data/landing';
+
+export function getStaticPaths() {
+  return landings.map((page) => ({ params: { landing: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+
+<LandingPage page={page} lang="bn" />

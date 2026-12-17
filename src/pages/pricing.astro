@@ -108,6 +108,7 @@ const faqSchema = {
   title={`Pricing: free plan, paid from ${money('bdt', firstPaid.price!.bdt.monthly)} a month`}
   description={`Chithii is free for one person. Paid plans start at ${money('bdt', firstPaid.price!.bdt.monthly)} a month with WhatsApp Official API, unlimited AI replies and a ${trialDays}-day free trial.`}
   jsonLd={[appSchema, faqSchema]}
+  alternate="/bn/pricing"
 >
   <div class="group/p">
     <input type="radio" name="billing" id="bm" class="sr-only" checked />

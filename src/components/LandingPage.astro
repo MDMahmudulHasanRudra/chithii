@@ -1,0 +1,144 @@
+---
+// One landing page (src/data/landing.ts) in English or Bangla. The page links to its translation, and the
+// layout adds hreflang so Google shows Bangladesh searchers the right language.
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import FAQ from './FAQ.astro';
+import CTA from './CTA.astro';
+import { site } from '../config/site';
+import { landings, type Landing } from '../data/landing';
+import { money, plans, isFree, trialDays } from '../data/pricing';
+
+interface Props {
+  page: Landing;
+  lang: 'en' | 'bn';
+}
+const { page, lang } = Astro.props;
+const c = page[lang];
+const bn = lang === 'bn';
+const prefix = bn ? '/bn' : '';
+const self = `${prefix}/${page.slug}`;
+const other = bn ? `/${page.slug}` : `/bn/${page.slug}`;
+
+const starter = plans.find((p) => p.price && !isFree(p))!;
+const fromPrice = money('bdt', starter.price!.bdt.monthly);
+
+const t = bn
+  ? {
+      start: 'বিনামূল্যে শুরু করুন',
+      demo: 'ডেমো বুক করুন',
+      switchTo: 'Read in English',
+      price: `Free প্ল্যান আছে। পেইড প্ল্যান মাসে ${fromPrice} থেকে, ${trialDays} দিন বিনামূল্যে চালিয়ে দেখা যায়।`,
+      prices: 'সব দাম দেখুন',
+      faq: 'সাধারণ প্রশ্ন',
+      more: 'আরও দেখুন',
+      home: 'হোম',
+    }
+  : {
+      start: 'Start free',
+      demo: 'Book a demo',
+      switchTo: 'বাংলায় পড়ুন',
+      price: `Free plan available. Paid plans from ${fromPrice} a month, with a ${trialDays}-day free trial.`,
+      prices: 'See all prices',
+      faq: 'Questions',
+      more: 'Also on Chithii',
+      home: 'Home',
+    };
+
+// Other landing pages in the same language, plus the pages this one names, for internal links.
+const siblings = landings.filter((l) => l.slug !== page.slug).map((l) => ({ href: `${prefix}/${l.slug}`, label: l.nav[lang] }));
+const labels: Record<string, string> = {
+  '/integrations/facebook': 'Facebook Messenger integration',
+  '/integrations/whatsapp': 'WhatsApp integration',
+  '/features#ai': 'AI and automation features',
+  '/features#team': 'Team and SLA features',
+  '/features#commerce': 'Commerce features',
+  '/features': 'All features',
+  '/integrations#commerce': 'Payments and couriers',
+  '/ai-transparency': 'How Chithii uses AI',
+  '/pricing': 'Pricing',
+  '/about': 'About Chithii',
+};
+const related = page.related.filter((href) => labels[href]).map((href) => ({ href, label: labels[href] }));
+
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: c.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.home, item: new URL(bn ? '/bn' : '/', site.url).href },
+      { '@type': 'ListItem', position: 2, name: page.nav[lang], item: new URL(self, site.url).href },
+    ],
+  },
+];
+---
+
+<Base title={c.metaTitle} description={c.description} lang={lang} alternate={other} jsonLd={jsonLd}>
+  <section class="relative overflow-hidden bg-tide-deep text-tide-text">
+    <div class="pointer-events-none absolute -top-40 -right-40 size-[40rem] rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
+    <div class:list={['container-site relative pt-14 pb-16 sm:pt-20 sm:pb-20', bn && 'font-bangla']}>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="inline-flex items-center gap-2 rounded-full border border-tide-line bg-tide-surface/60 px-3.5 py-1.5 text-sm font-medium">
+          <Icon name={page.icon} size={16} />
+          {c.eyebrow}
+        </p>
+        <a href={other} hreflang={bn ? 'en' : 'bn'} lang={bn ? 'en' : 'bn'} class="text-sm text-tide-muted hover:text-white">{t.switchTo}</a>
+      </div>
+      <h1 class="mt-6 max-w-3xl text-4xl leading-tight font-semibold text-white sm:text-5xl">{c.h1}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-tide-muted sm:text-xl">{c.lead}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={site.signupUrl} class="btn btn-light">{t.start}</a>
+        <a href="/contact" class="btn btn-ghost-dark">{t.demo}</a>
+      </div>
+      <p class="mt-6 text-sm text-tide-muted">
+        {t.price} <a href={`${prefix}/pricing`} class="text-tide-text">{t.prices}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class:list={['section bg-white', bn && 'font-bangla']}>
+    <div class="container-site">
+      <ul class="grid gap-5 md:grid-cols-2">
+        {
+          c.sections.map((s) => (
+            <li class="card flex flex-col p-6 sm:p-8">
+              <h2 class="text-2xl font-semibold">{s.title}</h2>
+              <p class="mt-3 leading-relaxed text-muted">{s.body}</p>
+              <ul class="mt-5 space-y-2 border-t border-line pt-5">
+                {s.points.map((pt) => (
+                  <li class="flex gap-2">
+                    <Icon name="tick" size={18} class="mt-0.5 shrink-0 text-accent" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class:list={['section bg-mist', bn && 'font-bangla']}>
+    <div class="container-site grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <h2 class="text-3xl font-semibold">{t.faq}</h2>
+        <h3 class="mt-8 text-sm font-semibold text-accent-ink">{t.more}</h3>
+        <ul class="mt-3 space-y-2">
+          {siblings.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          {!bn && related.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+      <FAQ items={c.faqs} />
+    </div>
+  </section>
+
+  <CTA title={c.ctaTitle} body={c.ctaBody} startLabel={t.start} demoLabel={t.demo} />
+</Base>
