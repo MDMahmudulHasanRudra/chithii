@@ -1,0 +1,84 @@
+---
+// One blog post (src/data/blog.ts), with BlogPosting and breadcrumb schema.
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { site } from '../../config/site';
+import { posts, type Post } from '../../data/blog';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const bn = post.lang === 'bn';
+const url = new URL(`/blog/${post.slug}`, site.url).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    inLanguage: post.lang,
+    datePublished: post.date,
+    dateModified: post.date,
+    mainEntityOfPage: url,
+    url,
+    image: new URL('/og-image.png', site.url).href,
+    author: { '@type': 'Organization', name: site.name, url: site.url },
+    publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', site.url).href } },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.name, item: new URL('/', site.url).href },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog', site.url).href },
+      { '@type': 'ListItem', position: 3, name: post.title, item: url },
+    ],
+  },
+];
+---
+
+<Base title={post.title} description={post.description} lang={post.lang} jsonLd={jsonLd}>
+  <article class:list={['section bg-white', bn && 'font-bangla']}>
+    <div class="container-site max-w-3xl">
+      <p class="text-sm"><a href="/blog">Blog</a></p>
+      <h1 class="mt-3 text-3xl leading-tight font-semibold sm:text-5xl">{post.title}</h1>
+      <p class="mt-4 text-sm text-muted"><time datetime={post.date}>{post.dateLabel}</time> · {site.name}</p>
+
+      <div class="prose-legal mt-10 text-lg leading-relaxed">
+        {post.intro.map((p) => <p set:html={p} />)}
+        {
+          post.sections.map((s) => (
+            <>
+              <h2>{s.title}</h2>
+              {s.body.map((p) => (
+                <p set:html={p} />
+              ))}
+            </>
+          ))
+        }
+        <h2>{post.outro.title}</h2>
+        {post.outro.body.map((p) => <p set:html={p} />)}
+      </div>
+
+      <ul class="mt-10 flex flex-wrap gap-3">
+        {
+          post.related.map(([href, label]) => (
+            <li>
+              <a href={href} class="btn btn-secondary min-h-10 py-2 text-sm">{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </article>
+
+  <CTA
+    title={bn ? 'নিজের কথোপকথন দিয়ে Chithii দেখুন' : 'See Chithii with your own conversations'}
+    body={bn ? 'Free প্ল্যানে শুরু করুন, অথবা ডেমো বুক করুন, আমরা আপনার চ্যানেল দিয়ে সাজিয়ে দেখাব।' : 'Start on the free plan, or book a demo and we will set it up with your own channels.'}
+    startLabel={bn ? 'বিনামূল্যে শুরু করুন' : undefined}
+    demoLabel={bn ? 'ডেমো বুক করুন' : undefined}
+  />
+</Base>
