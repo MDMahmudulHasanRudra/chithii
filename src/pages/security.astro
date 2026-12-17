@@ -23,7 +23,7 @@ const toc = [
   <ul>
     <li>All traffic to the app uses HTTPS.</li>
     <li>AI provider keys and channel access tokens that workspaces add are stored encrypted.</li>
-    <li>Each workspace’s data is kept separate from every other workspace, and each project inside a workspace has its own channels, team and settings.</li>
+    <li>Each workspace’s data is kept separate from every other workspace, and each workspace has its own channels, team and settings.</li>
     <li>Backups are kept for 30 days, then deleted.</li>
   </ul>
 
@@ -37,7 +37,7 @@ const toc = [
   <h2 id="automation">Safe automation</h2>
   <ul>
     <li>Rate limits and cooldowns apply to every automatic reply, so a loop or a burst of messages cannot flood a customer.</li>
-    <li>A kill switch stops all automatic replies in a project at once.</li>
+    <li>A kill switch stops all automatic replies in a workspace at once.</li>
     <li>AI answers only above the confidence your workspace sets, and otherwise hands the conversation to a person.</li>
     <li>Your team is alerted once when a channel stops being accepted, so a broken connection never goes unnoticed.</li>
   </ul>

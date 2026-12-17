@@ -191,7 +191,7 @@ const faqSchema = {
                     <div class="mt-5 space-y-2">
                       {[
                         { key: 'seats', label: 'Seats', start: included },
-                        { key: 'projects', label: 'Projects', start: includedProjects },
+                        { key: 'projects', label: 'Workspaces', start: includedProjects },
                       ].map((c) => (
                         <div class="flex items-center justify-between rounded-lg border border-line bg-mist px-3 py-2" data-counter={c.key} data-included={c.start}>
                           <span class="text-sm font-medium">{c.label}</span>
@@ -203,8 +203,8 @@ const faqSchema = {
                         </div>
                       ))}
                       <p class="text-xs text-muted">
-                        {included} seats and {includedProjects} {includedProjects === 1 ? 'project' : 'projects'} included. Extra seat{' '}
-                        <span class={showInline.bdt}>{money('bdt', rates.extraSeat.bdt)}</span><span class={showInline.usd} data-usd={rates.extraSeat.usd}>{money('usd', rates.extraSeat.usd)}</span>, extra project{' '}
+                        {included} seats and {includedProjects} {includedProjects === 1 ? 'workspace' : 'workspaces'} included. Extra seat{' '}
+                        <span class={showInline.bdt}>{money('bdt', rates.extraSeat.bdt)}</span><span class={showInline.usd} data-usd={rates.extraSeat.usd}>{money('usd', rates.extraSeat.usd)}</span>, extra workspace{' '}
                         <span class={showInline.bdt}>{money('bdt', rates.extraProject.bdt)}</span><span class={showInline.usd} data-usd={rates.extraProject.usd}>{money('usd', rates.extraProject.usd)}</span> a month.
                       </p>
                     </div>
@@ -282,7 +282,7 @@ const faqSchema = {
                   {
                     [
                       { key: 'seats', label: 'Seats', start: custom.seats },
-                      { key: 'projects', label: 'Projects', start: 1 },
+                      { key: 'projects', label: 'Workspaces', start: 1 },
                     ].map((c) => (
                       <div class="flex items-center justify-between rounded-lg border border-line bg-mist px-3 py-2" data-custom-count={c.key} data-min={c.start}>
                         <span class="text-sm font-medium">{c.label}</span>
@@ -296,7 +296,7 @@ const faqSchema = {
                   }
                   <p class="text-xs text-muted">
                     {custom.seats} seats included. Extra seat <span class={showInline.bdt}>{money('bdt', custom.extraSeat.bdt)}</span><span class={showInline.usd} data-usd={custom.extraSeat.usd}>{money('usd', custom.extraSeat.usd)}</span>,
-                    extra project <span class={showInline.bdt}>{money('bdt', custom.extraProject.bdt)}</span><span class={showInline.usd} data-usd={custom.extraProject.usd}>{money('usd', custom.extraProject.usd)}</span> a month.
+                    extra workspace <span class={showInline.bdt}>{money('bdt', custom.extraProject.bdt)}</span><span class={showInline.usd} data-usd={custom.extraProject.usd}>{money('usd', custom.extraProject.usd)}</span> a month.
                   </p>
                 </div>
 
@@ -366,7 +366,7 @@ const faqSchema = {
 
         <p class="mt-8 text-center text-sm text-muted">
           On every paid plan: extra seat <span class={showInline.bdt}>{money('bdt', rates.extraSeat.bdt)}</span><span class={showInline.usd} data-usd={rates.extraSeat.usd}>{money('usd', rates.extraSeat.usd)}</span>,
-          extra project <span class={showInline.bdt}>{money('bdt', rates.extraProject.bdt)}</span><span class={showInline.usd} data-usd={rates.extraProject.usd}>{money('usd', rates.extraProject.usd)}</span>,
+          extra workspace <span class={showInline.bdt}>{money('bdt', rates.extraProject.bdt)}</span><span class={showInline.usd} data-usd={rates.extraProject.usd}>{money('usd', rates.extraProject.usd)}</span>,
           extra 5 GB storage <span class={showInline.bdt}>{money('bdt', rates.extraStorage.bdt)}</span><span class={showInline.usd} data-usd={rates.extraStorage.usd}>{money('usd', rates.extraStorage.usd)}</span> a month.
           <a href="#compare" class="ml-1 font-semibold">See all features</a>
         </p>
@@ -441,7 +441,7 @@ const faqSchema = {
         <div class="mx-auto max-w-3xl text-center">
           <h2 id="addons" class="text-3xl font-semibold sm:text-4xl">Add only what your business needs</h2>
           <p class="lead mt-4">
-            Grow any paid plan with more seats, projects or storage, or switch on a module from a higher plan. Add-ons are billed with your
+            Grow any paid plan with more seats, workspaces or storage, or switch on a module from a higher plan. Add-ons are billed with your
             plan.
           </p>
         </div>

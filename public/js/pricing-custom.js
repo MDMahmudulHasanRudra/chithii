@@ -1,4 +1,4 @@
-// The Custom plan on /pricing: tick channels and features, set seats and projects, see the price.
+// The Custom plan on /pricing: tick channels and features, set seats and workspaces, see the price.
 // An external file because the CSP allows no inline script. Without it, every option still shows
 // its own price and the card shows the base price.
 (function () {
@@ -133,7 +133,7 @@
     var body =
       'I would like the Chithii Custom plan:\n' +
       '- Seats: ' + count('seats') + '\n' +
-      '- Projects: ' + count('projects') + '\n' +
+      '- Workspaces: ' + count('projects') + '\n' +
       (picks.length ? picks.join('\n') + '\n' : '') +
       'Price shown: ' + money(c, mine) + ' a month, billed ' + (yearly ? 'yearly' : 'monthly') + '.';
     cta.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Chithii Custom plan') + '&body=' + encodeURIComponent(body);

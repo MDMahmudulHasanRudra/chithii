@@ -35,7 +35,7 @@
       },
       "limits": {
         "seats": "1 seat",
-        "projects": "1 project",
+        "projects": "1 workspace",
         "whatsapp": "No WhatsApp number",
         "storage": "1 GB storage"
       },
@@ -69,7 +69,7 @@
       },
       "limits": {
         "seats": "5 seats",
-        "projects": "1 project",
+        "projects": "1 workspace",
         "whatsapp": "1 WhatsApp number",
         "storage": "5 GB storage"
       },
@@ -105,7 +105,7 @@
       },
       "limits": {
         "seats": "8 seats",
-        "projects": "3 projects",
+        "projects": "3 workspaces",
         "whatsapp": "3 WhatsApp numbers",
         "storage": "20 GB storage"
       },
@@ -141,7 +141,7 @@
       },
       "limits": {
         "seats": "15 seats",
-        "projects": "10 projects",
+        "projects": "10 workspaces",
         "whatsapp": "10 WhatsApp numbers",
         "storage": "50 GB storage"
       },
@@ -181,7 +181,7 @@
           ]
         },
         {
-          "label": "Projects (brands or clients)",
+          "label": "Workspaces (brands or clients)",
           "cells": [
             "1",
             "1 + add-on",
@@ -571,13 +571,13 @@
       "body": "Add a team member to any paid plan, and remove them at your next renewal."
     },
     {
-      "name": "Extra project",
+      "name": "Extra workspace",
       "icon": "layers",
       "price": {
         "bdt": 500,
         "usd": 4.99
       },
-      "per": "/ project / mo",
+      "per": "/ workspace / mo",
       "body": "Another brand or client with its own channels, team, knowledge and settings."
     },
     {
@@ -691,7 +691,7 @@
       "usd": 5.99
     },
     "includes": [
-      "5 seats and 1 project",
+      "5 seats and 1 workspace",
       "5 GB storage",
       "Website chat",
       "Shared inbox",
@@ -993,19 +993,19 @@
     },
     {
       "q": "What add-ons are there?",
-      "a": "Extra seats, projects and storage, and modules from a higher plan, such as Social Studio, routing and SLA, AI Copilot, CRM and couriers, and the API. Add-ons are billed with your plan and can be removed at renewal."
+      "a": "Extra seats, workspaces and storage, and modules from a higher plan, such as Social Studio, routing and SLA, AI Copilot, CRM and couriers, and the API. Add-ons are billed with your plan and can be removed at renewal."
     },
     {
       "q": "How does the Custom plan work?",
-      "a": "Tick only the channels and features you need, set your seats and projects, and the price updates as you go. If a standard plan already covers everything you picked for less, the page says so, and you can choose either."
+      "a": "Tick only the channels and features you need, set your seats and workspaces, and the price updates as you go. If a standard plan already covers everything you picked for less, the page says so, and you can choose either."
     },
     {
       "q": "Do payment gateways and couriers charge separately?",
       "a": "Yes. Payment links go to your own bKash or SSLCOMMERZ merchant account and courier bookings to your own Steadfast, Pathao or RedX account, at their own fees."
     },
     {
-      "q": "I need more than 15 seats or 10 projects.",
-      "a": "Add seats and projects to any paid plan, or <a href=\"/contact\">talk to us</a> about a plan sized to your team."
+      "q": "I need more than 15 seats or 10 workspaces.",
+      "a": "Add seats and workspaces to any paid plan, or <a href=\"/contact\">talk to us</a> about a plan sized to your team."
     }
   ],
   "currency": {

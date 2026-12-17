@@ -82,7 +82,7 @@ export const featureGroups: FeatureGroup[] = [
         title: 'AI replies from your knowledge base',
         body: 'When no rule matches, AI answers from your verified knowledge. Each reply carries a confidence score; below your threshold it hands over instead of guessing.',
         icon: 'sparkles',
-        points: ['Draft-only or automatic, per project', 'Handover reason shown to your team', 'Every AI reply recorded'],
+        points: ['Draft-only or automatic, per workspace', 'Handover reason shown to your team', 'Every AI reply recorded'],
       },
       {
         title: 'Bring your own AI provider',
@@ -297,17 +297,17 @@ export const featureGroups: FeatureGroup[] = [
     eyebrow: 'Platform and control',
     title: 'Built to run many brands, safely',
     intro:
-      'Separate projects for each brand or client, modules you can switch on and off, an open API and a full record of who sent what.',
+      'Separate workspaces for each brand or client, modules you can switch on and off, an open API and a full record of who sent what.',
     icon: 'layers',
     features: [
       {
-        title: 'Multi-project workspaces',
-        body: 'Keep separate brands or clients in separate projects under one account, each with its own channels, team, knowledge and settings.',
+        title: 'Multiple workspaces',
+        body: 'Keep separate brands or clients in separate workspaces under one account, each with its own channels, team, knowledge and settings.',
         icon: 'layers',
       },
       {
         title: 'Modules you control',
-        body: 'Turn any module on or off per project. Switching one off never deletes its data, so you can turn it back on later.',
+        body: 'Turn any module on or off per workspace. Switching one off never deletes its data, so you can turn it back on later.',
         icon: 'toggle',
       },
       {

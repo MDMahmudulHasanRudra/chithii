@@ -128,7 +128,7 @@
         num('Free trial (days)', state, 'trialDays', { step: '1' }),
       ]),
       moneyPair('Extra seat, per month', state.rates, 'extraSeat'),
-      moneyPair('Extra project, per month', state.rates, 'extraProject'),
+      moneyPair('Extra workspace, per month', state.rates, 'extraProject'),
       moneyPair('Extra 5 GB storage, per month', state.rates, 'extraStorage'),
     ]);
   }
@@ -143,7 +143,7 @@
           num('Extra seat ($)', p.price.usd, 'extraSeat', { step: '0.01', nullable: true }),
         ]));
       }
-      kids.push(h('div', { class: 'pair' }, [text('Seats', p.limits, 'seats', 'Starts with the number, e.g. "5 seats".'), text('Projects', p.limits, 'projects')]));
+      kids.push(h('div', { class: 'pair' }, [text('Seats', p.limits, 'seats', 'Starts with the number, e.g. "5 seats".'), text('Workspaces', p.limits, 'projects')]));
       kids.push(h('div', { class: 'pair' }, [text('WhatsApp numbers', p.limits, 'whatsapp'), text('Storage', p.limits, 'storage')]));
       kids.push(lines('Features listed on the card', p, 'highlights'));
       kids.push(h('div', { class: 'pair' }, [text('Button label', p.cta, 'label'), text('Email subject', p.cta, 'subject')]));
@@ -372,7 +372,7 @@
         });
     });
 
-    app.appendChild(section('General', 'Discount, trial and the rates for extra seats, projects and storage on every paid plan.', general, true));
+    app.appendChild(section('General', 'Discount, trial and the rates for extra seats, workspaces and storage on every paid plan.', general, true));
     app.appendChild(section('Plans', 'The four plan cards. Yearly prices are worked out from the monthly price and the yearly discount.', plans));
     app.appendChild(section('Add-ons', 'The "Add only what your business needs" cards.', addons));
     app.appendChild(section('Custom plan', 'The build-your-own card: base price and the options people can tick.', custom));

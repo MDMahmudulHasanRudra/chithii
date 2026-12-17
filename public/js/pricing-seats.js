@@ -1,5 +1,5 @@
-// Seat and project counters on the /pricing plan cards. An external file because the CSP allows no
-// inline script. Without it the page still works: each plan shows its included seats, projects and price.
+// Seat and workspace counters (key "projects") on the /pricing plan cards. An external file because the CSP allows no
+// inline script. Without it the page still works: each plan shows its included seats, workspaces and price.
 (function () {
   document.documentElement.classList.add('js');
 

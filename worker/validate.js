@@ -33,8 +33,8 @@ export function validatePricing(p) {
         );
       }
     }
-    need(plan.limits && ['seats', 'projects', 'whatsapp', 'storage'].every((k) => typeof plan.limits[k] === 'string'), `${w}: seats, projects, WhatsApp and storage must be filled in.`);
-    need(plan.limits && /^\d+/.test(plan.limits.seats || '') && /^\d+/.test(plan.limits.projects || ''), `${w}: seats and projects must start with a number, like "5 seats".`);
+    need(plan.limits && ['seats', 'projects', 'whatsapp', 'storage'].every((k) => typeof plan.limits[k] === 'string'), `${w}: seats, workspaces, WhatsApp and storage must be filled in.`);
+    need(plan.limits && /^\d+/.test(plan.limits.seats || '') && /^\d+/.test(plan.limits.projects || ''), `${w}: seats and workspaces must start with a number, like "5 seats".`);
     need(Array.isArray(plan.highlights) && plan.highlights.every((h) => typeof h === 'string'), `${w}: the feature list must be lines of text.`);
     need(plan.cta && isText(plan.cta.label) && typeof plan.cta.subject === 'string', `${w}: the button needs a label.`);
   });
