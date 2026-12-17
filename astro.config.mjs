@@ -14,6 +14,6 @@ export default defineConfig({
     // The CSP only allows stylesheets from 'self', so never inline CSS.
     inlineStylesheets: 'never',
   },
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.endsWith('.txt') })],
   vite: { plugins: [tailwindcss()] },
 });

@@ -7,6 +7,7 @@ import CTA from '../components/CTA.astro';
 import LaunchBanner from '../components/LaunchBanner.astro';
 import LaunchPopup from '../components/LaunchPopup.astro';
 import { site } from '../config/site';
+import { softwareSchema } from '../config/schema';
 import { featureGroups, totalFeatures, totalReports } from '../data/features';
 import { isFree, money, plans, trialDays } from '../data/pricing';
 import { brandLogos } from '../data/brandLogos';
@@ -59,7 +60,7 @@ const faqSchema = {
 };
 ---
 
-<Base jsonLd={[faqSchema]}>
+<Base jsonLd={[softwareSchema, faqSchema]}>
   <!-- Grand launch: countdown banner, then the popup (public/js/launch.js) -->
   <LaunchBanner />
 

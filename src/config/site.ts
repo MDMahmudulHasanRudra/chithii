@@ -9,7 +9,7 @@ export const site = {
   signupUrl: 'https://signup.chithii.com',
   tagline: 'Every conversation. Every team. Every channel. One place.',
   description:
-    'Chithii brings WhatsApp, Messenger, Instagram, Telegram and website chat into one inbox, answered by your team and AI together, with routing, SLAs, reports and commerce built in.',
+    'One inbox for WhatsApp, Messenger, Instagram, Telegram and website chat. Your team and AI reply together in Bangla and English, with SLAs, reports and payments.',
   email: {
     contact: 'contact@chithii.com',
     support: 'support@chithii.com',

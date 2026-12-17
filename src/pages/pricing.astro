@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import FAQ from '../components/FAQ.astro';
 import { site } from '../config/site';
+import { softwareSchema } from '../config/schema';
 import {
   addons,
   comparison,
@@ -87,8 +88,9 @@ const faqSchema = {
 
 <Base
   title="Pricing"
-  description={`Chithii is free for one person, and paid plans start at ${money('bdt', firstPaid.price!.bdt.monthly)} (${money('usd', firstPaid.price!.usd.monthly)}) a month: every channel in one inbox, unlimited AI replies from your own knowledge, SLAs, reports and commerce. ${trialDays}-day free trial.`}
-  jsonLd={[faqSchema]}
+  metaTitle={`Pricing: free plan, paid plans from ${money('bdt', firstPaid.price!.bdt.monthly)} a month | Chithii`}
+  description={`Chithii is free for one person. Paid plans start at ${money('bdt', firstPaid.price!.bdt.monthly)} (${money('usd', firstPaid.price!.usd.monthly)}) a month with every channel, unlimited AI replies and a ${trialDays}-day free trial.`}
+  jsonLd={[softwareSchema, faqSchema]}
 >
   <div class="group/p">
     <input type="radio" name="billing" id="bm" class="sr-only" checked />

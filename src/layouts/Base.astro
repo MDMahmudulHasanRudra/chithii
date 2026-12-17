@@ -3,14 +3,21 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
+import { orgId, breadcrumbSchema, type Crumb } from '../config/schema';
 
 interface Props {
+  /** Short page name: "<title> | Chithii" in the tab, unless metaTitle is given. */
   title?: string;
+  /** The whole <title> for search results (keep it under ~60 characters). */
+  metaTitle?: string;
+  /** Under ~160 characters, or Google cuts it off. */
   description?: string;
   jsonLd?: Record<string, unknown>[];
+  /** Trail below Home, for the BreadcrumbList structured data. */
+  breadcrumbs?: Crumb[];
 }
-const { title, description = site.description, jsonLd = [] } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — customer conversations, support and AI in one place`;
+const { title, metaTitle, description = site.description, jsonLd = [], breadcrumbs = [] } = Astro.props;
+const fullTitle = metaTitle ?? (title ? `${title} | ${site.name}` : `${site.name} — WhatsApp, Messenger and Instagram inbox with AI`);
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
 
@@ -18,7 +25,9 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': orgId,
     name: site.name,
+    alternateName: 'চিঠি',
     url: site.url,
     logo: new URL('/icon-512.png', site.url).href,
     email: site.email.contact,
@@ -29,7 +38,16 @@ const schema = [
       { '@type': 'ContactPoint', contactType: 'customer support', email: site.email.support },
     ],
   },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    name: site.name,
+    url: site.url,
+    inLanguage: 'en',
+    publisher: { '@id': orgId },
+  },
+  ...(breadcrumbs.length ? [breadcrumbSchema(breadcrumbs)] : []),
   ...jsonLd,
 ];
 ---
@@ -57,7 +75,7 @@ const schema = [
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
@@ -66,7 +84,7 @@ const schema = [
     <meta property="og:image:alt" content={`${site.name} — ${site.tagline}`} />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title ?? site.name} />
+    <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />

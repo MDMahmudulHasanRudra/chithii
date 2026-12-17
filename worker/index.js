@@ -40,12 +40,39 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // http://chithii.com answered 200 without this, so search engines could index an http copy of every page.
+    if (host === 'chithii.com' && url.protocol === 'http:') {
+      url.protocol = 'https:';
+      url.port = '';
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (url.pathname === '/api/geo') return geo(request, url, ctx);
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return admin(request, url, env, ctx);
+
+    // One address per page: /pricing/, /pricing.html and /index.html move permanently (301) to /pricing and /.
+    // The static-assets layer would answer these with a temporary 307, which search engines do not consolidate.
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const clean = cleanPath(url.pathname);
+      if (clean !== url.pathname) {
+        url.pathname = clean;
+        return Response.redirect(url.toString(), 301);
+      }
+    }
 
     return env.ASSETS.fetch(request);
   },
 };
+
+// The canonical form of a page path: no trailing slash, no .html, no index. Files with other extensions
+// (/robots.txt, /_astro/x.css) are left alone.
+function cleanPath(path) {
+  let p = path;
+  if (p.endsWith('.html')) p = p.slice(0, -5);
+  if (p === '/index' || p.endsWith('/index')) p = p.slice(0, -5);
+  if (p.length > 1 && p.endsWith('/')) p = p.replace(/\/+$/, '');
+  return p || '/';
+}
 
 // ---- /api/geo ---------------------------------------------------------------------------------------------
 

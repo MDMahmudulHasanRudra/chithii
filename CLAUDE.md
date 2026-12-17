@@ -51,6 +51,17 @@ so pull before editing that file.
   portal (secrets `ADMIN_PASSWORD`, `GITHUB_TOKEN` live in the Cloudflare dashboard, never in the repo).
 - `legacy-redirects/` — getassist.pro → chithii.com URL map. `migration-source/` — archived old site; reference only.
 - `docs/seo-audit-90-day-roadmap.md` — SEO audit (8 Dec 2026) and the 90-day plan the site work follows.
+  `docs/backlink-plan.md` — where to get listed, with ready listing copy.
+
+## SEO
+
+- Every page: `metaTitle` ≤ 60 characters (else "<title> | Chithii"), `description` ≤ 160 characters, one `<h1>`.
+- Structured data: `src/config/schema.ts` (SoftwareApplication with offers from pricing.json, BreadcrumbList).
+  Base adds Organization + WebSite on every page. Never add ratings, reviews or claims the page doesn't show.
+- Pages below `/integrations` pass `breadcrumbs` (shown on the page and sent as BreadcrumbList).
+- `/llms.txt` (`src/pages/llms.txt.ts`) is the summary AI assistants read, built from the same data as the pages.
+- The Worker 301s http → https and `/x/`, `/x.html`, `/index.html` → the clean URL (`cleanPath`).
+- Product term is **workspace** (formerly "project"); data keys `projects` / `extraProject` stay for the admin portal.
 
 ## Rules that are easy to break
 
