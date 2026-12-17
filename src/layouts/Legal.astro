@@ -5,6 +5,8 @@ import { site } from '../config/site';
 
 interface Props {
   title: string;
+  /** Title for the browser tab and search results, when it should say more than the H1. */
+  metaTitle?: string;
   description: string;
   intro?: string;
   toc?: { id: string; label: string }[];
@@ -12,10 +14,10 @@ interface Props {
   eyebrow?: string;
   badge?: string;
 }
-const { title, description, intro, toc = [], dated = true, eyebrow = `${site.name} · Trust and legal`, badge } = Astro.props;
+const { title, metaTitle, description, intro, toc = [], dated = true, eyebrow = `${site.name} · Trust and legal`, badge } = Astro.props;
 ---
 
-<Base title={title} description={description}>
+<Base title={metaTitle ?? title} description={description}>
   <div class="border-b border-line bg-mist">
     <div class="container-site py-12 sm:py-16">
       <p class="eyebrow">{eyebrow}</p>

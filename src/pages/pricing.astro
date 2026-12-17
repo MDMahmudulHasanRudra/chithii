@@ -74,6 +74,25 @@ const planFacts = JSON.stringify(
 // Categories shown open before "Full comparison"; the rest start folded.
 const openGroups = 3;
 
+// The plans as machine-readable offers, in taka per month, from the same data as the cards.
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: site.name,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: new URL('/pricing', site.url).href,
+  offers: plans
+    .filter((p) => p.price)
+    .map((p) => ({
+      '@type': 'Offer',
+      name: p.name,
+      price: String(p.price!.bdt.monthly),
+      priceCurrency: 'BDT',
+      url: new URL('/pricing', site.url).href,
+    })),
+};
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -86,9 +105,9 @@ const faqSchema = {
 ---
 
 <Base
-  title="Pricing"
-  description={`Chithii is free for one person, and paid plans start at ${money('bdt', firstPaid.price!.bdt.monthly)} (${money('usd', firstPaid.price!.usd.monthly)}) a month: every channel in one inbox, unlimited AI replies from your own knowledge, SLAs, reports and commerce. ${trialDays}-day free trial.`}
-  jsonLd={[faqSchema]}
+  title={`Pricing: free plan, paid from ${money('bdt', firstPaid.price!.bdt.monthly)} a month`}
+  description={`Chithii is free for one person. Paid plans start at ${money('bdt', firstPaid.price!.bdt.monthly)} a month with WhatsApp Official API, unlimited AI replies and a ${trialDays}-day free trial.`}
+  jsonLd={[appSchema, faqSchema]}
 >
   <div class="group/p">
     <input type="radio" name="billing" id="bm" class="sr-only" checked />
