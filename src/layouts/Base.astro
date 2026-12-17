@@ -33,7 +33,15 @@ const schema = [
       { '@type': 'ContactPoint', contactType: 'customer support', email: site.email.support },
     ],
   },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url },
+  // Google takes a site's name in search results from this block. alternateName gives it the domain as a second
+  // spelling of the brand, which helps it keep "Chithii" rather than correct it to "chithi".
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    alternateName: site.domain,
+    url: `${site.url}/`,
+  },
   ...jsonLd,
 ];
 ---
