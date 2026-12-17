@@ -1,0 +1,74 @@
+# Chithii — marketing site for chithii.com
+
+Public website for **Chithii** (চিঠি), an omnichannel customer-conversation platform (WhatsApp, Messenger,
+Instagram, Telegram, website chat, AI, SLAs, reports, commerce) built in Dhaka, Bangladesh. Rebranded from
+Get Assist / getassist.pro in November 2026 (see `MIGRATION.md`). Founders: MD Mahmudul Hasan Rudra and
+Sifat A Rabbi. The product app itself is a separate Next.js codebase (not in this repo); this repo is only
+the marketing site and its Cloudflare Worker.
+
+Open the folder in VS Code through `chithii.code-workspace`.
+
+## Stack
+
+- **Astro 7**, static output (`build.format: 'file'`, `trailingSlash: 'never'`), `@astrojs/sitemap`.
+- **Tailwind CSS v4** via `@tailwindcss/vite`; theme tokens in `src/styles/global.css` (`@theme`).
+- Fonts self-hosted: Inter + Noto Sans Bengali (`@fontsource-variable/*`).
+- **Cloudflare Worker** `chithi` (`wrangler.jsonc`, `worker/`) serving `dist/` as static assets.
+- Node 26 on this machine. Windows; files use LF (`.gitattributes`).
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Astro dev server on http://localhost:4321 (pages only; the Worker routes below do not run) |
+| `npm run build` | Build to `dist/` — run this to check a change compiles |
+| `npm run preview` | Serve the built `dist/` |
+| `npx wrangler dev` | Run the Worker + built assets locally (needs `npm run build` first; secrets in `.dev.vars`) |
+| `npm run brand` | Regenerate logo/favicon assets (`scripts/brand-assets.mjs`) |
+
+Preview configs for Claude are in `.claude/launch.json` (`chithii-dev`, `chithii-preview`).
+
+## Deploying — pushing to `main` is going live
+
+Cloudflare Workers Builds runs `npm run build` + `npx wrangler deploy` on **every push to `main`**. So a
+push to `main` publishes to chithii.com. Work on a branch and open a PR unless the user says to push to main.
+The pricing admin portal (`/admin`) also commits `src/data/pricing.json` to `main` through the GitHub API,
+so pull before editing that file.
+
+## Where things are
+
+- `src/config/site.ts` — **one place** for brand name, domain, URLs (`appUrl`, `signupUrl`), emails, launch
+  date, founders, legal dates, header and footer nav. Change these here, never hard-code them in pages.
+- `src/layouts/Base.astro` — `<head>`: title, description, canonical, Open Graph, Twitter, JSON-LD
+  (pages pass `title`, `description`, `jsonLd`). `src/layouts/Legal.astro` wraps the policy pages.
+- `src/pages/` — one file per URL. `integrations/{facebook,instagram,whatsapp}.astro`.
+- `src/data/` — page content as data: `features.ts`, `integrations.ts`, `pricing.json` (edited by the admin
+  portal, validated by `worker/validate.js`), `pricing.ts`, `brandLogos.ts`.
+- `src/components/` — Header, Footer, CTA, FAQ, InboxMock, LaunchBanner/LaunchPopup, Logo, Icon.
+- `public/_headers` — security headers and the CSP. `public/_redirects` — redirects.
+- `public/js/` — the only client JavaScript: GTM, launch countdown, pricing calculators.
+- `worker/index.js` — www → apex redirect, `/api/geo` (country, currency, exchange rate), `/admin` pricing
+  portal (secrets `ADMIN_PASSWORD`, `GITHUB_TOKEN` live in the Cloudflare dashboard, never in the repo).
+- `legacy-redirects/` — getassist.pro → chithii.com URL map. `migration-source/` — archived old site; reference only.
+- `docs/seo-audit-90-day-roadmap.md` — SEO audit (8 Dec 2026) and the 90-day plan the site work follows.
+
+## Rules that are easy to break
+
+- **Strict CSP**: no inline `<script>` and no inline `<style>`/`style=""`. Client JS goes in `public/js/*.js`
+  and is loaded with `src`. Stylesheets are never inlined (`inlineStylesheets: 'never'`). A new third-party
+  host must be added to `public/_headers` (and to the Worker's `SECURITY` header for responses it builds).
+- **Keep URLs stable.** `/integrations/facebook` and `/integrations/instagram` are referenced by Meta
+  app reviewers. Don't rename pages without a redirect in `public/_redirects`.
+- **Never market on the public site:** WhatsApp Legacy / QR-linked WhatsApp, Broadcast, Add Number to Groups,
+  Groups Admin Maker (Meta app-review risk). WhatsApp is presented only via the official Cloud API.
+- Messenger and Instagram are live (Meta-approved) — never "coming soon".
+- No unverifiable claims ("best", "first", invented customer numbers or testimonials).
+- Launch: grand launch is 1 January 2027 00:00 Dhaka (`site.launch`); `public/js/launch.js` flips the
+  banner/popup to "open" at that moment.
+- `wrangler.jsonc` routes, not custom domains, attach chithii.com — see the comments there before touching them.
+
+## Conventions
+
+- Commit messages: one plain sentence describing the user-visible change (see `git log`).
+- Write copy in plain English; Bangla where it is the brand (চিঠি). Prices come from `pricing.json`, never hard-coded.
+- After a change: `npm run build` must pass; check the page in the preview.

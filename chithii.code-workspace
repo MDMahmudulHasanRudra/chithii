@@ -1,0 +1,36 @@
+{
+  "folders": [
+    {
+      "name": "Chithii — chithii.com",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.astro": true,
+      "**/.wrangler": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.astro": true,
+      "**/.wrangler": true,
+      "**/package-lock.json": true,
+      "migration-source/html": true
+    },
+    "files.associations": {
+      "wrangler.jsonc": "jsonc",
+      "_headers": "plaintext",
+      "_redirects": "plaintext"
+    },
+    "files.eol": "\n",
+    "editor.tabSize": 2,
+    "tailwindCSS.experimental.configFile": "src/styles/global.css"
+  },
+  "extensions": {
+    "recommendations": [
+      "astro-build.astro-vscode",
+      "bradlc.vscode-tailwindcss"
+    ]
+  }
+}
