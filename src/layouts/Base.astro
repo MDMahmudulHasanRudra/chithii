@@ -10,8 +10,12 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
 }
 const { title, description = site.description, jsonLd = [] } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — customer conversations, support and AI in one place`;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: WhatsApp, Messenger & Instagram inbox with AI`;
+// build.format is 'file', so at build time Astro.url.pathname is /pricing.html and /index.html. Cloudflare serves
+// and links those pages without .html (/pricing, /), so the canonical and og:url must drop it too: a canonical that
+// points at a redirecting .html address keeps Google from indexing the page.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
+const canonical = new URL(path || '/', site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
 
 const schema = [
@@ -57,7 +61,7 @@ const schema = [
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
@@ -66,7 +70,7 @@ const schema = [
     <meta property="og:image:alt" content={`${site.name} — ${site.tagline}`} />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title ?? site.name} />
+    <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
