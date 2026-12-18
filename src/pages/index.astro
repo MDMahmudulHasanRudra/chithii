@@ -11,6 +11,7 @@ import { softwareSchema } from '../config/schema';
 import { featureGroups, totalFeatures, totalReports } from '../data/features';
 import { isFree, money, plans, trialDays } from '../data/pricing';
 import { brandLogos } from '../data/brandLogos';
+import { solutions } from '../data/solutions';
 
 const starter = plans.find((p) => p.price && !isFree(p))!;
 
@@ -142,7 +143,7 @@ const faqSchema = {
             <a
               href={`/features#${g.id}`}
               class:list={[
-                'card group flex flex-col p-6 text-ink no-underline transition-shadow hover:text-ink hover:shadow-[var(--shadow-float)]',
+                'card card-link group flex flex-col p-6',
                 gi === featureGroups.length - 1 && featureGroups.length % 3 === 1 && 'sm:col-span-2 lg:col-span-3',
               ]}
             >
@@ -160,7 +161,7 @@ const faqSchema = {
                 ))}
               </ul>
               <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink group-hover:text-accent">
-                {g.features.length} features <Icon name="arrow" size={16} />
+                {g.features.length} features <Icon name="arrow" size={16} class="arrow-move" />
               </span>
             </a>
           ))
@@ -414,6 +415,34 @@ const faqSchema = {
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <!-- Solutions: what teams use Chithii for (search-intent pages) -->
+  <section class="section bg-white">
+    <div class="container-site">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Solutions</p>
+          <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Start with the problem you want solved.</h2>
+        </div>
+        <a href="/solutions" class="link-pill">All solutions <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          solutions.map((s) => (
+            <a href={`/solutions/${s.slug}`} class="card card-link group flex flex-col p-5">
+              <span class="flex size-10 items-center justify-center rounded-lg bg-accent-soft text-accent-ink">
+                <Icon name={s.icon} size={20} />
+              </span>
+              <h3 class="mt-4 flex-1 font-semibold">{s.name}</h3>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink">
+                Read more <Icon name="arrow" size={16} class="arrow-move" />
+              </span>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 

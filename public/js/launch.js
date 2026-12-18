@@ -68,8 +68,8 @@
   // ---- The popup ---------------------------------------------------------------------------------------
   if (!dialog || typeof dialog.showModal !== 'function') return;
 
-  // Once a day before the launch, and once more after it (a new "phase" key), so it never nags.
-  var phase = isOpen() ? 'open' : 'soon-' + new Date().toISOString().slice(0, 10);
+  // Once before the launch, and once more after it (a new "phase" key), so it never nags.
+  var phase = isOpen() ? 'open' : 'soon';
   var KEY = 'chithii-launch-popup';
   function seen() {
     try {
@@ -100,13 +100,28 @@
     if (!inside || !card || e.clientY > card.bottom || e.clientY < card.top) close();
   });
 
-  if (forcePopup || !seen()) {
-    setTimeout(function () {
-      if (dialog.open) return;
-      dialog.showModal();
-      // Start reading at the heading rather than on a button, so nothing is pressed by accident.
-      var title = document.getElementById('launch-title');
-      if (title) title.focus({ preventScroll: true });
-    }, 1200);
+  function show() {
+    if (dialog.open || shown) return;
+    shown = true;
+    window.removeEventListener('scroll', onScroll);
+    clearTimeout(later);
+    dialog.showModal();
+    // Start reading at the heading rather than on a button, so nothing is pressed by accident.
+    var title = document.getElementById('launch-title');
+    if (title) title.focus({ preventScroll: true });
+  }
+  // Not on arrival: a popup that covers the page as it opens gets in the way of reading (and Google counts it
+  // against pages visitors reach from search). It waits until the visitor has read half the page, or 20 seconds.
+  function onScroll() {
+    var doc = document.documentElement;
+    if (window.scrollY + window.innerHeight >= doc.scrollHeight * 0.5) show();
+  }
+  var shown = false;
+  var later = null;
+  if (forcePopup) {
+    setTimeout(show, 600);
+  } else if (!seen()) {
+    later = setTimeout(show, 20000);
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 })();

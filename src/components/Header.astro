@@ -6,33 +6,34 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
 ---
 
-<header class="no-print sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+<header class="site-header no-print sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
   <div class="bg-brand-gradient absolute inset-x-0 top-0 h-[3px]" aria-hidden="true"></div>
   <div class="container-site flex h-[4.5rem] items-center justify-between gap-4">
     <a href="/" class="-ml-1 rounded-md p-1 no-underline" aria-label={`${site.name} home`}>
       <Logo class="h-11" />
     </a>
 
-    <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+    <nav aria-label="Main" class="hidden items-center gap-0.5 lg:flex">
       {
         nav.map((item) => (
           <a
             href={item.href}
             aria-current={isCurrent(item.href) ? 'page' : undefined}
-            class="rounded-md px-3 py-2 font-medium text-ink no-underline hover:text-accent aria-[current=page]:text-accent"
+            class="rounded-md px-3 py-2 font-medium text-ink no-underline transition-colors duration-150 hover:bg-mist hover:text-accent aria-[current=page]:text-accent"
           >
             {item.label}
           </a>
         ))
       }
-      <a href={site.appUrl} class="ml-2 rounded-md px-3 py-2 font-medium text-ink no-underline hover:text-accent">Sign in</a>
-      <a href="/contact" class="rounded-md px-3 py-2 font-medium text-ink no-underline hover:text-accent">Book a demo</a>
+      <span class="mx-2 h-5 w-px bg-line" aria-hidden="true"></span>
+      <a href={site.appUrl} class="rounded-md px-3 py-2 font-medium text-ink no-underline transition-colors duration-150 hover:bg-mist hover:text-accent">Sign in</a>
+      <a href="/contact" class="hidden rounded-md px-3 py-2 font-medium text-ink no-underline transition-colors duration-150 hover:bg-mist hover:text-accent xl:inline-flex">Book a demo</a>
       <a href={site.signupUrl} class="btn btn-primary ml-1 min-h-10 py-2">Start free</a>
     </nav>
 
-    <details class="group relative md:hidden">
+    <details class="group relative lg:hidden">
       <summary
-        class="flex cursor-pointer list-none items-center gap-2 rounded-md border border-line px-3 py-2 font-medium [&::-webkit-details-marker]:hidden"
+        class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg border border-line px-3.5 py-2 font-medium transition-colors duration-150 group-open:border-line-strong group-open:bg-mist hover:bg-mist [&::-webkit-details-marker]:hidden"
       >
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
           <path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="group-open:hidden"></path>
@@ -42,7 +43,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       </summary>
       <nav
         aria-label="Mobile"
-        class="absolute right-0 mt-2 flex w-64 flex-col gap-1 rounded-xl border border-line bg-white p-2 shadow-[var(--shadow-float)]"
+        class="menu-panel absolute right-0 mt-2 flex w-[min(18rem,calc(100vw-2rem))] origin-top-right flex-col gap-1 rounded-2xl border border-line bg-white p-2 shadow-[var(--shadow-float)]"
       >
         {
           nav.map((item) => (

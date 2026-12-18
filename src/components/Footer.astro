@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
         <a href={site.appUrl} class="btn btn-ghost-dark min-h-10 py-2 text-sm">Sign in</a>
       </div>
     </div>
-    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 xl:grid-cols-5">
       {
         footerNav.map((col) => (
           <div>
@@ -25,7 +25,7 @@ const year = new Date().getFullYear();
             <ul class="mt-4 space-y-2.5 text-[0.95rem]">
               {col.links.map((l) => (
                 <li>
-                  <a href={l.href} class="text-tide-muted no-underline hover:text-white">
+                  <a href={l.href} class="text-tide-muted no-underline transition-colors duration-150 hover:text-white">
                     {l.label}
                   </a>
                 </li>

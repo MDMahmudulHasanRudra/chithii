@@ -1,0 +1,33 @@
+---
+// Visible breadcrumb trail. The same `items` go to Base as `breadcrumbs`, which sends BreadcrumbList data.
+import type { Crumb } from '../config/schema';
+interface Props {
+  items: Crumb[];
+  tone?: 'light' | 'dark';
+}
+const { items, tone = 'light' } = Astro.props;
+const all = [{ name: 'Home', href: '/' }, ...items];
+const link = tone === 'dark' ? 'text-tide-muted hover:text-white' : 'text-muted hover:text-accent';
+const current = tone === 'dark' ? 'text-tide-text' : 'text-ink';
+---
+
+<nav aria-label="Breadcrumb" class:list={['mb-4 text-sm', tone === 'dark' ? 'text-tide-muted' : 'text-muted']}>
+  <ol class="flex flex-wrap items-center gap-x-2">
+    {
+      all.map((c, i) =>
+        i < all.length - 1 ? (
+          <li class="flex items-center gap-x-2">
+            <a href={c.href} class:list={['no-underline transition-colors', link]}>
+              {c.name}
+            </a>
+            <span aria-hidden="true">/</span>
+          </li>
+        ) : (
+          <li aria-current="page" class={current}>
+            {c.name}
+          </li>
+        ),
+      )
+    }
+  </ol>
+</nav>

@@ -8,10 +8,10 @@ const { items } = Astro.props;
 <div class="divide-y divide-line rounded-2xl border border-line bg-white">
   {
     items.map((item) => (
-      <details class="group px-5 py-1 sm:px-6">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+      <details class="faq-item group px-5 py-1 sm:px-6">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold transition-colors duration-150 hover:text-accent-ink [&::-webkit-details-marker]:hidden">
           {item.q}
-          <span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-transform group-open:rotate-45" aria-hidden="true">
+          <span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-[transform,background-color,color] duration-200 group-open:rotate-45 group-open:bg-accent-soft group-open:text-accent-ink group-hover:border-line-strong" aria-hidden="true">
             +
           </span>
         </summary>

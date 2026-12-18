@@ -26,6 +26,7 @@ export const site = {
 
 export const nav = [
   { href: '/features', label: 'Features' },
+  { href: '/solutions', label: 'Solutions' },
   { href: '/integrations', label: 'Integrations' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' },
@@ -33,6 +34,16 @@ export const nav = [
 ];
 
 export const footerNav = [
+  {
+    title: 'Solutions',
+    links: [
+      { href: '/solutions/whatsapp-customer-support', label: 'WhatsApp support' },
+      { href: '/solutions/shared-inbox', label: 'Shared inbox' },
+      { href: '/solutions/bangla-ai-chatbot', label: 'Bangla AI support' },
+      { href: '/solutions/conversational-commerce', label: 'Selling in the chat' },
+      { href: '/solutions/customer-support-software-bangladesh', label: 'For Bangladesh' },
+    ],
+  },
   {
     title: 'Product',
     links: [

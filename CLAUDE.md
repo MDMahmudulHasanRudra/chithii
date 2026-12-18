@@ -28,10 +28,12 @@ Open the folder in VS Code through `chithii.code-workspace`.
 
 Preview configs for Claude are in `.claude/launch.json` (`chithii-dev`, `chithii-preview`).
 
-## Deploying — pushing to `main` is going live
+## Deploying
 
-Cloudflare Workers Builds runs `npm run build` + `npx wrangler deploy` on **every push to `main`**. So a
-push to `main` publishes to chithii.com. Work on a branch and open a PR unless the user says to push to main.
+`npm run deploy` (build + `wrangler deploy`, signed in to the Chithii Cloudflare account) publishes to chithii.com.
+Since December 2026 Cloudflare Workers Builds is **not** connected to GitHub: a push to `main` does not deploy (no
+build check appears on commits). Deploy only when the user asks, from an up-to-date `main`, and check the live
+site after. Someone has also deployed by hand from outside this repo before; `npx wrangler deployments list` shows it.
 The pricing admin portal (`/admin`) also commits `src/data/pricing.json` to `main` through the GitHub API,
 so pull before editing that file.
 
@@ -58,7 +60,9 @@ so pull before editing that file.
 - Every page: `metaTitle` ≤ 60 characters (else "<title> | Chithii"), `description` ≤ 160 characters, one `<h1>`.
 - Structured data: `src/config/schema.ts` (SoftwareApplication with offers from pricing.json, BreadcrumbList).
   Base adds Organization + WebSite on every page. Never add ratings, reviews or claims the page doesn't show.
-- Pages below `/integrations` pass `breadcrumbs` (shown on the page and sent as BreadcrumbList).
+- `/solutions/*`: one landing page per search intent, from `src/data/solutions.ts` (template
+  `src/pages/solutions/[slug].astro`). Every claim must come from `features.ts` or pricing data; no hard-coded prices.
+- Pages below `/integrations` and `/solutions` pass `breadcrumbs` (shown on the page and sent as BreadcrumbList).
 - `/llms.txt` (`src/pages/llms.txt.ts`) is the summary AI assistants read, built from the same data as the pages.
 - The Worker 301s http → https and `/x/`, `/x.html`, `/index.html` → the clean URL (`cleanPath`).
 - Product term is **workspace** (formerly "project"); data keys `projects` / `extraProject` stay for the admin portal.
@@ -77,6 +81,13 @@ so pull before editing that file.
 - Launch: grand launch is 1 January 2027 00:00 Dhaka (`site.launch`); `public/js/launch.js` flips the
   banner/popup to "open" at that moment.
 - `wrangler.jsonc` routes, not custom domains, attach chithii.com — see the comments there before touching them.
+
+## Design and motion
+
+- Shared classes in `src/styles/global.css`: `.btn-*` (press feedback), `.card`, `.card-link` (hover lift),
+  `.link-pill`. Content inside `main .section > .container-site` fades in on scroll (CSS scroll-driven, no JS).
+- Motion stays short (≤ 300 ms, ease-out) and is switched off under `prefers-reduced-motion`.
+- The launch popup opens after half the page or 20 s, once per phase — never on arrival.
 
 ## Conventions
 

@@ -49,3 +49,14 @@ export const breadcrumbSchema = (trail: Crumb[]) => ({
     item: c.href === '/' ? `${site.url}/` : new URL(c.href, site.url).href.replace(/\/$/, ''),
   })),
 });
+
+/** FAQPage for questions shown on the page (answers may hold links; tags are removed here). */
+export const faqSchema = (items: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
+  })),
+});
