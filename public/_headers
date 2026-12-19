@@ -1,8 +1,11 @@
-# Security headers: strict CSP. The only third party is Google Tag Manager (GTM-PK2HSTC4) and the Google
-# Analytics hosts its tags use (Google's CSP guidance for GTM and GA4). Tags that inject inline script
-# (GTM "Custom HTML") are still blocked by script-src.
+# Security headers: strict CSP. Allowed from outside this site:
+# - Google Tag Manager (GTM-PK2HSTC4) and the Google Analytics hosts its tags use (Google's CSP guidance for
+#   GTM and GA4). Tags that inject inline script (GTM "Custom HTML") are still blocked by script-src.
+# - Our own website chat, from app.chithii.com/api/webchat/ only. It styles itself with a <style> element whose
+#   text depends on the chat settings, so style-src-elem needs 'unsafe-inline' (a hash would break whenever the
+#   settings change). Inline style="" attributes and all inline scripts stay blocked. blob: is for chat pictures.
 /*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; style-src 'self'; script-src 'self' https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://app.chithii.com/api/webchat/ https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; style-src 'self'; style-src-elem 'self' 'unsafe-inline'; script-src 'self' https://app.chithii.com/api/webchat/ https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://app.chithii.com/api/webchat/ https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff

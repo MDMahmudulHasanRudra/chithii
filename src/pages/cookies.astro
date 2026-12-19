@@ -11,8 +11,8 @@ const toc = [
 
 <Legal
   title="Cookies"
-  description={`${n}'s website uses Google Tag Manager to measure visits. This page explains the cookies that can involve, and lists the cookies used by the ${n} app.`}
-  intro={`The website at ${site.domain} uses Google Tag Manager to understand how the site is used. In the EU, the UK and Switzerland no analytics or advertising cookies are stored.`}
+  description={`${n}'s website uses Google Tag Manager and our own website chat. This page explains what they store in your browser, and the cookies used by the ${n} app.`}
+  intro={`The website at ${site.domain} uses Google Tag Manager to understand how the site is used. In the EU, the UK and Switzerland no Google analytics or advertising cookies are stored. The site also has our own website chat, which keeps a few items in your browser’s storage.`}
   toc={toc}
 >
   <h2 id="website" class="!mt-0">This website ({site.domain})</h2>
@@ -26,9 +26,19 @@ const toc = [
       For visitors in the European Economic Area, the United Kingdom and Switzerland, Google’s Consent Mode is set to deny analytics and
       advertising storage: no such cookies are stored, and Google receives only cookieless measurements.
     </li>
-    <li>Our own pages set no cookies, and fonts and images are served from this site.</li>
     <li>
-      You can block or delete these cookies in your browser settings, or install
+      <strong>{n} website chat</strong> (our own product, from app.{site.domain}) loads on every page. It sets no cookies. It keeps these items
+      in your browser’s local and session storage: a random visitor ID, the number of visits, the pages viewed today, and, once you start a
+      chat, the ID that keeps your conversation together and what you have read.
+    </li>
+    <li>
+      With them we see which page a visitor is on now, count page views and time on a page, and continue your chat when you return. If your
+      browser sends “Do Not Track” or Global Privacy Control, page views and time are not recorded. You can remove these items by clearing
+      this site’s data in your browser.
+    </li>
+    <li>Our own pages set no cookies. They remember in local storage that you have seen the launch notice. Fonts and images are served from this site.</li>
+    <li>
+      You can block or delete Google’s cookies in your browser settings, or install
       <a href="https://tools.google.com/dlpage/gaoptout">Google’s opt-out add-on</a>. Google explains its use of data at
       <a href="https://policies.google.com/technologies/partner-sites">policies.google.com</a>.
     </li>

@@ -72,6 +72,9 @@ so pull before editing that file.
 - **Strict CSP**: no inline `<script>` and no inline `<style>`/`style=""`. Client JS goes in `public/js/*.js`
   and is loaded with `src`. Stylesheets are never inlined (`inlineStylesheets: 'never'`). A new third-party
   host must be added to `public/_headers` (and to the Worker's `SECURITY` header for responses it builds).
+- **Website chat** (our own product) loads on every page from `site.chat` in `src/config/site.ts`; its look is set in the Chithii app.
+  It is why the CSP has `style-src-elem 'unsafe-inline'`. What it stores and sends is described on `/cookies` and `/privacy`;
+  update them if its tracking settings change. To test under the CSP, build and run the `chithii-worker` preview.
 - **Keep URLs stable.** `/integrations/facebook` and `/integrations/instagram` are referenced by Meta
   app reviewers. Don't rename pages without a redirect in `public/_redirects`.
 - **Never market on the public site:** WhatsApp Legacy / QR-linked WhatsApp, Broadcast, Add Number to Groups,

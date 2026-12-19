@@ -102,5 +102,7 @@ const schema = [
       <slot />
     </main>
     <Footer />
+    <!-- Website chat (our own product). Loads last and async, so it never holds up the page. -->
+    <script is:inline src={site.chat.src} data-key={site.chat.key} async></script>
   </body>
 </html>

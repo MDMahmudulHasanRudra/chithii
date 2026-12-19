@@ -15,13 +15,16 @@ export const site = {
     support: 'support@chithii.com',
     privacy: 'privacy@chithii.com',
   },
+  // Our own Chithii website chat, on every page. Its look and behaviour are set in the Chithii app. The key is
+  // public (it is in the page); a different host must also be allowed in public/_headers.
+  chat: { src: 'https://app.chithii.com/api/webchat/widget.js', key: '2-XpK3A3M4-le2UmSp8xK0suBYkpvGLq' },
   // Grand launch: 1 January 2027, 00:00 in Dhaka (UTC+6). Before it the homepage counts down; from it on,
   // the banner and popup say Chithii is open (public/js/launch.js).
   launch: { at: '2026-12-31T18:00:00Z', label: '1 January 2027' },
   founders: ['MD Mahmudul Hasan Rudra', 'Sifat A Rabbi'],
   location: 'Dhaka, Bangladesh',
   // Legal pages: effective date of the original policies and date of this revision.
-  legal: { effective: '27 October 2026', updated: '17 November 2026' },
+  legal: { effective: '27 October 2026', updated: '20 December 2026' },
 } as const;
 
 export const nav = [
