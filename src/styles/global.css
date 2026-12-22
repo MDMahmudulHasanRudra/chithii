@@ -4,8 +4,8 @@
 @import '@fontsource-variable/jetbrains-mono';
 
 /* Chithii design system (December 2026 redesign). Read docs/design-system.md before changing it.
-   চিঠি means "letter": deep teal ink on warm letter paper, matching the teal letter-bubble logo. The page stays
-   90 to 95% neutral (paper and sand); teal is the one accent: text, the primary button, links, focus and the
+   চিঠি means "letter": deep teal ink on clean, near-white paper, matching the teal letter-bubble logo. The page stays
+   90 to 95% neutral (white and pale mint); teal is the one accent: text, the primary button, links, focus and the
    dark bands. Never violet or lavender in the design itself. */
 @theme {
   --font-sans: 'Manrope Variable', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif;
@@ -14,31 +14,31 @@
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* Grounds */
-  --color-page: #f3ede2; /* main ground: letter paper */
-  --color-sand: #e6dbc7; /* alternate ground, one step darker */
-  --color-card: #fbf8f2; /* cards and frames, one step lighter than the page */
-  --color-sunken: #ddd0b9; /* panels inside cards, inputs, code */
-  --color-white: #fbf8f2; /* white is the card colour, so no pure white ever sits on the paper */
+  --color-page: #f8faf8; /* main ground: near-white */
+  --color-sand: #e9f2ee; /* alternate ground: pale mint */
+  --color-card: #ffffff; /* cards and frames, pure white, so they lift off the page */
+  --color-sunken: #dce8e3; /* panels inside cards, inputs, code */
+  --color-white: #ffffff; /* the card colour */
 
   /* Ink and lines */
-  --color-ink: #0b3d33; /* every heading and running text: deep teal ink, 11:1 on paper */
-  --color-muted: #2f6358; /* labels, meta, a heading's quieter run-on: 5:1 on sand, 6:1 on paper */
-  --color-line: color-mix(in oklab, #0b3d33 14%, transparent); /* the one hairline */
-  --color-line-strong: color-mix(in oklab, #0b3d33 30%, transparent);
+  --color-ink: #0c2f28; /* every heading and running text: deep teal ink, 13:1 on sand */
+  --color-muted: #45635b; /* labels, meta, a heading's quieter run-on: 5.8:1 on sand, 6.3:1 on page */
+  --color-line: color-mix(in oklab, #0c2f28 14%, transparent); /* the one hairline */
+  --color-line-strong: color-mix(in oklab, #0c2f28 30%, transparent);
 
   /* The one accent: action and its states */
-  --color-brand: #0b6b58; /* a step deeper than the logo's #0d7c66, so sand text on it passes 4.5:1 */
-  --color-brand-hover: #08574a;
-  --color-brand-soft: color-mix(in oklab, #0d7c66 9%, #fbf8f2); /* icon chips, selected rows */
+  --color-brand: #0a7560; /* a step deeper than the logo's #0d7c66, so night-text on it reads at 5:1 */
+  --color-brand-hover: #085f4e;
+  --color-brand-soft: color-mix(in oklab, #0d7c66 9%, #ffffff); /* icon chips, selected rows */
   --color-brand-line: color-mix(in oklab, #0d7c66 28%, transparent);
 
   /* Inverse (dark) bands: the closing band, the footer, product windows' sidebars */
   --color-night: #0b3d33;
   --color-night-surface: #145247;
   --color-night-deep: #072b24;
-  --color-night-text: #e6dbc7;
-  --color-night-muted: #a9c2b9;
-  --color-night-line: color-mix(in oklab, #e6dbc7 20%, transparent);
+  --color-night-text: #eaf4f0;
+  --color-night-muted: #a9c7bd;
+  --color-night-line: color-mix(in oklab, #eaf4f0 20%, transparent);
 
   /* Status, used small (a dot, a badge) */
   --color-ok: #15803d;
@@ -129,7 +129,7 @@
     outline-offset: 2px;
     border-radius: 6px;
   }
-  ::selection { background: color-mix(in oklab, #0b3d33 18%, transparent); }
+  ::selection { background: color-mix(in oklab, #0c2f28 18%, transparent); }
   :lang(bn), .font-bangla { font-family: var(--font-bangla); letter-spacing: 0; }
 }
 
@@ -182,12 +182,12 @@
   .btn-primary { background: var(--color-brand); color: var(--color-night-text); }
   .btn-primary:hover { background: var(--color-brand-hover); color: var(--color-night-text); }
   .btn-secondary { background: transparent; color: var(--color-ink); border-color: var(--color-line-strong); }
-  .btn-secondary:hover { color: var(--color-ink); border-color: var(--color-ink); background: color-mix(in oklab, #0b3d33 4%, transparent); }
+  .btn-secondary:hover { color: var(--color-ink); border-color: var(--color-ink); background: color-mix(in oklab, #0c2f28 4%, transparent); }
   /* The same pair on a dark (night) band. */
   .btn-light { background: var(--color-night-text); color: var(--color-night); }
-  .btn-light:hover { background: #f3ede2; color: var(--color-night); }
-  .btn-ghost-dark { background: transparent; color: var(--color-night-text); border-color: color-mix(in oklab, #e6dbc7 40%, transparent); }
-  .btn-ghost-dark:hover { color: var(--color-night-text); border-color: var(--color-night-text); background: color-mix(in oklab, #e6dbc7 8%, transparent); }
+  .btn-light:hover { background: #f8faf8; color: var(--color-night); }
+  .btn-ghost-dark { background: transparent; color: var(--color-night-text); border-color: color-mix(in oklab, #eaf4f0 40%, transparent); }
+  .btn-ghost-dark:hover { color: var(--color-night-text); border-color: var(--color-night-text); background: color-mix(in oklab, #eaf4f0 8%, transparent); }
   .btn svg.m-arrow { transition: transform var(--m-out) var(--m-ease); }
   .btn:hover svg.m-arrow { transform: translateX(3px); }
 
@@ -377,7 +377,7 @@ html:has(.launch-dialog[open]) {
   height: 22rem;
   top: -9rem;
   right: -7rem;
-  background: rgb(230 219 199 / 0.16);
+  background: rgb(234 244 240 / 0.16);
 }
 .launch-glow-b {
   width: 18rem;
@@ -404,12 +404,12 @@ html:has(.launch-dialog[open]) {
 
 /* A gentle pulse on the "coming soon / now open" dot. */
 .launch-dot {
-  box-shadow: 0 0 0 0 rgb(230 219 199 / 0.6);
+  box-shadow: 0 0 0 0 rgb(234 244 240 / 0.6);
   animation: launch-pulse 2.4s ease-out infinite;
 }
 @keyframes launch-pulse {
-  0% { box-shadow: 0 0 0 0 rgb(230 219 199 / 0.55); }
-  70%, 100% { box-shadow: 0 0 0 7px rgb(230 219 199 / 0); }
+  0% { box-shadow: 0 0 0 0 rgb(234 244 240 / 0.55); }
+  70%, 100% { box-shadow: 0 0 0 7px rgb(234 244 240 / 0); }
 }
 
 /* A number in the countdown settles into place when it changes (launch.js adds .tick). */

@@ -94,63 +94,54 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
   <!-- Grand launch: countdown banner, then the popup (public/js/launch.js) -->
   <LaunchBanner />
 
-  <!-- Hero: what it is and for whom, two actions, the facts, then the product at full width -->
-  <section class="bg-page pt-14 pb-20 sm:pt-20 lg:pt-24 lg:pb-28">
+  <!-- Hero: the category's familiar shape (centred words, two actions, the facts), then the product at full width -->
+  <section class="bg-page pt-12 pb-20 sm:pt-16 lg:pb-28">
     <div class="container-site">
-      <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
-        <div class="lg:col-span-7">
-          <p class="eyebrow"><span lang="bn">চিঠি</span> · Built in Dhaka</p>
-          <h1 class="h1 mt-5">Shared inbox and AI for support and sales teams</h1>
+      <div class="mx-auto flex max-w-[54rem] flex-col items-center text-center">
+        <p class="eyebrow"><span lang="bn">চিঠি</span> · Built in Dhaka</p>
+        <h1 class="h1 mt-4">Shared inbox and AI for support and sales teams</h1>
+        <p class="lead mt-6">
+          WhatsApp, Messenger, Instagram, Telegram and your website chat in one inbox. Your team and AI reply together in Bangla and English.
+        </p>
+        <div class="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+          <a href={site.signupUrl} class="btn btn-primary btn-lg">
+            Start free
+            <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+          <a href="/contact" class="btn btn-secondary btn-lg">Book a demo</a>
         </div>
-        <div class="lg:col-span-5 lg:pb-2">
-          <p class="lead">
-            WhatsApp, Messenger, Instagram, Telegram and your website chat in one inbox. Your team and AI reply together in Bangla and English, with
-            routing, SLAs and reports.
-          </p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={site.signupUrl} class="btn btn-primary btn-lg">
-              Start free
-              <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </a>
-            <a href="/contact" class="btn btn-secondary btn-lg">Book a demo</a>
-          </div>
-        </div>
+        <ul class="mt-6 flex flex-col gap-x-8 gap-y-2 text-left text-[0.9375rem] sm:flex-row sm:flex-wrap sm:justify-center">
+          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-brand" />Free plan for one person</li>
+          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-brand" />Paid plans from {fromPrice} a month</li>
+          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-brand" />{trialDays}-day free trial</li>
+        </ul>
       </div>
 
-      <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-[0.9375rem] lg:mt-12">
-        <li class="flex items-center gap-2"><Icon name="tick" size={16} class="text-muted" />{channels.length} channels in one inbox</li>
-        <li class="flex items-center gap-2"><Icon name="tick" size={16} class="text-muted" />Free plan for one person</li>
-        <li class="flex items-center gap-2"><Icon name="tick" size={16} class="text-muted" />Paid plans from {fromPrice} a month, {trialDays}-day free trial</li>
-      </ul>
-
-      <div class="mt-10 lg:mt-14">
+      <div class="mt-10 lg:mt-12">
         <InboxMock />
       </div>
     </div>
   </section>
 
-  <!-- Channels -->
+  <!-- Channels: one compact row, so the second screen already shows everything that connects -->
   <section class="section section-sand">
-    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-6">
-      <div class="lg:col-span-5 lg:pr-8">
-        <h2 class="h2">Five channels, one inbox</h2>
-        <p class="lead mt-5">Customers write where they already are. Every message lands in the same list, with its whole history.</p>
-        <a href="/integrations" class="link-arrow mt-8">See all integrations <Icon name="arrow" size={16} /></a>
+    <div class="container-site">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-[46rem]">
+          <h2 class="h2">Five channels, one inbox</h2>
+          <p class="lead mt-5">Customers write where they already are. Every message lands in the same list, with its whole history.</p>
+        </div>
+        <a href="/integrations" class="link-arrow shrink-0">See all integrations <Icon name="arrow" size={16} /></a>
       </div>
-      <ul class="card divide-y divide-line overflow-hidden lg:col-span-7" aria-label="Messaging channels">
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5" aria-label="Messaging channels">
         {
-          channels.map((c) => (
-            <li>
-              <a href={c.href ?? `/integrations#${c.id}`} class="group flex items-center gap-4 px-5 py-5 text-ink no-underline transition-colors duration-200 hover:bg-brand-soft sm:gap-5 sm:px-7">
+          channels.map((c, i) => (
+            <li class:list={[i < 3 ? 'lg:col-span-2' : 'lg:col-span-3', 'xl:col-span-1', i === channels.length - 1 && 'sm:max-lg:col-span-2']}>
+              <a href={c.href ?? `/integrations#${c.id}`} class="card card-link flex h-full flex-col p-6">
                 <BrandMark logo={c.logo} class="size-11 rounded-[12px]" glyph="size-6" iconSize={22} />
-                <span class="min-w-0 flex-1">
-                  <span class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <span class="text-[1.125rem] font-medium">{c.name}</span>
-                    <span class="text-label text-muted">{channelNote[c.id ?? '']}</span>
-                  </span>
-                  <span class="mt-1 block text-ink/85">{c.body}</span>
-                </span>
-                <Icon name="arrow" size={18} class="arrow-move hidden shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] sm:block" />
+                <span class="mt-5 text-[1.125rem] leading-snug font-medium">{c.name}</span>
+                <span class="mt-1 text-label text-muted">{channelNote[c.id ?? '']}</span>
+                <span class="mt-3 text-[0.9375rem] leading-[1.55] text-ink/85">{c.body}</span>
               </a>
             </li>
           ))
@@ -288,77 +279,8 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
     </div>
   </section>
 
-  <!-- Reports -->
-  <section class="section bg-page">
-    <div class="container-site">
-      <div class="max-w-[46rem]">
-        <h2 class="h2">{totalReports} ready-made reports</h2>
-        <p class="lead mt-5">From a one-page executive view down to every customer wait. Pick a date range and export to CSV or Excel.</p>
-      </div>
-
-      <div class="mt-14 grid gap-6 lg:grid-cols-12">
-        <article class:list={[featureCard, 'lg:col-span-6']}>
-          <h3 class={cardTitle}>Human Response SLA</h3>
-          <p class={cardBody}>How fast a person, not a bot, answers, and how often within target.</p>
-          <div class={panelTall} aria-hidden="true">
-            <div class:list={[fragBase, 'max-w-[460px] p-5']}>
-              <div class="flex items-baseline justify-between">
-                <span class="font-medium">Within target · this week</span>
-                <span class="font-mono text-[12px] text-muted">15 min</span>
-              </div>
-              <div class="mt-4 space-y-3.5">
-                {
-                  slaBars.map((r, i) => (
-                    <div>
-                      <div class="flex justify-between">
-                        <span>{r.n}</span>
-                        <span class="font-mono font-medium">{r.v}%</span>
-                      </div>
-                      <div class="mt-1.5 h-2 rounded-full bg-sunken/70">
-                        <div class:list={['h-2 rounded-full', i === 0 ? 'bg-brand' : 'bg-brand/45', r.w]} />
-                      </div>
-                    </div>
-                  ))
-                }
-              </div>
-              <p class="mt-4 text-[12px] text-muted">AI and rule replies are shown but never counted.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class:list={[featureCard, 'lg:col-span-6']}>
-          <h3 class={cardTitle}>Support Activity Heatmap</h3>
-          <p class={cardBody}>When customers write to you, hour by hour across the week.</p>
-          <div class={panelTall} aria-hidden="true">
-            <div class:list={[fragBase, 'max-w-[460px] p-5']}>
-              <div class="flex items-baseline justify-between">
-                <span class="font-medium">Messages received</span>
-                <span class="font-mono text-[12px] text-muted">9am–9pm</span>
-              </div>
-              <div class="mt-4 grid grid-cols-[2.25rem_repeat(12,minmax(0,1.25rem))] gap-1 text-[12px] text-muted">
-                {
-                  days.map((d, di) => (
-                    <>
-                      <span class="self-center">{d}</span>
-                      {hours.map((h) => <span class:list={['aspect-square rounded-[3px]', heat[heatAt(di, h)]]} />)}
-                    </>
-                  ))
-                }
-              </div>
-              <div class="mt-2 grid grid-cols-[2.25rem_repeat(12,minmax(0,1.25rem))] gap-1 font-mono text-[12px] text-muted">
-                <span></span><span class="col-span-3">9</span><span class="col-span-3">12</span><span class="col-span-3">15</span><span class="col-span-3">18</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <a href="/features#reports" class="link-arrow mt-10">See all {totalReports} reports <Icon name="arrow" size={16} /></a>
-    </div>
-  </section>
-
   <!-- Commerce -->
-  <section class="section section-sand">
+  <section class="section bg-page">
     <div class="container-site">
       <div class="max-w-[46rem]">
         <h2 class="h2">Orders, payments and delivery in the chat</h2>
@@ -464,8 +386,112 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
     </div>
   </section>
 
-  <!-- Solutions -->
+  <!-- Reports -->
+  <section class="section section-sand">
+    <div class="container-site">
+      <div class="max-w-[46rem]">
+        <h2 class="h2">{totalReports} ready-made reports</h2>
+        <p class="lead mt-5">From a one-page executive view down to every customer wait. Pick a date range and export to CSV or Excel.</p>
+      </div>
+
+      <div class="mt-14 grid gap-6 lg:grid-cols-12">
+        <article class:list={[featureCard, 'lg:col-span-6']}>
+          <h3 class={cardTitle}>Human Response SLA</h3>
+          <p class={cardBody}>How fast a person, not a bot, answers, and how often within target.</p>
+          <div class={panelTall} aria-hidden="true">
+            <div class:list={[fragBase, 'max-w-[460px] p-5']}>
+              <div class="flex items-baseline justify-between">
+                <span class="font-medium">Within target · this week</span>
+                <span class="font-mono text-[12px] text-muted">15 min</span>
+              </div>
+              <div class="mt-4 space-y-3.5">
+                {
+                  slaBars.map((r, i) => (
+                    <div>
+                      <div class="flex justify-between">
+                        <span>{r.n}</span>
+                        <span class="font-mono font-medium">{r.v}%</span>
+                      </div>
+                      <div class="mt-1.5 h-2 rounded-full bg-sunken/70">
+                        <div class:list={['h-2 rounded-full', i === 0 ? 'bg-brand' : 'bg-brand/45', r.w]} />
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+              <p class="mt-4 text-[12px] text-muted">AI and rule replies are shown but never counted.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class:list={[featureCard, 'lg:col-span-6']}>
+          <h3 class={cardTitle}>Support Activity Heatmap</h3>
+          <p class={cardBody}>When customers write to you, hour by hour across the week.</p>
+          <div class={panelTall} aria-hidden="true">
+            <div class:list={[fragBase, 'max-w-[460px] p-5']}>
+              <div class="flex items-baseline justify-between">
+                <span class="font-medium">Messages received</span>
+                <span class="font-mono text-[12px] text-muted">9am–9pm</span>
+              </div>
+              <div class="mt-4 grid grid-cols-[2.25rem_repeat(12,minmax(0,1.25rem))] gap-1 text-[12px] text-muted">
+                {
+                  days.map((d, di) => (
+                    <>
+                      <span class="self-center">{d}</span>
+                      {hours.map((h) => <span class:list={['aspect-square rounded-[3px]', heat[heatAt(di, h)]]} />)}
+                    </>
+                  ))
+                }
+              </div>
+              <div class="mt-2 grid grid-cols-[2.25rem_repeat(12,minmax(0,1.25rem))] gap-1 font-mono text-[12px] text-muted">
+                <span></span><span class="col-span-3">9</span><span class="col-span-3">12</span><span class="col-span-3">15</span><span class="col-span-3">18</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <a href="/features#reports" class="link-arrow mt-10">See all {totalReports} reports <Icon name="arrow" size={16} /></a>
+    </div>
+  </section>
+
+  <!-- Pricing: buyers look for the price first, so the plans are here as well as on /pricing. Numbers from pricing.json. -->
   <section class="section bg-page">
+    <div class="container-site">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-[46rem]">
+          <h2 class="h2">Plans and prices</h2>
+          <p class="lead mt-5">AI is included in every paid plan, with no charge per AI reply. Try any of them free for {trialDays} days.</p>
+        </div>
+        <a href="/pricing" class="link-arrow shrink-0">Compare all plans <Icon name="arrow" size={16} /></a>
+      </div>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          plans.map((p) => (
+            <li>
+              <a href="/pricing" class:list={['card card-link flex h-full flex-col p-6 sm:p-8 xl:p-7', p.popular && 'border-brand']}>
+                <span class="flex min-h-8 items-center justify-between gap-3">
+                  <span class="text-[1.25rem] leading-snug font-medium">{p.name}</span>
+                  {p.popular && <span class="rounded-full bg-brand px-2.5 py-1 text-label font-medium text-night-text">Recommended</span>}
+                </span>
+                <span class="mt-5 text-[2.25rem] leading-none font-medium tracking-[-0.035em] tabular-nums">{p.price ? money('bdt', p.price.bdt.monthly) : 'Custom'}</span>
+                <span class="mt-2 text-label text-muted">{!p.price ? 'By agreement' : isFree(p) ? 'Free, no time limit' : `${money('usd', p.price.usd.monthly)} a month, billed monthly`}</span>
+                <span class="mt-5 flex-1 text-[0.9375rem] leading-[1.55] text-ink/85">{p.tagline}</span>
+                <span class="mt-6 flex flex-col gap-2 border-t border-line pt-5 text-[0.9375rem]">
+                  {[p.limits.seats, p.limits.projects, p.limits.whatsapp].map((l) => (
+                    <span class="flex items-center gap-2"><Icon name={l.startsWith('No ') ? 'minus' : 'tick'} size={16} class={l.startsWith('No ') ? 'shrink-0 text-muted' : 'shrink-0 text-brand'} />{l}</span>
+                  ))}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section class="section section-sand">
     <div class="container-site">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-[46rem]">
@@ -492,7 +518,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
   </section>
 
   <!-- FAQ -->
-  <section class="section section-sand">
+  <section class="section bg-page">
     <div class="container-site">
       <div class="max-w-[46rem]">
         <h2 class="h2">Questions and answers</h2>

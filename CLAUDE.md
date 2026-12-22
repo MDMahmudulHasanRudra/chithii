@@ -54,6 +54,7 @@ so pull before editing that file.
   portal (secrets `ADMIN_PASSWORD`, `GITHUB_TOKEN` live in the Cloudflare dashboard, never in the repo).
 - `legacy-redirects/` — getassist.pro → chithii.com URL map. `migration-source/` — archived old site; reference only.
 - `docs/seo-audit-90-day-roadmap.md` — SEO audit (8 Dec 2026) and the 90-day plan the site work follows.
+  `docs/theme-research.md` — market and buyer research behind the theme and homepage layout (22 Dec 2026).
   `docs/backlink-plan.md` — where to get listed, with ready listing copy.
 
 ## SEO
@@ -88,10 +89,10 @@ so pull before editing that file.
 
 ## Design and motion
 
-- **Read `docs/design-system.md` before any visual change.** Deep teal ink (#0b3d33) on letter paper (#f3ede2), teal `brand` (#0b6b58) for buttons and chips to match the teal logo (#0d7c66), sand
-  (#e6dbc7) for alternate sections, night bands for the close and footer; Manrope (display 500), Noto Sans Bengali
+- **Read `docs/design-system.md` before any visual change.** Deep teal ink (#0c2f28) on near-white (#f8faf8) with white cards, teal `brand` (#0a7560) for buttons and chips to match the teal logo (#0d7c66), `sand`
+  (pale mint #e9f2ee) for alternate sections, night bands for the close and footer; Manrope (display 500), Noto Sans Bengali
   for Bangla. Use the tokens (`page`, `sand`, `card`, `ink`, `muted`, `line`, `brand`, `night-*`), never the removed
-  old names (`tide*`, `accent*`, `mist`, `marigold*`), gradients, violet, pure white or shadows at rest.
+  old names (`tide*`, `accent*`, `mist`, `marigold*`), gradients, violet or shadows at rest.
 - Shared classes in `src/styles/global.css`: `container-site`, `section`, `h1`/`h2`/`h3`/`lead`/`eyebrow`, `btn btn-primary`
   / `btn-secondary` (`btn-light` / `btn-ghost-dark` on night), `card`, `card-link`, `chip-icon`, `link-arrow`, `nav-word`,
   `app-frame`. Page-only CSS goes in `src/styles/pages/<page>.css`, imported by the page.

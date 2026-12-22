@@ -1,6 +1,6 @@
 # Chithii design system (redesign, December 2026)
 
-চিঠি means "letter": **deep teal ink on warm letter paper**, matching the teal letter-bubble logo. A calm, editorial, international SaaS look: the
+চিঠি means "letter": **deep teal ink on clean, near-white paper with pale mint sections**, matching the teal letter-bubble logo. A calm, editorial, international SaaS look: the
 page stays 90 to 95% neutral, the product (shown as live HTML) brings the colour, and teal is the one
 accent. Tokens and shared classes live in `src/styles/global.css`; never add a second button, card,
 radius, hairline or link style.
@@ -9,14 +9,14 @@ radius, hairline or link style.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `page` | #f3ede2 | main ground (body) |
-| `sand` | #e6dbc7 | alternate section ground (`section-sand`), the legal page head |
-| `card` | #fbf8f2 | cards, frames, product windows (`white` is the same colour, never pure white) |
-| `sunken` | #ddd0b9 | panels inside cards, inputs, code |
-| `ink` | #0b3d33 | every heading and running text |
-| `muted` | #2f6358 | labels, meta, a heading's quieter run-on only; never paragraphs |
+| `page` | #f8faf8 | main ground (body), near-white |
+| `sand` | #e9f2ee | pale mint: alternate section ground (`section-sand`), the legal page head |
+| `card` | #ffffff | cards, frames, product windows (`white` is the same) |
+| `sunken` | #dce8e3 | panels inside cards, inputs, code |
+| `ink` | #0c2f28 | every heading and running text |
+| `muted` | #45635b | labels, meta, a heading's quieter run-on only; never paragraphs |
 | `line`, `line-strong` | ink 14% / 30% | the one hairline / a stronger border (secondary button, hover) |
-| `brand`, `brand-hover`, `brand-soft`, `brand-line` | #0b6b58, #08574a | primary button, icon chips, selected rows |
+| `brand`, `brand-hover`, `brand-soft`, `brand-line` | #0a7560, #085f4e | primary button, icon chips, selected rows |
 | `night`, `night-surface`, `night-deep`, `night-text`, `night-muted`, `night-line` | #0b3d33, #145247, #072b24 ... | dark bands: the closing CTA, the footer (night-deep), dark panels |
 | `ok`, `warn`, `alert` (+ `-soft`, `-ink`) | | status dots and badges only |
 | `wa`, `fb`, `ig`, `tg` | | real channel colours, only in product mocks beside real logos |
@@ -24,8 +24,8 @@ radius, hairline or link style.
 The old colour names (`tide*`, `accent*`, `mist`, `subtle`, `marigold*`, `cobalt*`, `bg-brand-gradient`) were removed
 in December 2026 (`cobalt*` became `brand*` when the theme moved to teal): a class using them now draws nothing.
 
-Never: gradients (no `bg-brand-gradient`, no gradient text, no glow blobs), violet or lavender, pure white
-(#fff) or black, shadows at rest, glass or blur, coloured highlight bars behind words.
+Never: gradients (no `bg-brand-gradient`, no gradient text, no glow blobs), violet or lavender, pure white as
+a page ground, black, shadows at rest, glass or blur, coloured highlight bars behind words.
 
 ## Type
 
@@ -51,10 +51,11 @@ Sentence case everywhere. Nothing under 13px. Lines at most 62 characters (`meas
   ends on its right line; use `grid lg:grid-cols-12 gap-6` with spans 4/4/4, 6/6, 5+7, 3/3/3/3.
 - Sections: `section` (padding 120/96 desktop, 72/64 phone). Alternate grounds `bg-page` and
   `section-sand`; separate sections by ground or space only, never rules or inset coloured boxes.
-- Text left-aligned on the left line (headings, section heads, pricing heads). No centred blocks wider
-  than half the width. Splits: text left, visual right, top-aligned, the same on every split; never
+- Text left-aligned on the left line (headings, section heads, pricing heads); only the homepage hero is centred. Splits: text left, visual right, top-aligned, the same on every split; never
   alternate sides.
 - Cards rows: first card on the left line, last on the right, one height per row, every row full.
+- Homepage hero: centred words, then the product at full width (the familiar shape in this category). Other pages: left.
+- Homepage order: hero, channels, AI, team, commerce, reports, prices, solutions, FAQ. Prices stay on the homepage.
 - Hero: one screen at most, h1 + one lead (15 to 30 words) + at most two buttons + the product picture.
   One hard fact on the first screen.
 
