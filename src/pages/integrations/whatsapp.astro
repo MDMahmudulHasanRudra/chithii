@@ -1,5 +1,7 @@
 ---
-import Legal from '../../layouts/Legal.astro';
+import IntegrationDoc from '../../components/integrations/IntegrationDoc.astro';
+import ChannelChat from '../../components/integrations/ChannelChat.astro';
+import Icon from '../../components/Icon.astro';
 import { site } from '../../config/site';
 const toc = [
   { id: 'what', label: 'What the integration does' },
@@ -12,23 +14,42 @@ const toc = [
 ];
 ---
 
-<Legal
+<IntegrationDoc
   title="WhatsApp integration"
   metaTitle="WhatsApp Business API (Cloud API) integration | Chithii"
   breadcrumbs={[{ name: 'Integrations', href: '/integrations' }, { name: 'WhatsApp', href: '/integrations/whatsapp' }]}
   description={`How ${site.name} connects a WhatsApp Business number through Meta's Cloud API, what you need, the 24-hour messaging window, permissions and how to disconnect.`}
   intro={`Connect a WhatsApp Business number through Meta’s official Cloud API. Customer chats arrive in your ${site.name} inbox and your team and AI answer them together.`}
-  eyebrow="Integrations · Messaging channel"
-  badge="Live"
+  logo="whatsapp"
   toc={toc}
-  dated={false}
+  facts={[
+    { label: 'Status', value: 'Live' },
+    { label: 'Connection', value: 'Official Cloud API' },
+    { label: 'Permissions', value: 'Two, listed below' },
+  ]}
 >
+  <ChannelChat
+    slot="visual"
+    label="Illustration of a WhatsApp conversation in the Chithii inbox: a customer asks about an order, the AI answers in Bangla from the knowledge base, and a teammate is typing."
+    logo="whatsapp"
+    channel="WhatsApp"
+    account="Business number"
+    customer="Nusrat Jahan"
+    initials="NJ"
+    messages={[
+      { from: 'customer', time: '16:02', text: 'Amar order ta kobe pabo? Order number 2041.' },
+      { from: 'ai', time: '16:02', text: 'আপনার অর্ডার ২০৪১ আজ কুরিয়ারে দেওয়া হয়েছে। ঢাকার ভেতরে সাধারণত ১–২ দিনে পৌঁছায়।', bangla: true },
+      { from: 'customer', time: '16:03', text: 'Thank you. Size change kora jabe?' },
+    ]}
+    typing="Farhan is typing"
+  />
+
   <h2 id="what">What the integration does</h2>
-  <ul>
-    <li>Shows WhatsApp conversations with your business number in the shared inbox, with status, assignment, notes and full history.</li>
-    <li>Sends the replies that you, your teammates or the AI write, with delivery receipts.</li>
-    <li>Sends approved message templates when you need to reach a customer outside the 24-hour window.</li>
-    <li>Feeds the same routing, SLA, escalation and reporting tools as every other channel.</li>
+  <ul class="ticks">
+    <li><Icon name="tick" size={18} />Shows WhatsApp conversations with your business number in the shared inbox, with status, assignment, notes and full history.</li>
+    <li><Icon name="tick" size={18} />Sends the replies that you, your teammates or the AI write, with delivery receipts.</li>
+    <li><Icon name="tick" size={18} />Sends approved message templates when you need to reach a customer outside the 24-hour window.</li>
+    <li><Icon name="tick" size={18} />Feeds the same routing, SLA, escalation and reporting tools as every other channel.</li>
   </ul>
   <p>
     The Official API needs no phone kept online and no QR code. {site.name} uses only the WhatsApp Business Account and numbers you choose.
@@ -42,7 +63,7 @@ const toc = [
   </ul>
 
   <h2 id="connect">How to connect</h2>
-  <ol>
+  <ol class="steps">
     <li>Sign in to {site.name} at your own address (<a href={site.appUrl}>find it here</a>) and open <strong>Settings → Messaging channels</strong>.</li>
     <li>Choose <strong>WhatsApp (Official API)</strong>. You are taken to Meta to log in.</li>
     <li>Pick or create your WhatsApp Business Account, add the number and verify it.</li>
@@ -57,26 +78,31 @@ const toc = [
   </p>
 
   <h2 id="disconnect">How to disconnect or revoke access</h2>
-  <ul>
-    <li><strong>In {site.name}:</strong> open Settings → Messaging channels and disconnect the number. New messages stop arriving straight away.</li>
-    <li>
-      <strong>In Meta Business Suite:</strong> remove {site.name} from the apps connected to your business or WhatsApp Business Account.
-      This revokes the access you granted, even if you can no longer sign in to {site.name}.
+  <ul class="my-6 grid list-none gap-4 pl-0 sm:grid-cols-2">
+    <li class="card my-0 p-6">
+      <p class="my-0 text-label font-medium text-muted">In {site.name}</p>
+      <p class="mt-2 mb-0">Open Settings → Messaging channels and disconnect the number. New messages stop arriving straight away.</p>
+    </li>
+    <li class="card my-0 p-6">
+      <p class="my-0 text-label font-medium text-muted">In Meta Business Suite</p>
+      <p class="mt-2 mb-0">Remove {site.name} from the apps connected to your business or WhatsApp Business Account. This revokes the access you granted, even if you can no longer sign in to {site.name}.</p>
     </li>
   </ul>
   <p>What happens to messages already stored after you disconnect is described on the <a href="/data-deletion">data deletion page</a>.</p>
 
   <h2 id="permissions">Permissions {site.name} asks for</h2>
+  <div class="table-card card my-6 overflow-hidden">
   <table>
     <caption class="sr-only">Permissions {site.name} requests</caption>
     <thead>
       <tr><th scope="col">Permission</th><th scope="col">Why {site.name} needs it</th><th scope="col">What it allows</th></tr>
     </thead>
     <tbody>
-      <tr><td><code>whatsapp_business_management</code></td><td>To find the WhatsApp Business Account and numbers you chose, and their approved templates.</td><td>Reading and managing settings and templates for that account.</td></tr>
-      <tr><td><code>whatsapp_business_messaging</code></td><td>To show messages sent to your number and send the replies you or the AI write.</td><td>Reading and sending WhatsApp messages for that number.</td></tr>
+      <tr><td><code>whatsapp_business_management</code></td><td data-label="Why it is needed">To find the WhatsApp Business Account and numbers you chose, and their approved templates.</td><td data-label="What it allows">Reading and managing settings and templates for that account.</td></tr>
+      <tr><td><code>whatsapp_business_messaging</code></td><td data-label="Why it is needed">To show messages sent to your number and send the replies you or the AI write.</td><td data-label="What it allows">Reading and sending WhatsApp messages for that number.</td></tr>
     </tbody>
   </table>
+  </div>
 
   <h2 id="data">How your data is handled</h2>
   <p>
@@ -84,4 +110,4 @@ const toc = [
     team, to generate suggested or automatic replies, and to send replies back. The <a href="/privacy">Privacy Policy</a> explains what is
     stored, who processes it and for how long.
   </p>
-</Legal>
+</IntegrationDoc>

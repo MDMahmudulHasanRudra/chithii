@@ -1,272 +1,292 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
 @import '@fontsource-variable/noto-sans-bengali';
+@import '@fontsource-variable/jetbrains-mono';
 
-/* Chithii palette, taken from the logo (logo/Colorful Chithii Ribbon Logo.png): the navy of the
-   "hithii" wordmark for dark surfaces and text, the ribbon's violet-blue for links and highlights,
-   its cyan on dark backgrounds, and the swoosh's orange as the warm second colour. The token names
-   (tide, accent, marigold) are kept so every page follows without edits. */
+/* Chithii design system (December 2026 redesign). Read docs/design-system.md before changing it.
+   চিঠি means "letter": cobalt ink on warm letter paper. The page stays 90 to 95% neutral (paper and sand);
+   cobalt is the one accent: text, the primary button, links, focus and the dark bands. The logo keeps its
+   own ribbon colours. Never violet or lavender in the design itself. */
 @theme {
-  --font-sans: 'Inter Variable', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-bangla: 'Noto Sans Bengali Variable', 'Inter Variable', sans-serif;
+  --font-sans: 'Manrope Variable', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: 'Noto Sans Bengali Variable', 'Manrope Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --color-tide: #0d1470;
-  --color-tide-hover: #1a22a0;
-  --color-tide-deep: #060b4f;
-  --color-tide-night: #040630;
-  --color-tide-surface: #0a0f45;
-  --color-tide-line: #1f2670;
-  --color-tide-text: #ebedff;
-  --color-tide-muted: #a6abd8;
+  /* Grounds */
+  --color-page: #f3ede2; /* main ground: letter paper */
+  --color-sand: #e6dbc7; /* alternate ground, one step darker */
+  --color-card: #fbf8f2; /* cards and frames, one step lighter than the page */
+  --color-sunken: #ddd0b9; /* panels inside cards, inputs, code */
+  --color-white: #fbf8f2; /* white is the card colour, so no pure white ever sits on the paper */
 
-  --color-ink: #070b3d;
-  --color-muted: #4b5280;
-  --color-subtle: #7c82a8;
-  --color-line: #e2e4f2;
-  --color-line-strong: #c8cbe3;
-  --color-mist: #f5f6fd;
-  --color-sunken: #eceefb;
+  /* Ink and lines */
+  --color-ink: #062b8a; /* every heading and running text */
+  --color-muted: #3253a4; /* labels, meta, a heading's quieter run-on: 5:1 on paper and sand */
+  --color-line: color-mix(in oklab, #062b8a 14%, transparent); /* the one hairline */
+  --color-line-strong: color-mix(in oklab, #062b8a 30%, transparent);
 
-  --color-accent: #4318ff;
-  --color-accent-bright: #18c6ff;
-  --color-accent-soft: #efebff;
-  --color-accent-line: #cdc2ff;
-  --color-accent-ink: #3510d6;
+  /* The one accent: action and its states */
+  --color-cobalt: #062b8a;
+  --color-cobalt-hover: #04206a;
+  --color-cobalt-soft: color-mix(in oklab, #062b8a 8%, #fbf8f2); /* icon chips, selected rows */
+  --color-cobalt-line: color-mix(in oklab, #062b8a 24%, transparent);
 
-  --color-marigold: #ff630d;
-  --color-marigold-soft: #fff1e7;
-  --color-marigold-line: #ffd0b0;
-  --color-marigold-ink: #b23c00;
+  /* Inverse (dark) bands: the closing band, the footer, product windows' sidebars */
+  --color-night: #062b8a;
+  --color-night-surface: #153a90;
+  --color-night-deep: #041d63;
+  --color-night-text: #e6dbc7;
+  --color-night-muted: #b9bfcc;
+  --color-night-line: color-mix(in oklab, #e6dbc7 20%, transparent);
 
-  /* The swoosh, end to end. */
-  --color-brand-violet: #3400fa;
-  --color-brand-purple: #9f03fb;
-  --color-brand-pink: #f50368;
-  --color-brand-amber: #fca601;
-  --color-brand-cyan: #01d1fd;
+  /* Status, used small (a dot, a badge) */
+  --color-ok: #15803d;
+  --color-ok-soft: #dcefdc;
+  --color-ok-ink: #14532d;
+  --color-warn: #b45309;
+  --color-warn-soft: #f3dfbf;
+  --color-warn-ink: #7c3a06;
+  --color-alert: #b91c1c;
+  --color-alert-soft: #f5d9d3;
 
-  --color-ok: #16a34a;
-  --color-ok-soft: #f0fdf4;
-  --color-ok-ink: #15803d;
-  --color-alert: #dc2626;
-  --color-alert-soft: #fef2f2;
-
+  /* Real channel colours (only inside product mocks and next to real logos) */
   --color-wa: #25d366;
   --color-fb: #0866ff;
   --color-ig: #e1306c;
   --color-tg: #229ed9;
 
-  --shadow-card: 0 1px 2px 0 rgb(15 42 47 / 0.05), 0 1px 6px -2px rgb(15 42 47 / 0.06);
-  --shadow-float: 0 4px 8px -4px rgb(15 42 47 / 0.12), 0 24px 48px -16px rgb(15 42 47 / 0.22);
+  /* Type scale (desktop / phone via clamp): h1 72/38, h2 48/30, h3 28/24, lead 20/18 */
+  --text-h1: clamp(2.375rem, 1.5rem + 3.2vw, 4.5rem);
+  --text-h1--line-height: 1.04;
+  --text-h2: clamp(1.875rem, 1.35rem + 1.9vw, 3rem);
+  --text-h2--line-height: 1.08;
+  --text-h3: clamp(1.5rem, 1.35rem + 0.5vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.3;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-btn: 10px;
+
+  --shadow-card: none;
+  --shadow-float: 0 12px 24px -12px rgb(6 43 138 / 0.16);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  --nav: 72px;
+  --gut: 80px;
+  --padt: 120px;
+  --padb: 96px;
+  --m-in: 140ms;
+  --m-out: 200ms;
+  --m-press: 90ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (max-width: 1023px) {
+  :root { --gut: 48px; --padt: 96px; --padb: 80px; }
+}
+@media (max-width: 639px) {
+  :root { --nav: 64px; --gut: 24px; --padt: 72px; --padb: 64px; }
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 5.5rem;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
+    scroll-padding-top: calc(var(--nav) + 16px);
+    background: var(--color-page);
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
-    font-feature-settings: 'cv11', 'ss01';
+    @apply bg-page font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.625;
   }
   h1, h2, h3, h4 {
     @apply text-ink;
+    font-family: var(--font-display);
+    font-weight: 500;
     text-wrap: balance;
-    letter-spacing: -0.022em;
+    letter-spacing: -0.03em;
   }
+  h1 { letter-spacing: -0.045em; }
+  h3, h4 { letter-spacing: -0.015em; }
   p { text-wrap: pretty; }
-  a { @apply text-accent-ink underline-offset-2; }
-  a:hover { @apply text-accent; }
+  strong, b { font-weight: 600; }
+  a { @apply text-ink underline decoration-line-strong decoration-1 underline-offset-[3px]; transition: text-decoration-color var(--m-out) var(--m-ease); }
+  a:hover { @apply decoration-ink; }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-cobalt);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
-  ::selection { background: var(--color-accent-soft); }
+  ::selection { background: color-mix(in oklab, #062b8a 18%, transparent); }
+  :lang(bn), .font-bangla { font-family: var(--font-bangla); letter-spacing: 0; }
 }
 
 @layer components {
-  .container-site {
-    @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6 lg:px-8;
+  /* The one content width: 1280px, side gutter 80 / 48 / 24. Every section, the header and the footer. */
+  .container-site,
+  .wrap {
+    width: min(100% - 2 * var(--gut), 1280px);
+    margin-inline: auto;
   }
-  .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-[0.95rem] font-semibold no-underline select-none;
-    transition:
-      background-color 180ms var(--ease-out),
-      border-color 180ms var(--ease-out),
-      color 180ms var(--ease-out),
-      box-shadow 220ms var(--ease-out),
-      transform 160ms var(--ease-out);
-  }
-  /* Pressed: a small, quick give, so every button feels like it answered the tap. */
-  .btn:active {
-    transform: scale(0.97);
-  }
-  .btn-primary {
-    @apply bg-tide text-white hover:bg-tide-hover hover:text-white;
-    box-shadow: 0 1px 2px rgb(6 11 79 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.08);
-  }
-  .btn-primary:hover {
-    box-shadow: 0 6px 16px -6px rgb(13 20 112 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.08);
-  }
-  .btn-light {
-    @apply bg-white text-tide hover:bg-mist hover:text-tide;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
-  }
-  .btn-light:hover {
-    box-shadow: 0 8px 24px -8px rgb(255 255 255 / 0.35);
-  }
-  .btn-secondary {
-    @apply border border-line-strong bg-white text-ink hover:border-tide hover:text-tide;
-  }
-  .btn-ghost-dark {
-    @apply border border-tide-line text-tide-text hover:border-tide-muted hover:text-white;
-  }
-  .eyebrow {
-    @apply text-[0.8rem] font-semibold tracking-[0.08em] text-accent uppercase;
-  }
-  /* The logo's swoosh as a fill, and as text on dark backgrounds (lighter stops, readable on navy). */
-  .bg-brand-gradient {
-    background-image: linear-gradient(90deg, var(--color-brand-violet), var(--color-brand-purple) 35%, var(--color-brand-pink) 65%, var(--color-brand-amber));
-  }
-  .text-brand-gradient {
-    background-image: linear-gradient(90deg, #8f6bff, #e45cff 35%, #ff4f8b 65%, #ffb21e);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .card {
-    @apply rounded-2xl border border-line bg-white shadow-[var(--shadow-card)];
-  }
-  /* A card that is a link: lifts a little and its border warms to the accent on hover. */
-  .card-link {
-    @apply text-ink no-underline hover:text-ink;
-    transition:
-      transform 260ms var(--ease-out),
-      box-shadow 260ms var(--ease-out),
-      border-color 200ms var(--ease-out);
-  }
-  .card-link:hover {
-    @apply border-accent-line;
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-float);
-  }
-  .card-link:active {
-    transform: translateY(-1px);
-  }
-  /* A small "read more" link with an arrow that moves on hover. */
-  .link-pill {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-accent-ink no-underline;
-    transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out);
-  }
-  .link-pill:hover {
-    @apply border-accent-line bg-accent-soft text-accent;
-  }
-  .link-pill svg,
-  .card-link .arrow-move {
-    transition: transform 200ms var(--ease-out);
-  }
-  .link-pill:hover svg,
-  .card-link:hover .arrow-move {
-    transform: translateX(3px);
-  }
+
+  /* Sections: generous, even rhythm; separation by ground change or space only. */
   .section {
-    @apply py-16 sm:py-24;
+    padding-block: var(--padt) var(--padb);
   }
-  .lead {
-    @apply text-lg leading-relaxed text-muted;
+  .section-sand { @apply bg-sand; }
+
+  /* Type helpers */
+  .h1 { font-size: var(--text-h1); line-height: 1.04; letter-spacing: -0.045em; font-weight: 500; text-wrap: balance; }
+  .h2 { font-size: var(--text-h2); line-height: 1.08; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
+  .h3 { font-size: var(--text-h3); line-height: 1.2; letter-spacing: -0.015em; font-weight: 500; }
+  .lead { font-size: var(--text-lead); line-height: 1.55; color: var(--color-ink); max-width: 62ch; }
+  .measure { max-width: 62ch; }
+  /* A small label above a heading: sentence case, never tracked capitals. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-label font-medium text-muted;
   }
+  .muted-run { color: var(--color-muted); }
+
+  /* Buttons: one pair. 44px (48 large), 10px radius, label 16/500. Hover steps 1px up, press sinks. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium no-underline select-none;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: var(--radius-btn);
+    font-size: 1rem;
+    line-height: 1;
+    border: 1px solid transparent;
+    transition:
+      background-color var(--m-out) var(--m-ease),
+      border-color var(--m-out) var(--m-ease),
+      color var(--m-out) var(--m-ease),
+      transform var(--m-out) var(--m-ease);
+  }
+  .btn-lg { min-height: 52px; padding: 0 28px; font-size: 1.0625rem; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { transform: translateY(-1px); transition-duration: var(--m-in); }
+  }
+  .btn:active { transform: translateY(1px) scale(0.985); transition-duration: var(--m-press); }
+  .btn-primary { background: var(--color-cobalt); color: var(--color-night-text); }
+  .btn-primary:hover { background: var(--color-cobalt-hover); color: var(--color-night-text); }
+  .btn-secondary { background: transparent; color: var(--color-ink); border-color: var(--color-line-strong); }
+  .btn-secondary:hover { color: var(--color-ink); border-color: var(--color-ink); background: color-mix(in oklab, #062b8a 4%, transparent); }
+  /* The same pair on a dark (night) band. */
+  .btn-light { background: var(--color-night-text); color: var(--color-night); }
+  .btn-light:hover { background: #f3ede2; color: var(--color-night); }
+  .btn-ghost-dark { background: transparent; color: var(--color-night-text); border-color: color-mix(in oklab, #e6dbc7 40%, transparent); }
+  .btn-ghost-dark:hover { color: var(--color-night-text); border-color: var(--color-night-text); background: color-mix(in oklab, #e6dbc7 8%, transparent); }
+  .btn svg.m-arrow { transition: transform var(--m-out) var(--m-ease); }
+  .btn:hover svg.m-arrow { transform: translateX(3px); }
+
+  /* Cards: barely there. One step lighter than the page, one hairline, 20px radius, no shadow at rest. */
+  .card {
+    @apply rounded-[20px] border border-line bg-card;
+  }
+  .card-dark { @apply rounded-[20px] border border-night-line bg-night-surface text-night-text; }
+  /* A card that is a link: lifts 2px, its border darkens a step, a soft shadow on hover only. */
+  .card-link {
+    @apply text-ink no-underline;
+    transition:
+      transform 180ms var(--m-ease),
+      box-shadow 180ms var(--m-ease),
+      border-color var(--m-out) var(--m-ease);
+  }
+  .card-link:hover { @apply text-ink; border-color: var(--color-line-strong); transform: translateY(-2px); box-shadow: var(--shadow-float); }
+  .card-link:active { transform: translateY(0); }
+  .card-link .arrow-move { transition: transform var(--m-out) var(--m-ease); }
+  .card-link:hover .arrow-move { transform: translateX(3px); }
+
+  /* An icon chip inside a card. */
+  .chip-icon { @apply flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-cobalt-soft text-ink; }
+
+  /* Text link with an arrow (for "See all integrations" etc.). */
+  .link-pill,
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-medium text-ink no-underline;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--m-out) var(--m-ease);
+  }
+  .link-pill:hover,
+  .link-arrow:hover { background-size: 100% 1px; }
+  .link-pill svg,
+  .link-arrow svg { transition: transform var(--m-out) var(--m-ease); }
+  .link-pill:hover svg,
+  .link-arrow:hover svg { transform: translateX(3px); }
+
+  /* Plain nav and footer words: bare at rest, a 1px line draws under them on hover. */
+  .nav-word {
+    @apply relative font-medium text-ink no-underline;
+  }
+  .nav-word::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--m-out) var(--m-ease);
+  }
+  .nav-word:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-word[aria-current='page']::after { height: 2px; transform: scaleX(1); }
+
+  /* A product window (the app shown as live HTML): one radius, one hairline, light top bar. */
+  .app-frame {
+    @apply overflow-hidden rounded-[16px] border border-line-strong bg-card;
+    box-shadow: 0 30px 60px -30px rgb(6 43 138 / 0.28);
+  }
+
+  .lead-muted { color: var(--color-muted); }
+
+  /* Old gradient classes: no gradients in the redesign. Kept only until every page has moved. */
 
   /* Long-form legal and trust pages */
   .prose-legal {
-    @apply max-w-[46rem] text-[1.02rem] leading-[1.75] text-ink;
+    @apply max-w-[44rem] text-[1.0625rem] leading-[1.75] text-ink;
   }
   .prose-legal h2 {
-    @apply mt-12 mb-3 scroll-mt-24 text-[1.4rem] leading-snug font-semibold;
+    @apply mt-14 mb-3 scroll-mt-28 text-[1.5rem] leading-snug font-medium;
   }
   .prose-legal > h2:first-child { @apply mt-0; }
-  .prose-legal h3 {
-    @apply mt-8 mb-2 text-lg font-semibold;
-  }
+  .prose-legal h3 { @apply mt-8 mb-2 text-lg font-medium; }
   .prose-legal p { @apply my-4; }
   .prose-legal ul, .prose-legal ol { @apply my-4 space-y-2 pl-6; }
-  .prose-legal ul { @apply list-disc marker:text-accent; }
+  .prose-legal ul { @apply list-disc marker:text-muted; }
   .prose-legal ol { @apply list-decimal marker:text-muted; }
-  .prose-legal strong { @apply font-semibold; }
-  .prose-legal table { @apply my-6 w-full border-collapse text-left text-[0.95rem]; }
-  .prose-legal th { @apply border-b-2 border-line bg-mist px-3 py-2.5 font-semibold; }
+  .prose-legal table { @apply my-6 w-full border-collapse text-left text-[0.97rem]; }
+  .prose-legal th { @apply border-b border-line-strong px-3 py-2.5 font-medium; }
   .prose-legal td { @apply border-b border-line px-3 py-3 align-top; }
-  .prose-legal code { @apply rounded bg-sunken px-1.5 py-0.5 font-mono text-[0.88em] text-tide [overflow-wrap:anywhere]; }
-  .prose-legal .note {
-    @apply my-6 rounded-xl border border-accent-line bg-accent-soft px-5 py-4 text-[0.97rem];
-  }
+  .prose-legal code { @apply rounded bg-sunken px-1.5 py-0.5 font-mono text-[0.86em] text-ink [overflow-wrap:anywhere]; }
+  .prose-legal .note { @apply my-6 rounded-[12px] border border-line bg-sand px-5 py-4 text-[1rem]; }
 }
 
-:root {
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-/* ---- Motion: smooth, quiet, and only for visitors who have not asked for less ------------------------- */
-
-/* The header gains a soft shadow once the page scrolls (scroll-driven, no JavaScript). */
-@supports (animation-timeline: scroll()) {
-  .site-header {
-    animation: header-raise linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 120px;
-  }
-  @keyframes header-raise {
-    from { box-shadow: 0 0 0 0 rgb(7 11 61 / 0); }
-    to { box-shadow: 0 6px 24px -12px rgb(7 11 61 / 0.18); }
-  }
-}
-
+/* ---- Motion: only the hover layer and visitor-made changes. Nothing moves on scroll. ------------------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Section content eases in as it enters the screen. Browsers without scroll-driven animations simply
-     show it; content already on screen at load is shown at once. */
-  @supports (animation-timeline: view()) {
-    main .section > .container-site > *,
-    main .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-    @keyframes reveal-up {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: none; }
-    }
-  }
-
-  /* The mobile menu opens with a short drop and fade. */
   .menu-panel {
-    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    transition: opacity var(--m-out) var(--m-ease), transform var(--m-out) var(--m-ease);
   }
   @starting-style {
-    details[open] > .menu-panel { opacity: 0; transform: translateY(-6px) scale(0.98); }
-  }
-
-  /* FAQ answers slide open. */
-  .faq-item::details-content {
-    block-size: 0;
-    overflow: hidden;
-    transition: block-size 260ms var(--ease-out), content-visibility 260ms allow-discrete;
-  }
-  .faq-item[open]::details-content {
-    block-size: auto;
+    details[open] > .menu-panel { opacity: 0; transform: translateY(-6px); }
   }
 }
-@supports (interpolate-size: allow-keywords) {
-  :root { interpolate-size: allow-keywords; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .btn:active,
-  .card-link:hover,
-  .card-link:active { transform: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .btn:hover, .btn:active, .card-link:hover { transform: none; }
 }
 
 /* ---- Grand launch: banner and popup (src/components/Launch*.astro, public/js/launch.js) ---------------- */
@@ -300,7 +320,7 @@
   }
 }
 .launch-dialog::backdrop {
-  background: rgb(4 6 48 / 0);
+  background: rgb(4 29 99 / 0);
   backdrop-filter: blur(0);
   transition:
     background-color 320ms var(--ease-out-strong),
@@ -309,12 +329,12 @@
     display 320ms allow-discrete;
 }
 .launch-dialog[open]::backdrop {
-  background: rgb(4 6 48 / 0.62);
+  background: rgb(4 29 99 / 0.6);
   backdrop-filter: blur(4px);
 }
 @starting-style {
   .launch-dialog[open]::backdrop {
-    background: rgb(4 6 48 / 0);
+    background: rgb(4 29 99 / 0);
     backdrop-filter: blur(0);
   }
 }
@@ -354,14 +374,14 @@ html:has(.launch-dialog[open]) {
   height: 22rem;
   top: -9rem;
   right: -7rem;
-  background: rgb(67 24 255 / 0.45);
+  background: rgb(230 219 199 / 0.16);
 }
 .launch-glow-b {
   width: 18rem;
   height: 18rem;
   bottom: -9rem;
   left: -6rem;
-  background: rgb(245 3 104 / 0.28);
+  background: rgb(37 211 102 / 0.12);
 }
 .launch-stars {
   position: absolute;
@@ -381,12 +401,12 @@ html:has(.launch-dialog[open]) {
 
 /* A gentle pulse on the "coming soon / now open" dot. */
 .launch-dot {
-  box-shadow: 0 0 0 0 rgb(24 198 255 / 0.6);
+  box-shadow: 0 0 0 0 rgb(230 219 199 / 0.6);
   animation: launch-pulse 2.4s ease-out infinite;
 }
 @keyframes launch-pulse {
-  0% { box-shadow: 0 0 0 0 rgb(24 198 255 / 0.55); }
-  70%, 100% { box-shadow: 0 0 0 7px rgb(24 198 255 / 0); }
+  0% { box-shadow: 0 0 0 0 rgb(230 219 199 / 0.55); }
+  70%, 100% { box-shadow: 0 0 0 7px rgb(230 219 199 / 0); }
 }
 
 /* A number in the countdown settles into place when it changes (launch.js adds .tick). */

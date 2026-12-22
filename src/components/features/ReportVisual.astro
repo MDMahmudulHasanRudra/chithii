@@ -1,0 +1,53 @@
+---
+// Executive Support Health: three headline numbers and a week of conversations as bars.
+import Frame from './Frame.astro';
+
+const kpis = [
+  { label: 'First response', value: '3m 40s' },
+  { label: 'Within SLA', value: '94%' },
+  { label: 'Missed', value: '6' },
+];
+// Literal class names so Tailwind generates them (no inline styles under the CSP).
+const days = [
+  { d: 'Sat', h: 'h-[52%]' },
+  { d: 'Sun', h: 'h-[74%]' },
+  { d: 'Mon', h: 'h-[66%]' },
+  { d: 'Tue', h: 'h-[88%]' },
+  { d: 'Wed', h: 'h-[80%]' },
+  { d: 'Thu', h: 'h-[58%]' },
+  { d: 'Fri', h: 'h-[94%]' },
+];
+---
+
+<Frame
+  title="Executive Support Health"
+  meta="Last 7 days"
+  label="Chithii report: first response 3 minutes 40 seconds, 94% within SLA, 6 missed, and a bar chart of conversations for each day of the week"
+>
+  <div class="p-4 text-[13px] sm:p-5">
+    <dl class="grid grid-cols-3 gap-3">
+      {
+        kpis.map((k) => (
+          <div class="rounded-[10px] border border-line px-3 py-2.5">
+            <dt class="truncate text-muted">{k.label}</dt>
+            <dd class="mt-1 font-mono text-[20px] leading-tight">{k.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="mt-5 flex items-baseline justify-between gap-3">
+      <span class="font-medium">Conversations per day</span>
+      <span class="text-muted">Dhaka time</span>
+    </div>
+    <div class="mt-3 flex h-36 items-end gap-2 border-b border-line">
+      {days.map((x, i) => <div class:list={['flex-1 rounded-t-[4px]', x.h, i === days.length - 1 ? 'bg-cobalt' : 'bg-cobalt/20']} />)}
+    </div>
+    <div class="mt-1.5 flex gap-2 text-muted">
+      {days.map((x) => <span class="flex-1 text-center">{x.d}</span>)}
+    </div>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <span class="rounded-[7px] border border-line-strong px-2.5 py-1 font-medium">Export CSV</span>
+      <span class="rounded-[7px] border border-line-strong px-2.5 py-1 font-medium">Export Excel</span>
+    </div>
+  </div>
+</Frame>

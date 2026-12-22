@@ -1,0 +1,91 @@
+/* Channel integration pages (/integrations/facebook, /integrations/instagram): the document under the hero.
+   Builds on .prose-legal (global.css); only what differs lives here. */
+
+.doc h2 {
+  margin-top: 4.5rem;
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.doc > h2:first-child { margin-top: 0; }
+
+/* "What the integration does": ticks instead of bullets. */
+.doc .ticks { list-style: none; padding-left: 0; }
+.doc .ticks > li { position: relative; padding-left: 2rem; }
+.doc .ticks > li > svg { position: absolute; left: 0; top: 0.3em; color: var(--color-ok); }
+
+/* "How to connect": numbered steps joined by a thin rule. */
+.doc .steps { list-style: none; padding-left: 0; counter-reset: step; }
+.doc .steps > li {
+  counter-increment: step;
+  position: relative;
+  min-height: 2.25rem;
+  padding-left: 3.25rem;
+  padding-top: 0.25rem;
+}
+.doc .steps > li + li { margin-top: 1.5rem; }
+.doc .steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 9999px;
+  background: var(--color-card);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.doc .steps > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(1.125rem - 0.5px);
+  top: 2.5rem;
+  bottom: -1.25rem;
+  width: 1px;
+  background: var(--color-line-strong);
+}
+
+/* Permission tables sit in a card. */
+.doc .table-card table { margin: 0; }
+.doc .table-card th,
+.doc .table-card td { padding-inline: 1rem; }
+.doc .table-card th:first-child,
+.doc .table-card td:first-child { padding-left: 1.5rem; }
+.doc .table-card th:last-child,
+.doc .table-card td:last-child { padding-right: 1.5rem; }
+.doc .table-card th { padding-top: 1rem; }
+.doc .table-card tbody tr:last-child td { border-bottom: 0; padding-bottom: 1.25rem; }
+@media (max-width: 639px) {
+  /* On a phone each permission becomes a short block: name, then why, then what it allows. */
+  .doc .table-card thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc .table-card tr { display: block; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--color-line); }
+  .doc .table-card tbody tr:last-child { border-bottom: 0; }
+  .doc .table-card td { display: block; padding: 0; border: 0; }
+  .doc .table-card td:first-child { padding: 0 0 0.5rem; }
+  .doc .table-card td + td { margin-top: 0.5rem; }
+  .doc .table-card td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--text-label);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .doc .table-card tbody tr:last-child td { padding-bottom: 0; }
+}
+
+/* The conversation in the hero: the typing dots breathe (rests under reduced motion). */
+.typing span { animation: typing 3s var(--m-ease) infinite; }
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.3; }
+  30% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing span { animation: none; opacity: 0.6; }
+}

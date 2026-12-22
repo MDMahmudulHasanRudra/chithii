@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import InboxMock from '../components/InboxMock.astro';
+import BrandMark from '../components/home/BrandMark.astro';
 import Icon from '../components/Icon.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
@@ -8,34 +9,55 @@ import LaunchBanner from '../components/LaunchBanner.astro';
 import LaunchPopup from '../components/LaunchPopup.astro';
 import { site } from '../config/site';
 import { softwareSchema } from '../config/schema';
-import { featureGroups, totalFeatures, totalReports } from '../data/features';
+import { totalReports } from '../data/features';
+import { integrationGroups } from '../data/integrations';
 import { isFree, money, plans, trialDays } from '../data/pricing';
-import { brandLogos } from '../data/brandLogos';
 import { solutions } from '../data/solutions';
+import '../styles/pages/home.css';
 
 const starter = plans.find((p) => p.price && !isFree(p))!;
+const fromPrice = `${money('bdt', starter.price!.bdt.monthly)} (${money('usd', starter.price!.usd.monthly)})`;
+const group = (id: string) => integrationGroups.find((g) => g.id === id)!.items;
+const channels = group('channels');
+const aiProviders = group('ai');
+const commerce = group('commerce');
 
-const channels = [
-  { name: 'WhatsApp', color: 'bg-wa', logo: 'whatsapp', href: '/integrations/whatsapp' },
-  { name: 'Messenger', color: 'bg-fb', logo: 'messenger', href: '/integrations/facebook' },
-  { name: 'Instagram', color: 'bg-ig', logo: 'instagram', href: '/integrations/instagram' },
-  { name: 'Telegram', color: 'bg-tg', logo: 'telegram', href: '/integrations#telegram' },
-  { name: 'Website chat', color: 'bg-accent-bright', logo: undefined, href: '/integrations#website-chat' },
+// Short status beside each channel (CLAUDE.md: WhatsApp only via the official Cloud API; Messenger and Instagram are Meta-approved and live).
+const channelNote: Record<string, string> = {
+  whatsapp: 'Official Cloud API',
+  messenger: 'Meta approved',
+  instagram: 'Meta approved',
+  telegram: 'Your bot',
+  'website-chat': 'Your website',
+};
+
+type Tone = 'ok' | 'warn' | 'alert';
+const slaTone: Record<Tone, string> = {
+  ok: 'bg-ok-soft text-ok-ink',
+  warn: 'bg-warn-soft text-warn-ink',
+  alert: 'bg-alert-soft text-alert',
+};
+const queue: { name: string; logo?: string; who: string; due: string; sla: string; tone: Tone }[] = [
+  { name: 'Sadia Islam', logo: 'whatsapp', who: 'Arif Hasan', due: '10:31', sla: '12:10 left', tone: 'ok' },
+  { name: 'Tanvir Ahmed', logo: 'messenger', who: 'Nadia Rahman', due: '10:22', sla: '03:24 left', tone: 'warn' },
+  { name: 'Website visitor', who: 'Tania Akter', due: '10:14', sla: 'Overdue 04:51', tone: 'alert' },
+  { name: 'Imran Kabir', logo: 'instagram', who: 'Admins', due: '09:58', sla: 'Escalated', tone: 'alert' },
+  { name: 'Rafiq Hossain', logo: 'telegram', who: 'Rudra', due: '09:47', sla: 'Answered, 6 min', tone: 'ok' },
 ];
 
-const stats = [
-  { value: '5', label: 'messaging channels in one inbox' },
-  { value: '5', label: 'AI providers to choose from' },
-  { value: `${totalReports}`, label: 'ready-made support reports' },
-  { value: `${totalFeatures}+`, label: 'capabilities, all live today' },
+const slaBars = [
+  { n: 'Rudra', v: 96, w: 'w-[96%]' },
+  { n: 'Nadia Rahman', v: 91, w: 'w-[91%]' },
+  { n: 'Arif Hasan', v: 84, w: 'w-[84%]' },
+  { n: 'Tania Akter', v: 72, w: 'w-[72%]' },
 ];
-
-const steps = [
-  { title: 'Connect your channels', body: 'Link WhatsApp, your Facebook Pages, Instagram professional accounts, a Telegram bot and your website chat. You choose exactly which accounts.' },
-  { title: 'Teach it your business', body: 'Add answers, policies and products, or import them. Chithii also learns your team’s tone from real conversations.' },
-  { title: 'Decide what AI may do', body: 'Let AI draft for review or reply on its own, set the confidence it needs, and keep rate limits and a kill switch in your hands.' },
-  { title: 'Run support as a team', body: 'Conversations are routed, timed against your SLA and handed to a person with the full history whenever AI should not answer.' },
-];
+const heat = ['bg-cobalt/10', 'bg-cobalt/20', 'bg-cobalt/35', 'bg-cobalt/55', 'bg-cobalt/75', 'bg-cobalt'];
+const days = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const hours = Array.from({ length: 12 }, (_, i) => i);
+const heatAt = (d: number, h: number) => {
+  const peak = h >= 2 && h <= 4 ? 2 : h >= 8 && h <= 10 ? 3 : 0;
+  return Math.min(5, ((d * 3 + h * 7) % 3) + peak + (d === 6 ? 0 : 1));
+};
 
 const faqs = [
   { q: 'Which channels does Chithii work with?', a: 'WhatsApp (through the official WhatsApp Business Platform), Facebook Messenger, Instagram Direct Messages, Telegram and a chat box for your own website. All of them arrive in one shared inbox.' },
@@ -48,8 +70,6 @@ const faqs = [
   { q: 'How much does Chithii cost?', a: `There is a free plan for one person. Paid plans start at ${money('bdt', starter.price!.bdt.monthly)} (${money('usd', starter.price!.usd.monthly)}) a month, with AI included and no charge per AI reply, and each can be tried free for ${trialDays} days. <a href="/pricing">See all plans and prices</a>.` },
 ];
 
-const heat = ['opacity-15', 'opacity-30', 'opacity-45', 'opacity-60', 'opacity-80', 'opacity-100'];
-
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -59,357 +79,78 @@ const faqSchema = {
     acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
   })),
 };
+
+// Shared class strings: a feature card whose panel runs off its bottom edge, the panel, and the UI on it.
+const featureCard = 'card flex flex-col overflow-hidden px-6 pt-6 sm:px-8 sm:pt-8';
+const cardTitle = 'text-[1.25rem] leading-snug font-medium';
+const cardBody = 'mt-2 text-ink/85 lg:min-h-[3.25rem]';
+const panel = 'mt-8 h-[300px] overflow-hidden rounded-t-[12px] bg-sunken/60 px-4 pt-6 sm:px-6';
+const fragBase = 'rounded-[12px] border border-line bg-card text-[13px] leading-[1.5] shadow-[var(--shadow-float)]';
+const frag = `max-w-[400px] ${fragBase}`;
+const panelTall = panel.replace('h-[300px]', 'h-[330px]');
 ---
 
 <Base jsonLd={[softwareSchema, faqSchema]}>
   <!-- Grand launch: countdown banner, then the popup (public/js/launch.js) -->
   <LaunchBanner />
 
-  <!-- Hero -->
-  <section class="relative overflow-hidden bg-tide-deep text-tide-text">
-    <div class="pointer-events-none absolute -top-40 -right-40 size-[44rem] rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -bottom-56 -left-32 size-[34rem] rounded-full bg-marigold/10 blur-3xl" aria-hidden="true"></div>
-    <div class="container-site relative pt-16 pb-20 sm:pt-24">
-      <div class="mx-auto max-w-3xl text-center">
-        <p class="inline-flex items-center gap-2 rounded-full border border-tide-line bg-tide-surface/60 px-3.5 py-1.5 text-sm font-medium text-tide-text">
-          <span class="size-1.5 rounded-full bg-accent-bright"></span>
-          Customer support and operations, built in Dhaka
-        </p>
-        <h1 class="mt-6 text-[2.6rem] leading-[1.05] font-semibold text-white sm:text-6xl">
-          Every customer conversation, <span class="text-brand-gradient">in one place.</span>
-        </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-tide-muted sm:text-xl">
-          WhatsApp, Messenger, Instagram, Telegram and your website chat, answered by your team and AI together, with routing, SLAs,
-          reports and payments built in.
-        </p>
-        <div class="mt-9 flex flex-wrap justify-center gap-3">
-          <a href={site.signupUrl} class="btn btn-light">Start free</a>
-          <a href="/contact" class="btn btn-ghost-dark">Book a demo</a>
+  <!-- Hero: what it is and for whom, two actions, the facts, then the product at full width -->
+  <section class="bg-page pt-14 pb-20 sm:pt-20 lg:pt-24 lg:pb-28">
+    <div class="container-site">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
+        <div class="lg:col-span-7">
+          <p class="eyebrow"><span lang="bn">চিঠি</span> · Built in Dhaka</p>
+          <h1 class="h1 mt-5">Shared inbox and AI for support and sales teams</h1>
         </div>
-        <ul class="mt-10 flex flex-wrap justify-center gap-2" aria-label="Supported channels">
-          {
-            channels.map((c) => (
-              <li>
-                <a href={c.href} class="inline-flex items-center gap-2 rounded-full border border-tide-line px-3 py-1.5 text-sm text-tide-text no-underline hover:border-tide-muted hover:text-white">
-                  {c.logo ? (
-                    <span class:list={['flex size-5 items-center justify-center rounded-md text-white', brandLogos[c.logo].tile]} aria-hidden="true">
-                      <svg viewBox="0 0 24 24" class="size-3.5" fill="currentColor" aria-hidden="true"><path d={brandLogos[c.logo].path} /></svg>
-                    </span>
-                  ) : (
-                    <span class:list={['size-2 rounded-full', c.color]} />
-                  )}
-                  {c.name}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <div class="lg:col-span-5 lg:pb-2">
+          <p class="lead">
+            WhatsApp, Messenger, Instagram, Telegram and your website chat in one inbox. Your team and AI reply together in Bangla and English, with
+            routing, SLAs and reports.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={site.signupUrl} class="btn btn-primary btn-lg">
+              Start free
+              <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </a>
+            <a href="/contact" class="btn btn-secondary btn-lg">Book a demo</a>
+          </div>
+        </div>
       </div>
-      <div class="mx-auto mt-14 max-w-5xl">
+
+      <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-[0.9375rem] lg:mt-12">
+        <li class="flex items-center gap-2"><Icon name="tick" size={16} class="text-muted" />{channels.length} channels in one inbox</li>
+        <li class="flex items-center gap-2"><Icon name="tick" size={16} class="text-muted" />Free plan for one person</li>
+        <li class="flex items-center gap-2"><Icon name="tick" size={16} class="text-muted" />Paid plans from {fromPrice} a month, {trialDays}-day free trial</li>
+      </ul>
+
+      <div class="mt-10 lg:mt-14">
         <InboxMock />
       </div>
     </div>
   </section>
 
-  <!-- Stats -->
-  <section class="border-b border-line bg-white">
-    <dl class="container-site grid grid-cols-2 gap-y-8 py-10 lg:grid-cols-4">
-      {
-        stats.map((s) => (
-          <div class="px-2 text-center">
-            <dt class="sr-only">{s.label}</dt>
-            <dd class="text-4xl font-semibold tracking-tight text-tide">{s.value}</dd>
-            <dd class="mt-1 text-sm text-muted">{s.label}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </section>
-
-  <!-- Product areas -->
-  <section class="section bg-white">
-    <div class="container-site">
-      <div class="max-w-2xl">
-        <p class="eyebrow">The whole platform</p>
-        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Not just an inbox. Everything a support team runs on.</h2>
-        <p class="lead mt-4">
-          Chithii replaces the patchwork of phones, spreadsheets and chat apps your team juggles today. Every module below is live and can be
-          switched on per workspace.
-        </p>
+  <!-- Channels -->
+  <section class="section section-sand">
+    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-6">
+      <div class="lg:col-span-5 lg:pr-8">
+        <h2 class="h2">Five channels, one inbox</h2>
+        <p class="lead mt-5">Customers write where they already are. Every message lands in the same list, with its whole history.</p>
+        <a href="/integrations" class="link-arrow mt-8">See all integrations <Icon name="arrow" size={16} /></a>
       </div>
-      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="card divide-y divide-line overflow-hidden lg:col-span-7" aria-label="Messaging channels">
         {
-          featureGroups.map((g, gi) => (
-            <a
-              href={`/features#${g.id}`}
-              class:list={[
-                'card card-link group flex flex-col p-6',
-                gi === featureGroups.length - 1 && featureGroups.length % 3 === 1 && 'sm:col-span-2 lg:col-span-3',
-              ]}
-            >
-              <span class="flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
-                <Icon name={g.icon} size={22} />
-              </span>
-              <h3 class="mt-5 text-lg font-semibold">{g.eyebrow}</h3>
-              <p class="mt-2 flex-1 leading-relaxed text-muted">{g.intro.split('. ')[0]}.</p>
-              <ul class="mt-4 space-y-1.5 text-[0.92rem]">
-                {g.features.slice(0, 3).map((f) => (
-                  <li class="flex gap-2">
-                    <Icon name="tick" size={16} class="mt-0.5 shrink-0 text-accent" />
-                    {f.title}
-                  </li>
-                ))}
-              </ul>
-              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink group-hover:text-accent">
-                {g.features.length} features <Icon name="arrow" size={16} class="arrow-move" />
-              </span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- AI -->
-  <section class="section bg-mist">
-    <div class="container-site grid items-center gap-12 lg:grid-cols-2">
-      <div>
-        <p class="eyebrow">AI that knows its limits</p>
-        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Answers the routine. Hands over the rest, with the reason.</h2>
-        <p class="lead mt-4">
-          AI replies only from knowledge you have verified, scores its own confidence, and passes the conversation to the right person when it
-          is not sure. Your team gets an alert that says exactly why.
-        </p>
-        <ul class="mt-8 space-y-5">
-          {
-            [
-              { icon: 'cpu', t: 'Your provider, your model', b: 'Claude, GPT, Gemini, OpenRouter or a self-hosted model. Keys stay encrypted in your workspace.' },
-              { icon: 'wand', t: 'Copilot beside every agent', b: 'Summaries, next steps, suggested replies and rewrites. It never sends on its own.' },
-              { icon: 'brain', t: 'Learns from real conversations', b: 'Finds the questions nobody has a rule for yet and proposes one.' },
-              { icon: 'shield', t: 'Safe sending', b: 'Rate limits, cooldowns and a kill switch on every automatic reply.' },
-            ].map((i) => (
-              <li class="flex gap-4">
-                <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-accent-ink shadow-[var(--shadow-card)]">
-                  <Icon name={i.icon} />
-                </span>
-                <div>
-                  <p class="font-semibold">{i.t}</p>
-                  <p class="mt-0.5 text-muted">{i.b}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="space-y-4" role="img" aria-label="Example alerts: an AI handover alert with confidence and reason, and a mood alert for an upset customer.">
-        <div class="card p-5">
-          <div class="flex items-center gap-2 text-sm font-semibold text-marigold-ink">
-            <Icon name="sparkles" size={18} /> AI assistance required
-            <span class="ml-auto text-xs font-medium text-subtle">Notification Center</span>
-          </div>
-          <dl class="mt-4 grid grid-cols-[7.5rem_1fr] gap-y-2 text-[0.9rem]">
-            <dt class="text-muted">Customer</dt><dd class="font-medium">Nusrat Jahan · WhatsApp</dd>
-            <dt class="text-muted">Message</dt><dd class="font-medium">3 ta nile discount pabo? half advance dile hobe?</dd>
-            <dt class="text-muted">AI confidence</dt><dd><span class="rounded bg-marigold-soft px-1.5 py-0.5 font-semibold text-marigold-ink">58%</span></dd>
-            <dt class="text-muted">Intent</dt><dd class="font-medium">Discount and payment terms</dd>
-            <dt class="text-muted">Reason</dt><dd class="font-medium">Discounts need a person to approve</dd>
-          </dl>
-        </div>
-        <div class="card ml-0 p-5 sm:ml-10">
-          <div class="flex items-center gap-2 text-sm font-semibold text-alert">
-            <Icon name="smile" size={18} /> 😡 Angry customer · High priority
-          </div>
-          <p class="mt-3 text-[0.9rem] text-muted">“barbar eki problem, worst service”</p>
-          <div class="mt-4 flex flex-wrap items-center gap-2 text-xs font-medium">
-            <span class="rounded-full bg-sunken px-2.5 py-1 text-muted">Concerned</span>
-            <Icon name="arrow" size={14} class="text-subtle" />
-            <span class="rounded-full bg-marigold-soft px-2.5 py-1 text-marigold-ink">Frustrated</span>
-            <Icon name="arrow" size={14} class="text-subtle" />
-            <span class="rounded-full bg-alert-soft px-2.5 py-1 text-alert">Angry</span>
-          </div>
-          <p class="mt-4 border-t border-line pt-3 text-[0.82rem] text-muted">AI replies paused, rules continue · Rudra alerted</p>
-        </div>
-        <div class="card ml-0 flex items-center gap-4 p-5 sm:ml-20">
-          <span class="flex size-10 items-center justify-center rounded-lg bg-alert-soft text-alert"><Icon name="toggle" /></span>
-          <div>
-            <p class="font-semibold">Kill switch</p>
-            <p class="text-sm text-muted">Stop every automatic reply in this workspace at once.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bangla -->
-  <section class="section bg-white">
-    <div class="container-site grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-      <div class="order-2 grid gap-3 lg:order-1" role="img" aria-label="Examples of Bangla, English and Banglish messages Chithii understands.">
-        {
-          [
-            { m: 'আমার ইন্টারনেট কাজ করছে না', tag: 'Bangla', i: 'Connection issue', bangla: true },
-            { m: 'bill kivabe generate korbo?', tag: 'Banglish', i: 'Billing question' },
-            { m: 'please call koren, urgent', tag: 'Banglish', i: 'Call requested · urgent' },
-            { m: 'Do you deliver to Chattogram?', tag: 'English', i: 'Delivery question' },
-          ].map((x) => (
-            <div class="card flex flex-wrap items-center gap-3 px-5 py-4">
-              <span class:list={['text-[1.02rem] font-medium', x.bangla && 'font-bangla']}>{x.m}</span>
-              <span class="ml-auto rounded bg-sunken px-2 py-0.5 text-xs font-semibold text-muted">{x.tag}</span>
-              <span class="rounded bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent-ink">{x.i}</span>
-            </div>
-          ))
-        }
-      </div>
-      <div class="order-1 lg:order-2">
-        <p class="eyebrow">Built in Dhaka</p>
-        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Speaks the way your customers actually write.</h2>
-        <p class="lead mt-4">
-          Customers mix Bangla, English and Banglish in the same sentence. Chithii understands all three, picks up call requests and missed
-          calls from plain text, and replies in the customer’s language with your team’s tone.
-        </p>
-        <p class="mt-4 leading-relaxed text-muted">
-          And it fits how business works here: bKash and SSLCOMMERZ payment links, Steadfast, Pathao and RedX deliveries, and reports in
-          Dhaka time.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Team ops + reports -->
-  <section class="section bg-mist">
-    <div class="container-site">
-      <div class="max-w-2xl">
-        <p class="eyebrow">Support operations</p>
-        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Nothing slips. And you can prove it.</h2>
-        <p class="lead mt-4">
-          Every customer wait has an owner and a due time. Managers see what is late before customers chase, and reports show exactly who
-          answered, how fast, and what was missed.
-        </p>
-      </div>
-      <div class="mt-12 grid gap-5 lg:grid-cols-3">
-        <div class="card p-6" role="img" aria-label="Support assignment timeline from new message to completed within SLA.">
-          <p class="flex items-center gap-2 font-semibold"><Icon name="timer" size={18} class="text-accent" /> Support assignment</p>
-          <ol class="mt-5 space-y-4 border-l-2 border-line pl-5 text-[0.9rem]">
-            <li class="relative"><span class="absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full bg-accent"></span><p class="font-medium">Customer waiting</p><p class="text-muted">10:02 · Nusrat Jahan on WhatsApp</p></li>
-            <li class="relative"><span class="absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full bg-accent"></span><p class="font-medium">Assigned to Rudra</p><p class="text-muted">10:02 · due 10:17 (15 min SLA)</p></li>
-            <li class="relative"><span class="absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full bg-ok"></span><p class="font-medium text-ok-ink">Answered in 6 min</p><p class="text-muted">10:08 · within SLA</p></li>
-          </ol>
-        </div>
-        <div class="card p-6" role="img" aria-label="Response SLA report with bars for each team member.">
-          <p class="flex items-center gap-2 font-semibold"><Icon name="chart" size={18} class="text-accent" /> Human Response SLA · this week</p>
-          <div class="mt-5 space-y-3.5 text-[0.85rem]">
-            {
-              [
-                { n: 'Rudra', v: 96, w: 'w-[96%]' },
-                { n: 'Nadia Rahman', v: 91, w: 'w-[91%]' },
-                { n: 'Arif Hasan', v: 84, w: 'w-[84%]' },
-                { n: 'Tania Akter', v: 72, w: 'w-[72%]' },
-              ].map((r) => (
-                <div>
-                  <div class="flex justify-between"><span>{r.n}</span><span class="font-semibold">{r.v}%</span></div>
-                  <div class="mt-1.5 h-2 rounded-full bg-sunken"><div class:list={['h-2 rounded-full bg-accent', r.w]} /></div>
-                </div>
-              ))
-            }
-          </div>
-          <p class="mt-5 text-xs text-subtle">Answered by a person within target. AI replies never count.</p>
-        </div>
-        <div class="card p-6" role="img" aria-label="Weekly support heatmap.">
-          <p class="flex items-center gap-2 font-semibold"><Icon name="calendar" size={18} class="text-accent" /> When customers write</p>
-          <div class="mt-5 grid grid-cols-[2rem_repeat(8,1fr)] gap-1 text-[0.65rem] text-subtle">
-            {
-              ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d, di) => (
-                <>
-                  <span class="self-center">{d}</span>
-                  {[0, 1, 2, 3, 4, 5, 6, 7].map((h) => {
-                    const v = (di * 7 + h * 5 + (h > 2 && h < 6 ? 9 : 0)) % 6;
-                    return <span class:list={['aspect-square rounded-sm bg-accent', heat[v]]} />;
-                  })}
-                </>
-              ))
-            }
-          </div>
-          <div class="mt-2 grid grid-cols-[2rem_repeat(8,1fr)] text-[0.65rem] text-subtle"><span></span><span>9a</span><span></span><span>12p</span><span></span><span>3p</span><span></span><span>6p</span><span></span></div>
-          <p class="mt-4 text-xs text-subtle">Support Activity Heatmap · one of {totalReports} reports</p>
-        </div>
-      </div>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/features#team" class="btn btn-secondary">Team and SLA features</a>
-        <a href="/features#reports" class="btn btn-secondary">See all {totalReports} reports</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Commerce -->
-  <section class="section bg-white">
-    <div class="container-site">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="eyebrow">Customers and commerce</p>
-        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">From “is this in stock?” to delivered, in one conversation.</h2>
-      </div>
-      <ol class="mt-12 grid gap-4 md:grid-cols-4">
-        {
-          [
-            { i: 'message', t: 'Customer asks', b: 'A question arrives on any channel and lands on the client’s record.' },
-            { i: 'bag', t: 'Order created', b: 'Pick products and variants from your catalogue, or from Shopify and WooCommerce.' },
-            { i: 'card', t: 'Paid in the chat', b: 'A bKash or SSLCOMMERZ link pays into your own account and settles the invoice.' },
-            { i: 'truck', t: 'Courier booked', b: 'Book Steadfast, Pathao or RedX and track it from the order.' },
-          ].map((s, n) => (
-            <li class="card relative p-6">
-              <span class="text-sm font-semibold text-subtle">Step {n + 1}</span>
-              <span class="mt-3 flex size-11 items-center justify-center rounded-xl bg-marigold-soft text-marigold-ink"><Icon name={s.i} size={22} /></span>
-              <h3 class="mt-4 font-semibold">{s.t}</h3>
-              <p class="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{s.b}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="section bg-mist">
-    <div class="container-site">
-      <div class="max-w-2xl">
-        <p class="eyebrow">Getting started</p>
-        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Live in four steps</h2>
-      </div>
-      <ol class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-        {
-          steps.map((s, n) => (
+          channels.map((c) => (
             <li>
-              <span class="flex size-10 items-center justify-center rounded-full bg-tide text-sm font-semibold text-white">{n + 1}</span>
-              <h3 class="mt-4 text-lg font-semibold">{s.title}</h3>
-              <p class="mt-2 leading-relaxed text-muted">{s.body}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <!-- Trust -->
-  <section class="section bg-white">
-    <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-      <div>
-        <p class="eyebrow">Your data</p>
-        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Your conversations stay yours.</h2>
-        <p class="lead mt-4">We process customer messages on behalf of the businesses that use Chithii, and we never sell them.</p>
-      </div>
-      <ul class="grid gap-4 sm:grid-cols-2">
-        {
-          [
-            { i: 'lock', t: 'Separated and encrypted', b: 'HTTPS everywhere, AI keys encrypted, and every workspace kept apart from every other.', h: '/security' },
-            { i: 'cpu', t: 'You choose the AI', b: 'Content goes to an AI provider only when you turn AI on, and only to the provider you picked.', h: '/ai-transparency' },
-            { i: 'plug', t: 'Disconnect any time', b: 'Remove a Page or account inside Chithii or in your own Facebook and Instagram settings.', h: '/integrations/facebook' },
-            { i: 'trash', t: 'Deletion on request', b: 'Anyone can ask for their data to be deleted. We act within 30 days of verifying it.', h: '/data-deletion' },
-          ].map((x) => (
-            <li>
-              <a href={x.h} class="card flex h-full gap-4 p-5 text-ink no-underline hover:text-ink hover:shadow-[var(--shadow-float)]">
-                <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-ink"><Icon name={x.i} /></span>
-                <span>
-                  <span class="block font-semibold">{x.t}</span>
-                  <span class="mt-1 block text-[0.95rem] text-muted">{x.b}</span>
+              <a href={c.href ?? `/integrations#${c.id}`} class="group flex items-center gap-4 px-5 py-5 text-ink no-underline transition-colors duration-200 hover:bg-cobalt-soft sm:gap-5 sm:px-7">
+                <BrandMark logo={c.logo} class="size-11 rounded-[12px]" glyph="size-6" iconSize={22} />
+                <span class="min-w-0 flex-1">
+                  <span class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <span class="text-[1.125rem] font-medium">{c.name}</span>
+                    <span class="text-label text-muted">{channelNote[c.id ?? '']}</span>
+                  </span>
+                  <span class="mt-1 block text-ink/85">{c.body}</span>
                 </span>
+                <Icon name="arrow" size={18} class="arrow-move hidden shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] sm:block" />
               </a>
             </li>
           ))
@@ -418,43 +159,348 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- Solutions: what teams use Chithii for (search-intent pages) -->
-  <section class="section bg-white">
+  <!-- AI -->
+  <section class="section bg-page">
     <div class="container-site">
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <div class="max-w-2xl">
-          <p class="eyebrow">Solutions</p>
-          <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Start with the problem you want solved.</h2>
-        </div>
-        <a href="/solutions" class="link-pill">All solutions <Icon name="arrow" size={16} /></a>
+      <div class="max-w-[46rem]">
+        <h2 class="h2">AI that answers from your knowledge <span class="muted-run">and hands over when it is not sure</span></h2>
+        <p class="lead mt-5">It replies in Bangla, English or Banglish from the answers and policies you add. Every reply carries a confidence score.</p>
       </div>
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {
-          solutions.map((s) => (
-            <a href={`/solutions/${s.slug}`} class="card card-link group flex flex-col p-5">
-              <span class="flex size-10 items-center justify-center rounded-lg bg-accent-soft text-accent-ink">
-                <Icon name={s.icon} size={20} />
-              </span>
-              <h3 class="mt-4 flex-1 font-semibold">{s.name}</h3>
-              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink">
-                Read more <Icon name="arrow" size={16} class="arrow-move" />
-              </span>
-            </a>
-          ))
-        }
+
+      <div class="mt-14 grid gap-6 lg:grid-cols-12">
+        <article class:list={[featureCard, 'lg:col-span-6 xl:col-span-4']}>
+          <h3 class={cardTitle}>Answers in the customer’s language</h3>
+          <p class={cardBody}>From your knowledge base, in your team’s tone.</p>
+          <div class={panel} aria-hidden="true">
+            <div class:list={[frag, 'space-y-3 p-4']}>
+              <div class="flex items-center gap-2 text-[12px] text-muted"><BrandMark logo="messenger" class="size-4 rounded-[5px]" /> Tanvir Ahmed · Messenger</div>
+              <p class="w-fit rounded-[12px] rounded-tl-[4px] border border-line px-3 py-2">Chattogram e delivery charge koto?</p>
+              <div class="ml-auto w-fit max-w-[92%] rounded-[12px] rounded-tr-[4px] border border-cobalt-line bg-cobalt-soft px-3 py-2">
+                <p class="flex items-center gap-1.5 text-[12px] font-medium"><Icon name="sparkles" size={12} /> AI reply <span class="font-mono text-muted">94%</span></p>
+                <p class="mt-1 font-bangla">চট্টগ্রামে ডেলিভারি চার্জ ৳১২০, ২–৩ দিনে পৌঁছে যাবে।</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[12px]">
+                <span class="rounded bg-sunken/70 px-1.5 py-px">Source: Delivery policy</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class:list={[featureCard, 'lg:col-span-6 xl:col-span-4']}>
+          <h3 class={cardTitle}>Hands over with the reason</h3>
+          <p class={cardBody}>Below your threshold, a person takes over and sees why.</p>
+          <div class={panel} aria-hidden="true">
+            <div class={frag}>
+              <div class="flex items-center gap-2 border-b border-line px-4 py-3">
+                <span class="flex size-7 items-center justify-center rounded-md bg-warn-soft text-warn-ink"><Icon name="bell" size={15} /></span>
+                <span class="font-medium">AI assistance required</span>
+                <span class="ml-auto font-mono text-[12px] text-muted">10:04</span>
+              </div>
+              <dl class="grid grid-cols-[6.5rem_1fr] gap-y-2.5 px-4 py-3.5">
+                <dt class="text-muted">Customer</dt>
+                <dd class="flex min-w-0 items-center gap-1.5"><BrandMark logo="whatsapp" class="size-4 rounded-[5px]" /><span class="truncate">Nusrat Jahan</span></dd>
+                <dt class="text-muted">Confidence</dt>
+                <dd><span class="rounded bg-warn-soft px-1.5 py-px font-mono font-medium text-warn-ink">58%</span> <span class="text-muted">of 75% needed</span></dd>
+                <dt class="text-muted">Reason</dt>
+                <dd>Discounts need a person to approve</dd>
+                <dt class="text-muted">Assigned</dt>
+                <dd>Rudra · Sales team</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class:list={[featureCard, 'lg:col-span-12 xl:col-span-4']}>
+          <h3 class={cardTitle}>Uses the AI you choose</h3>
+          <p class={cardBody}>Each workspace picks its provider and model, with its own encrypted key.</p>
+          <div class={panel} aria-hidden="true">
+            <div class={frag}>
+              <p class="border-b border-line px-4 py-3 font-medium">AI provider</p>
+              <ul class="px-2 py-1.5">
+                {
+                  aiProviders.map((p, i) => (
+                    <li class:list={['flex items-center gap-2.5 rounded-[8px] px-2 py-1.5', i === 0 && 'bg-cobalt-soft']}>
+                      <BrandMark logo={p.logo} class="size-6 rounded-[6px]" />
+                      <span class="truncate">{p.name}</span>
+                      <span class:list={['ml-auto flex size-4 shrink-0 items-center justify-center rounded-full border', i === 0 ? 'border-cobalt' : 'border-line-strong']}>
+                        {i === 0 && <span class="size-2 rounded-full bg-cobalt" />}
+                      </span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <a href="/features#ai" class="link-arrow mt-10">See AI and automation <Icon name="arrow" size={16} /></a>
+    </div>
+  </section>
+
+  <!-- Team and SLAs -->
+  <section class="section section-sand">
+    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-6">
+      <div class="lg:col-span-5 lg:pr-8">
+        <h2 class="h2">Routing and SLAs for the whole team</h2>
+        <p class="lead mt-5">Each new conversation goes to one person. Every wait has a due time, and overdue ones reach a manager before the customer chases.</p>
+        <ul class="mt-8 space-y-4">
+          <li class="flex gap-4"><span class="chip-icon"><Icon name="route" /></span><span class="pt-2">Round robin or least busy, respecting the roster and leave</span></li>
+          <li class="flex gap-4"><span class="chip-icon"><Icon name="timer" /></span><span class="pt-2">Overdue waits alert managers, then escalate to admins</span></li>
+          <li class="flex gap-4"><span class="chip-icon"><Icon name="calendar" /></span><span class="pt-2">Shifts, roster and leave in the same place</span></li>
+        </ul>
+        <a href="/features#team" class="link-arrow mt-8">See team features <Icon name="arrow" size={16} /></a>
+      </div>
+
+      <div class="rounded-[20px] bg-sunken/60 p-4 sm:p-8 lg:col-span-7" aria-hidden="true">
+        <div class={fragBase}>
+          <div class="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-5">
+            <Icon name="timer" size={16} />
+            <span class="text-[14px] font-medium">Support assignment</span>
+            <span class="ml-auto flex gap-1.5 text-[12px] font-medium">
+              <span class="rounded-md bg-cobalt px-2 py-0.5 text-night-text">Today</span>
+              <span class="hidden rounded-md border border-line px-2 py-0.5 sm:inline">15 min SLA</span>
+            </span>
+          </div>
+          <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 border-b border-line px-4 py-2 text-[12px] text-muted sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_3.5rem_auto] sm:px-5">
+            <span>Customer</span><span class="hidden sm:block">Assignee</span><span class="hidden sm:block">Due</span><span class="text-right">SLA</span>
+          </div>
+          <ul>
+            {
+              queue.map((r) => (
+                <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b border-line px-4 py-3 last:border-b-0 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_3.5rem_auto] sm:px-5">
+                  <span class="flex min-w-0 items-center gap-2.5">
+                    <BrandMark logo={r.logo} class="size-5 rounded-[6px]" iconSize={12} />
+                    <span class="min-w-0">
+                      <span class="block truncate font-medium">{r.name}</span>
+                      <span class="block truncate text-[12px] text-muted sm:hidden">{r.who}</span>
+                    </span>
+                  </span>
+                  <span class="hidden truncate sm:block">{r.who}</span>
+                  <span class="hidden font-mono text-[12px] text-muted sm:block">{r.due}</span>
+                  <span class:list={['justify-self-end rounded px-1.5 py-px font-mono text-[12px] font-medium whitespace-nowrap', slaTone[r.tone]]}>{r.sla}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section bg-mist">
-    <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-      <div>
-        <p class="eyebrow">Questions</p>
-        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Frequently asked</h2>
-        <p class="lead mt-4">Anything else? Email <a href={`mailto:${site.email.contact}`}>{site.email.contact}</a>.</p>
+  <!-- Reports -->
+  <section class="section bg-page">
+    <div class="container-site">
+      <div class="max-w-[46rem]">
+        <h2 class="h2">{totalReports} ready-made reports</h2>
+        <p class="lead mt-5">From a one-page executive view down to every customer wait. Pick a date range and export to CSV or Excel.</p>
       </div>
-      <FAQ items={faqs} />
+
+      <div class="mt-14 grid gap-6 lg:grid-cols-12">
+        <article class:list={[featureCard, 'lg:col-span-6']}>
+          <h3 class={cardTitle}>Human Response SLA</h3>
+          <p class={cardBody}>How fast a person, not a bot, answers, and how often within target.</p>
+          <div class={panelTall} aria-hidden="true">
+            <div class:list={[fragBase, 'max-w-[460px] p-5']}>
+              <div class="flex items-baseline justify-between">
+                <span class="font-medium">Within target · this week</span>
+                <span class="font-mono text-[12px] text-muted">15 min</span>
+              </div>
+              <div class="mt-4 space-y-3.5">
+                {
+                  slaBars.map((r, i) => (
+                    <div>
+                      <div class="flex justify-between">
+                        <span>{r.n}</span>
+                        <span class="font-mono font-medium">{r.v}%</span>
+                      </div>
+                      <div class="mt-1.5 h-2 rounded-full bg-sunken/70">
+                        <div class:list={['h-2 rounded-full', i === 0 ? 'bg-cobalt' : 'bg-cobalt/45', r.w]} />
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+              <p class="mt-4 text-[12px] text-muted">AI and rule replies are shown but never counted.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class:list={[featureCard, 'lg:col-span-6']}>
+          <h3 class={cardTitle}>Support Activity Heatmap</h3>
+          <p class={cardBody}>When customers write to you, hour by hour across the week.</p>
+          <div class={panelTall} aria-hidden="true">
+            <div class:list={[fragBase, 'max-w-[460px] p-5']}>
+              <div class="flex items-baseline justify-between">
+                <span class="font-medium">Messages received</span>
+                <span class="font-mono text-[12px] text-muted">9am–9pm</span>
+              </div>
+              <div class="mt-4 grid grid-cols-[2.25rem_repeat(12,minmax(0,1.25rem))] gap-1 text-[12px] text-muted">
+                {
+                  days.map((d, di) => (
+                    <>
+                      <span class="self-center">{d}</span>
+                      {hours.map((h) => <span class:list={['aspect-square rounded-[3px]', heat[heatAt(di, h)]]} />)}
+                    </>
+                  ))
+                }
+              </div>
+              <div class="mt-2 grid grid-cols-[2.25rem_repeat(12,minmax(0,1.25rem))] gap-1 font-mono text-[12px] text-muted">
+                <span></span><span class="col-span-3">9</span><span class="col-span-3">12</span><span class="col-span-3">15</span><span class="col-span-3">18</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <a href="/features#reports" class="link-arrow mt-10">See all {totalReports} reports <Icon name="arrow" size={16} /></a>
+    </div>
+  </section>
+
+  <!-- Commerce -->
+  <section class="section section-sand">
+    <div class="container-site">
+      <div class="max-w-[46rem]">
+        <h2 class="h2">Orders, payments and delivery in the chat</h2>
+        <p class="lead mt-5">Create the order, take payment into your own merchant account and book the courier without leaving the conversation.</p>
+      </div>
+
+      <div class="mt-14 grid gap-6 lg:grid-cols-12">
+        <article class:list={[featureCard, 'lg:col-span-6 xl:col-span-4']}>
+          <h3 class={cardTitle}>Creates the order</h3>
+          <p class={cardBody}>Products, variants and stock from your catalogue, Shopify or WooCommerce.</p>
+          <div class={panel} aria-hidden="true">
+            <div class:list={[frag, 'p-4']}>
+              <div class="flex items-baseline justify-between">
+                <span class="font-medium">Order <span class="font-mono">#1042</span></span>
+                <span class="rounded bg-ok-soft px-1.5 py-px text-[12px] font-medium text-ok-ink">Confirmed</span>
+              </div>
+              <div class="mt-3 flex items-center gap-3 rounded-[8px] bg-sunken/50 p-2.5">
+                <span class="flex size-9 items-center justify-center rounded-md bg-cobalt-soft"><Icon name="bag" size={16} /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate font-medium">Blue kurti, M</span>
+                  <span class="block font-mono text-[12px] text-muted">KRT-BLU-M · 14 in stock</span>
+                </span>
+                <span class="font-mono">× 3</span>
+              </div>
+              <dl class="mt-3 space-y-1.5">
+                <div class="flex justify-between"><dt>Subtotal</dt><dd class="font-mono">৳4,350</dd></div>
+                <div class="flex justify-between"><dt>Discount 10%</dt><dd class="font-mono">−৳435</dd></div>
+                <div class="flex justify-between"><dt>Delivery</dt><dd class="font-mono">৳60</dd></div>
+                <div class="flex justify-between border-t border-line pt-1.5 font-medium"><dt>Total</dt><dd class="font-mono">৳3,975</dd></div>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <article class:list={[featureCard, 'lg:col-span-6 xl:col-span-4']}>
+          <h3 class={cardTitle}>Takes payment in the chat</h3>
+          <p class={cardBody}>A bKash or SSLCOMMERZ link that pays into your own account.</p>
+          <div class={panel} aria-hidden="true">
+            <div class="max-w-[400px] space-y-2.5 text-[13px] leading-[1.5]">
+              <div class="ml-auto w-fit max-w-[88%] rounded-[12px] rounded-tr-[4px] bg-cobalt px-3 py-2 text-night-text">৳500 advance bKash e din, baki ta cash on delivery.</div>
+              <div class:list={[frag, 'ml-auto max-w-[88%] p-3']}>
+                <div class="flex items-center gap-2.5">
+                  <BrandMark logo="bkash" class="size-8 rounded-[8px]" glyph="size-5" />
+                  <span class="min-w-0">
+                    <span class="block font-medium">bKash payment</span>
+                    <span class="block text-[12px] text-muted">Order <span class="font-mono">#1042</span></span>
+                  </span>
+                  <span class="ml-auto font-mono font-medium">৳500</span>
+                </div>
+                <div class="mt-2.5 flex items-center gap-2 rounded-[8px] bg-ok-soft px-2.5 py-1.5 text-[12px] font-medium text-ok-ink">
+                  <span class="size-1.5 rounded-full bg-ok"></span> Paid <span class="font-mono">10:07</span> · invoice settled
+                </div>
+              </div>
+              <p class="w-fit rounded-[12px] rounded-tl-[4px] border border-line bg-card px-3 py-2">Pay korlam, thank you</p>
+            </div>
+          </div>
+        </article>
+
+        <article class:list={[featureCard, 'lg:col-span-12 xl:col-span-4']}>
+          <h3 class={cardTitle}>Books the courier</h3>
+          <p class={cardBody}>Steadfast, Pathao or RedX, booked and tracked from the order.</p>
+          <div class={panel} aria-hidden="true">
+            <div class={frag}>
+              <p class="border-b border-line px-4 py-3 font-medium">Book delivery · <span class="font-mono">#1042</span></p>
+              <ul class="px-2 py-1.5">
+                {
+                  [
+                    { logo: 'steadfast', n: 'Steadfast', on: true },
+                    { logo: 'pathao', n: 'Pathao Courier' },
+                    { logo: 'redx', n: 'RedX' },
+                  ].map((c) => (
+                    <li class:list={['flex items-center gap-2.5 rounded-[8px] px-2 py-2', c.on && 'bg-cobalt-soft']}>
+                      <BrandMark logo={c.logo} class="size-7 rounded-[7px]" />
+                      <span>{c.n}</span>
+                      <span class:list={['ml-auto flex size-4 items-center justify-center rounded-full border', c.on ? 'border-cobalt' : 'border-line-strong']}>
+                        {c.on && <span class="size-2 rounded-full bg-cobalt" />}
+                      </span>
+                    </li>
+                  ))
+                }
+              </ul>
+              <div class="mx-4 mb-4 flex items-center gap-2 rounded-[8px] bg-ok-soft px-2.5 py-1.5 text-[12px] font-medium text-ok-ink">
+                <Icon name="truck" size={14} /> Pickup booked · tracking added
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-12 flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10">
+        <p class="shrink-0 text-label font-medium text-muted">Works with</p>
+        <ul class="flex flex-wrap gap-x-7 gap-y-4" aria-label="Commerce, payment and delivery integrations">
+          {
+            commerce.map((c) => (
+              <li class="flex items-center gap-2.5">
+                <BrandMark logo={c.logo} class="size-7 rounded-[7px]" />
+                <span class="font-medium">{c.name}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section class="section bg-page">
+    <div class="container-site">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-[46rem]">
+          <h2 class="h2">Solutions for common jobs</h2>
+          <p class="lead mt-5">Five starting points, each with the problems it solves and how Chithii handles them.</p>
+        </div>
+        <a href="/solutions" class="link-arrow shrink-0">See all solutions <Icon name="arrow" size={16} /></a>
+      </div>
+      <ul class="mt-14 grid gap-6 lg:grid-cols-12">
+        {
+          solutions.map((s, i) => (
+            <li class:list={[i < 2 ? 'lg:col-span-6' : 'lg:col-span-4']}>
+              <a href={`/solutions/${s.slug}`} class="card card-link flex h-full flex-col p-6 sm:p-8">
+                <span class="chip-icon"><Icon name={s.icon} /></span>
+                <span class="mt-6 text-[1.25rem] leading-snug font-medium">{s.name}</span>
+                <span class="mt-2 flex-1 text-ink/85">{s.problems[0]}</span>
+                <Icon name="arrow" size={18} class="arrow-move mt-6" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-sand">
+    <div class="container-site">
+      <div class="max-w-[46rem]">
+        <h2 class="h2">Questions and answers</h2>
+        <p class="lead mt-5">Anything else? Email <a href={`mailto:${site.email.contact}`}>{site.email.contact}</a>.</p>
+      </div>
+      <div class="mt-12">
+        <FAQ items={faqs} />
+      </div>
     </div>
   </section>
 

@@ -1,4 +1,7 @@
 ---
+// Site header: opaque paper, one hairline, the same at every scroll depth. Plain words that draw a line on
+// hover, Sign in as a plain word, Start free as the one filled button. Under 1280px a full-width menu sheet
+// (a native <details>, so it works without JavaScript).
 import Logo from './Logo.astro';
 import { nav, site } from '../config/site';
 
@@ -6,60 +9,58 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
 ---
 
-<header class="site-header no-print sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-  <div class="bg-brand-gradient absolute inset-x-0 top-0 h-[3px]" aria-hidden="true"></div>
-  <div class="container-site flex h-[4.5rem] items-center justify-between gap-4">
-    <a href="/" class="-ml-1 rounded-md p-1 no-underline" aria-label={`${site.name} home`}>
-      <Logo class="h-11" />
+<header class="site-header no-print sticky top-0 z-40 border-b border-line bg-page">
+  <div class="container-site flex h-[var(--nav)] items-center justify-between gap-6">
+    <a href="/" class="-ml-1 shrink-0 rounded-md p-1 no-underline" aria-label={`${site.name} home`}>
+      <Logo class="h-10 sm:h-11" />
     </a>
 
-    <nav aria-label="Main" class="hidden items-center gap-0.5 lg:flex">
+    <nav aria-label="Main" class="hidden items-center gap-8 xl:flex">
       {
         nav.map((item) => (
-          <a
-            href={item.href}
-            aria-current={isCurrent(item.href) ? 'page' : undefined}
-            class="rounded-md px-3 py-2 font-medium text-ink no-underline transition-colors duration-150 hover:bg-mist hover:text-accent aria-[current=page]:text-accent"
-          >
+          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} class="nav-word text-[0.95rem]">
             {item.label}
           </a>
         ))
       }
-      <span class="mx-2 h-5 w-px bg-line" aria-hidden="true"></span>
-      <a href={site.appUrl} class="rounded-md px-3 py-2 font-medium text-ink no-underline transition-colors duration-150 hover:bg-mist hover:text-accent">Sign in</a>
-      <a href="/contact" class="hidden rounded-md px-3 py-2 font-medium text-ink no-underline transition-colors duration-150 hover:bg-mist hover:text-accent xl:inline-flex">Book a demo</a>
-      <a href={site.signupUrl} class="btn btn-primary ml-1 min-h-10 py-2">Start free</a>
     </nav>
 
-    <details class="group relative lg:hidden">
-      <summary
-        class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg border border-line px-3.5 py-2 font-medium transition-colors duration-150 group-open:border-line-strong group-open:bg-mist hover:bg-mist [&::-webkit-details-marker]:hidden"
-      >
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-          <path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="group-open:hidden"></path>
-          <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="hidden group-open:block"></path>
-        </svg>
-        Menu
-      </summary>
-      <nav
-        aria-label="Mobile"
-        class="menu-panel absolute right-0 mt-2 flex w-[min(18rem,calc(100vw-2rem))] origin-top-right flex-col gap-1 rounded-2xl border border-line bg-white p-2 shadow-[var(--shadow-float)]"
-      >
-        {
-          nav.map((item) => (
-            <a
-              href={item.href}
-              aria-current={isCurrent(item.href) ? 'page' : undefined}
-              class="rounded-md px-3 py-2.5 font-medium text-ink no-underline hover:bg-mist aria-[current=page]:text-accent"
-            >
-              {item.label}
-            </a>
-          ))
-        }
-        <a href={site.appUrl} class="rounded-md px-3 py-2.5 font-medium text-ink no-underline hover:bg-mist">Sign in</a>
-        <a href="/contact" class="rounded-md px-3 py-2.5 font-medium text-ink no-underline hover:bg-mist">Book a demo</a>
-        <a href={site.signupUrl} class="btn btn-primary mt-1">Start free</a>
-      </nav>
-    </details>
+    <div class="hidden items-center gap-6 xl:flex">
+      <a href={site.appUrl} class="nav-word text-[0.95rem]">Sign in</a>
+      <a href={site.signupUrl} class="btn btn-primary">Start free</a>
+    </div>
+
+    <div class="flex items-center gap-3 xl:hidden">
+      <a href={site.signupUrl} class="btn btn-primary hidden sm:inline-flex">Start free</a>
+      <details class="group">
+        <summary
+          class="btn btn-secondary size-11 cursor-pointer list-none !p-0 [&::-webkit-details-marker]:hidden"
+          aria-label="Menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="group-open:hidden"></path>
+            <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="hidden group-open:block"></path>
+          </svg>
+        </summary>
+        <nav
+          aria-label="Mobile"
+          class="menu-panel fixed inset-x-0 top-[var(--nav)] bottom-0 z-40 flex flex-col overflow-y-auto border-t border-line bg-page px-[var(--gut)] pt-2 pb-8"
+        >
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class="flex min-h-14 items-center border-b border-line text-lg font-medium text-ink no-underline aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <a href={site.appUrl} class="flex min-h-14 items-center border-b border-line text-lg font-medium text-ink no-underline">Sign in</a>
+          <a href={site.signupUrl} class="btn btn-primary btn-lg mt-6 w-full">Start free</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>

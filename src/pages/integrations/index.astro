@@ -1,9 +1,35 @@
 ---
-import { brandLogos } from '../../data/brandLogos';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import CTA from '../../components/CTA.astro';
+import LogoTile from '../../components/integrations/LogoTile.astro';
 import { integrationGroups } from '../../data/integrations';
+
+// Our own features have no platform logo: an ink icon chip stands in.
+const ownIcon: Record<string, string> = {
+  'Website chat': 'message',
+  'Public API': 'code',
+  'Signed webhooks': 'send',
+  Forge: 'book',
+};
+
+const total = integrationGroups.reduce((n, g) => n + g.items.length, 0);
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
+const groupCount = words[integrationGroups.length] ?? String(integrationGroups.length);
+
+// Every row of cards is full: split n cards into rows of at most four, larger rows first (5 = 3+2, 7 = 4+3).
+const span: Record<number, string> = { 1: 'lg:col-span-12', 2: 'lg:col-span-6', 3: 'lg:col-span-4', 4: 'lg:col-span-3' };
+function spans(n: number): string[] {
+  const rows = Math.ceil(n / 4);
+  const out: string[] = [];
+  let left = n;
+  for (let r = rows; r > 0; r--) {
+    const len = Math.ceil(left / r);
+    for (let k = 0; k < len; k++) out.push(span[len]);
+    left -= len;
+  }
+  return out;
+}
 ---
 
 <Base
@@ -11,82 +37,102 @@ import { integrationGroups } from '../../data/integrations';
   metaTitle="Integrations: WhatsApp, Shopify, bKash, couriers | Chithii"
   description="Connect WhatsApp, Messenger, Instagram, Telegram, website chat, your AI provider, Shopify, WooCommerce, bKash, SSLCOMMERZ, Steadfast, Pathao, RedX and more."
 >
-  <section class="border-b border-line bg-mist">
-    <div class="container-site py-14 sm:py-20">
-      <p class="eyebrow">Integrations</p>
-      <h1 class="mt-3 max-w-3xl text-4xl font-semibold sm:text-5xl">Works with the tools your business already runs on.</h1>
-      <p class="lead mt-5 max-w-2xl">
-        Messaging channels, AI providers, stores, payment gateways, couriers and automation tools, all connected from your workspace’s settings.
-      </p>
+  <section class="section">
+    <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">Integrations</p>
+        <h1 class="h1 mt-4">The channels and tools Chithii connects to</h1>
+        <p class="lead mt-6">
+          Messaging channels, AI providers, stores, payment gateways, couriers and automation tools, all connected from your workspace’s settings.
+        </p>
+      </div>
+
+      <nav aria-labelledby="int-index" class="card self-start overflow-hidden lg:col-span-5 lg:col-start-8">
+        <p id="int-index" class="px-6 pt-6 pb-4 text-label font-medium text-muted sm:px-8 sm:pt-8">
+          {total} integrations in {groupCount} groups
+        </p>
+        <ul>
+          {
+            integrationGroups.map((g) => (
+              <li class="border-t border-line">
+                <a href={`#${g.id}`} class="group flex items-center gap-4 px-6 py-4 text-ink no-underline transition-colors duration-200 hover:bg-cobalt-soft sm:px-8">
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-medium">{g.title}</span>
+                    <span class="block text-label text-muted">{g.items.length} integrations</span>
+                  </span>
+                  <span class="hidden items-center -space-x-1.5 sm:flex" aria-hidden="true">
+                    {g.items.filter((i) => i.logo).slice(0, 4).map((i) => (
+                      <LogoTile logo={i.logo} icon={ownIcon[i.name]} mono={i.mono} size="sm" class="ring-2 ring-card" />
+                    ))}
+                  </span>
+                  <Icon name="arrow" size={18} class="shrink-0 transition-transform duration-200 group-hover:translate-x-[3px]" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </div>
   </section>
 
   {
-    integrationGroups.map((g, gi) => (
-      <section id={g.id} class:list={['section scroll-mt-24', gi % 2 === 1 ? 'bg-mist' : 'bg-white']}>
-        <div class="container-site">
-          <div class="max-w-2xl">
-            <h2 class="text-3xl font-semibold">{g.title}</h2>
-            <p class="lead mt-3">{g.intro}</p>
-          </div>
-          <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {g.items.map((i) => {
-              const inner = (
-                <>
-                  <div class="flex items-center gap-3">
-                    {i.logo && brandLogos[i.logo] ? (
-                      <span class:list={['flex size-11 shrink-0 items-center justify-center rounded-xl text-white', brandLogos[i.logo].tile]} aria-hidden="true">
-                        {brandLogos[i.logo].img ? (
-                          <picture>
-                            <source srcset={`${brandLogos[i.logo].img}.webp`} type="image/webp" />
-                            <img src={`${brandLogos[i.logo].img}.png`} width="32" height="32" alt="" class="size-8" />
-                          </picture>
-                        ) : (
-                          <svg viewBox={brandLogos[i.logo].viewBox ?? '0 0 24 24'} class="size-6" fill="currentColor" aria-hidden="true">
-                            <path d={brandLogos[i.logo].path} />
-                          </svg>
-                        )}
+    integrationGroups.map((g, gi) => {
+      const s = spans(g.items.length);
+      const odd = g.items.length % 2 === 1;
+      return (
+        <section id={g.id} class:list={['section', gi % 2 === 0 && 'section-sand']}>
+          <div class="container-site">
+            <div class="grid gap-6 lg:grid-cols-12">
+              <h2 class="h2 lg:col-span-5">{g.title}</h2>
+              <p class="lead lg:col-span-6 lg:col-start-7 lg:pt-3">{g.intro}</p>
+            </div>
+            <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-12 lg:mt-16">
+              {g.items.map((i, k) => {
+                const inner = (
+                  <>
+                    <div class="flex items-start justify-between gap-3">
+                      <LogoTile logo={i.logo} icon={ownIcon[i.name]} mono={i.mono} />
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2.5 py-1 text-label font-medium text-ok-ink">
+                        <span class="size-1.5 rounded-full bg-ok" aria-hidden="true" />
+                        Available
                       </span>
-                    ) : (
-                      <span class:list={['flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white', i.color]} aria-hidden="true">
-                        {i.mono}
+                    </div>
+                    <h3 class="mt-8 text-[1.25rem] leading-snug font-medium tracking-[-0.015em]">{i.name}</h3>
+                    <p class="mt-2 text-ink/85">{i.body}</p>
+                    {i.href && (
+                      <span class="mt-auto inline-flex items-center gap-1.5 pt-6 font-medium">
+                        See permissions and setup <Icon name="arrow" size={16} class="arrow-move" />
                       </span>
                     )}
-                    <h3 class="text-lg font-semibold">{i.name}</h3>
-                    <span class="ml-auto rounded-full bg-ok-soft px-2.5 py-1 text-xs font-semibold text-ok-ink">Available</span>
-                  </div>
-                  <p class="mt-4 leading-relaxed text-muted">{i.body}</p>
-                  {i.href && (
-                    <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink">
-                      Permissions and setup <Icon name="arrow" size={16} />
-                    </span>
-                  )}
-                </>
-              );
-              return (
-                <li id={i.id} class="scroll-mt-24">
-                  {i.href ? (
-                    <a href={i.href} class="card block h-full p-6 text-ink no-underline hover:text-ink hover:shadow-[var(--shadow-float)]">
-                      {inner}
-                    </a>
-                  ) : (
-                    <div class="card h-full p-6">{inner}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-    ))
+                  </>
+                );
+                return (
+                  <li id={i.id} class:list={['scroll-mt-28', s[k], odd && k === g.items.length - 1 && 'sm:col-span-2']}>
+                    {i.href ? (
+                      <a href={i.href} class="card card-link flex h-full flex-col p-6 sm:p-8">
+                        {inner}
+                      </a>
+                    ) : (
+                      <div class="card flex h-full flex-col p-6 sm:p-8">{inner}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            {gi === integrationGroups.length - 1 && (
+              <p class="measure mt-16 text-label text-muted">
+                Product and company names are trademarks of their owners and are used only to describe what Chithii connects to. Chithii is not
+                affiliated with or endorsed by any of them.
+              </p>
+            )}
+          </div>
+        </section>
+      );
+    })
   }
 
-  <section class="border-t border-line bg-white py-10">
-    <div class="container-site text-sm leading-relaxed text-muted">
-      Product and company names are trademarks of their owners and are used only to describe what Chithii connects to. Chithii is not
-      affiliated with or endorsed by any of them.
-    </div>
-  </section>
-
-  <CTA title="Need a connection that is not listed?" body="The public API and signed webhooks connect Chithii to almost anything. Tell us what you use and we will tell you how." />
+  <CTA
+    title="Connect a tool that is not listed"
+    body="The public API and signed webhooks connect Chithii to almost anything. Tell us what you use and we will tell you how."
+  />
 </Base>

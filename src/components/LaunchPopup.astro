@@ -13,13 +13,11 @@ const tiles = [
 ---
 
 <dialog id="launch-dialog" class="launch-dialog" aria-labelledby="launch-title" aria-describedby="launch-desc" data-launch-at={site.launch.at}>
-  <div class="launch-card relative overflow-hidden rounded-[1.75rem] bg-tide-deep text-tide-text shadow-[var(--shadow-float)]">
+  <div class="launch-card relative overflow-hidden rounded-[20px] bg-night text-night-text shadow-[var(--shadow-float)]">
     <!-- Decoration -->
-    <div class="bg-brand-gradient absolute inset-x-0 top-0 h-1" aria-hidden="true"></div>
     <div class="launch-glow launch-glow-a" aria-hidden="true"></div>
     <div class="launch-glow launch-glow-b" aria-hidden="true"></div>
-    <div class="launch-stars" aria-hidden="true"></div>
-    <div class="launch-confetti" aria-hidden="true">
+        <div class="launch-confetti" aria-hidden="true">
       {Array.from({ length: 28 }, () => <span></span>)}
     </div>
 
@@ -30,18 +28,18 @@ const tiles = [
     <div class="relative px-6 pt-10 pb-7 text-center sm:px-10 sm:pt-12 sm:pb-9">
       <img src="/brand/chithii-logo-light.webp" width="243" height="96" alt="Chithii" class="mx-auto h-12 w-auto sm:h-14" />
 
-      <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-tide-line bg-tide-surface/70 px-3.5 py-1 text-xs font-semibold tracking-[0.12em] text-white uppercase">
-        <span class="launch-dot size-1.5 rounded-full bg-accent-bright" aria-hidden="true"></span>
+      <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-night-line bg-night-surface/70 px-3.5 py-1 text-xs font-medium text-night-text">
+        <span class="launch-dot size-1.5 rounded-full bg-wa" aria-hidden="true"></span>
         <span class="[.launch-open_&]:hidden">Grand launch</span>
         <span class="hidden [.launch-open_&]:inline">Grand opening</span>
       </p>
 
-      <h2 id="launch-title" tabindex="-1" class="mt-4 text-[2rem] leading-[1.1] font-semibold text-white outline-none sm:text-[2.6rem]">
-        <span class="[.launch-open_&]:hidden">We open on <span class="text-brand-gradient whitespace-nowrap">{site.launch.label}</span></span>
-        <span class="hidden [.launch-open_&]:inline">We’re open! <span class="text-brand-gradient">Grand opening</span></span>
+      <h2 id="launch-title" tabindex="-1" class="mt-4 text-[2rem] leading-[1.1] font-medium text-night-text outline-none sm:text-[2.6rem]">
+        <span class="[.launch-open_&]:hidden">We open on <span class="whitespace-nowrap">{site.launch.label}</span></span>
+        <span class="hidden [.launch-open_&]:inline">We’re open! <span class="">Grand opening</span></span>
       </h2>
 
-      <p id="launch-desc" class="mx-auto mt-3 max-w-md text-[1.02rem] leading-relaxed text-tide-muted">
+      <p id="launch-desc" class="mx-auto mt-3 max-w-md text-[1.02rem] leading-relaxed text-night-muted">
         <span class="[.launch-open_&]:hidden">
           Every customer conversation in one place: WhatsApp, Facebook, Instagram, Telegram and your website, answered by your team and AI
           together. Be among the first to use it.
@@ -55,11 +53,11 @@ const tiles = [
       <div role="timer" aria-label={`Time until the launch on ${site.launch.label}`} class="mt-7 hidden grid-cols-4 gap-2 sm:gap-3 [.js-launch:not(.launch-open)_&]:grid">
         {
           tiles.map((t) => (
-            <div class="launch-tile rounded-2xl border border-tide-line bg-tide-surface/80 px-1 py-3 sm:py-4">
-              <span class="launch-digit block text-[1.9rem] leading-none font-semibold text-white tabular-nums sm:text-[2.6rem]" data-unit={t.key}>
+            <div class="launch-tile rounded-2xl border border-night-line bg-night-surface/80 px-1 py-3 sm:py-4">
+              <span class="launch-digit block text-[1.9rem] leading-none font-medium text-night-text tabular-nums sm:text-[2.6rem]" data-unit={t.key}>
                 00
               </span>
-              <span class="mt-2 block text-[0.62rem] font-medium tracking-[0.04em] text-tide-muted uppercase sm:text-xs sm:tracking-[0.12em]">{t.label}</span>
+              <span class="mt-2 block text-[0.62rem] font-medium text-night-muted sm:text-xs sm:tracking-[0.12em]">{t.label}</span>
             </div>
           ))
         }
@@ -75,7 +73,7 @@ const tiles = [
           <span class="hidden [.launch-open_&]:inline">Start free now</span>
         </a>
       </div>
-      <p class="mt-4 text-xs text-tide-muted">
+      <p class="mt-4 text-xs text-night-muted">
         <span class="[.launch-open_&]:hidden">{site.launch.label}, 00:00 Bangladesh time.</span>
         <span class="hidden [.launch-open_&]:inline">Free to start. No card needed.</span>
       </p>

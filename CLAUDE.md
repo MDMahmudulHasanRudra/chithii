@@ -12,7 +12,8 @@ Open the folder in VS Code through `chithii.code-workspace`.
 
 - **Astro 7**, static output (`build.format: 'file'`, `trailingSlash: 'never'`), `@astrojs/sitemap`.
 - **Tailwind CSS v4** via `@tailwindcss/vite`; theme tokens in `src/styles/global.css` (`@theme`).
-- Fonts self-hosted: Inter + Noto Sans Bengali (`@fontsource-variable/*`).
+- Fonts self-hosted: Manrope, Noto Sans Bengali and JetBrains Mono (`@fontsource-variable/*`). Vite must never inline
+  them as `data:` URLs (`assetsInlineLimit` in `astro.config.mjs`), because the CSP's `font-src` is `'self'` only.
 - **Cloudflare Worker** `chithi` (`wrangler.jsonc`, `worker/`) serving `dist/` as static assets.
 - Node 26 on this machine. Windows; files use LF (`.gitattributes`).
 
@@ -87,9 +88,15 @@ so pull before editing that file.
 
 ## Design and motion
 
-- Shared classes in `src/styles/global.css`: `.btn-*` (press feedback), `.card`, `.card-link` (hover lift),
-  `.link-pill`. Content inside `main .section > .container-site` fades in on scroll (CSS scroll-driven, no JS).
-- Motion stays short (≤ 300 ms, ease-out) and is switched off under `prefers-reduced-motion`.
+- **Read `docs/design-system.md` before any visual change.** Cobalt ink (#062b8a) on letter paper (#f3ede2), sand
+  (#e6dbc7) for alternate sections, night bands for the close and footer; Manrope (display 500), Noto Sans Bengali
+  for Bangla. Use the tokens (`page`, `sand`, `card`, `ink`, `muted`, `line`, `cobalt`, `night-*`), never the removed
+  old names (`tide*`, `accent*`, `mist`, `marigold*`), gradients, violet, pure white or shadows at rest.
+- Shared classes in `src/styles/global.css`: `container-site`, `section`, `h1`/`h2`/`h3`/`lead`/`eyebrow`, `btn btn-primary`
+  / `btn-secondary` (`btn-light` / `btn-ghost-dark` on night), `card`, `card-link`, `chip-icon`, `link-arrow`, `nav-word`,
+  `app-frame`. Page-only CSS goes in `src/styles/pages/<page>.css`, imported by the page.
+- Motion is the hover layer only (buttons step 1px, linked cards lift 2px, underlines draw; 140/200 ms). Nothing
+  moves on scroll. Everything rests under `prefers-reduced-motion`.
 - The launch popup opens after half the page or 20 s, once per phase — never on arrival.
 
 ## Conventions

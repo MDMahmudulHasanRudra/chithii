@@ -1,0 +1,84 @@
+---
+// The shared inbox: five channels in one list, one WhatsApp conversation open.
+import Frame from './Frame.astro';
+import Mark from './Mark.astro';
+import '../../styles/pages/features.css';
+
+const rows = [
+  { name: 'Nusrat Jahan', ch: 'whatsapp', text: 'Order #4821 kobe pabo?', time: '2m' },
+  { name: 'Tanvir Ahmed', ch: 'messenger', text: 'Is the blue one still in stock?', time: '6m' },
+  { name: 'Farhana Akter', ch: 'instagram', text: 'Size chart ta pathaben?', time: '11m' },
+  { name: 'Rakib Hasan', ch: 'telegram', text: 'Invoice peyechi, thanks', time: '24m' },
+  { name: 'Website visitor', ch: 'web', text: 'Do you deliver to Sylhet?', time: '31m' },
+];
+---
+
+<Frame
+  title="All conversations"
+  meta="5 channels"
+  label="Chithii inbox: conversations from WhatsApp, Messenger, Instagram, Telegram and website chat in one list, with a WhatsApp conversation open, an internal note and a reply"
+>
+  <div class="grid sm:grid-cols-[minmax(0,14.5rem)_minmax(0,1fr)]">
+    <div class="min-w-0 border-line sm:border-r">
+      <div class="flex gap-1 border-b border-line px-3 py-2.5 text-[13px] whitespace-nowrap">
+        <span class="rounded-full bg-sunken px-2.5 py-0.5 font-medium">Open 24</span>
+        <span class="px-2 py-0.5 text-muted">Mine 6</span>
+        <span class="px-2 py-0.5 text-muted">Unassigned 3</span>
+      </div>
+      <ul>
+        {
+          rows.map((r, i) => (
+            <li class:list={['flex items-start gap-2.5 border-b border-line px-3 py-3 last:border-b-0', i === 0 && 'bg-cobalt-soft']}>
+              <span class="mt-0.5">
+                <Mark name={r.ch} />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-baseline justify-between gap-2">
+                  <span class="truncate text-[13px] font-medium">{r.name}</span>
+                  <span class="shrink-0 font-mono text-[13px] text-muted">{r.time}</span>
+                </span>
+                <span class="block truncate text-[13px] text-ink/75">{r.text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="hidden min-w-0 flex-col sm:flex">
+      <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
+        <span class="min-w-0">
+          <span class="block truncate text-[13px] font-medium">Nusrat Jahan</span>
+          <span class="block truncate text-[13px] text-muted">WhatsApp · assigned to Sadia</span>
+        </span>
+        <span class="shrink-0 rounded-full bg-ok-soft px-2.5 py-0.5 text-[13px] font-medium text-ok-ink">Open</span>
+      </div>
+      <div class="flex flex-1 flex-col gap-2.5 px-4 py-4 text-[13px] leading-snug">
+        <p class="max-w-[85%] rounded-[12px] rounded-tl-[4px] border border-line bg-page px-3 py-2">
+          Assalamu alaikum. Order #4821 kobe pabo?
+          <span class="mt-1 block font-mono text-muted">10:42</span>
+        </p>
+        <p class="max-w-[90%] rounded-[10px] border border-dashed border-line-strong bg-sand/60 px-3 py-2">
+          <span class="block text-muted">Internal note</span>
+          @Rafi Pathao booked this morning, tracking sent.
+        </p>
+        <p class="ml-auto max-w-[85%] rounded-[12px] rounded-tr-[4px] bg-cobalt px-3 py-2 text-night-text">
+          Wa alaikum assalam. Aajke dispatch hoyeche, kal-er moddhe pouche jabe.
+          <span class="mt-1 block font-mono text-night-muted">10:44 · Sadia</span>
+        </p>
+        <p class="flex items-center gap-1.5 text-muted">
+          <span class="flex gap-0.5" aria-hidden="true">
+            <span class="typing-dot size-1.5 rounded-full bg-muted"></span>
+            <span class="typing-dot size-1.5 rounded-full bg-muted"></span>
+            <span class="typing-dot size-1.5 rounded-full bg-muted"></span>
+          </span>
+          Nusrat is typing
+        </p>
+      </div>
+      <div class="mx-4 mb-4 flex items-center justify-between gap-3 rounded-[10px] border border-line px-3 py-2 text-[13px]">
+        <span class="truncate text-muted">Reply on WhatsApp</span>
+        <span class="rounded-[7px] bg-cobalt px-2.5 py-1 font-medium text-night-text">Send</span>
+      </div>
+    </div>
+  </div>
+</Frame>

@@ -1,0 +1,22 @@
+---
+// A small Chithii window for the product pictures on /features and /solutions: one hairline, a light title
+// row, the app as live HTML inside. role="img" + label: screen readers get one sentence, not the mock's text.
+interface Props {
+  title: string;
+  meta?: string;
+  label: string;
+  class?: string;
+}
+const { title, meta, label, class: cls } = Astro.props;
+---
+
+<div class:list={['app-frame text-ink', cls]} role="img" aria-label={label}>
+  <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+    <span class="flex min-w-0 items-center gap-2 text-[13px] font-medium">
+      <span class="size-2 shrink-0 rounded-full bg-cobalt"></span>
+      <span class="truncate">{title}</span>
+    </span>
+    {meta && <span class="shrink-0 text-[13px] text-muted">{meta}</span>}
+  </div>
+  <slot />
+</div>

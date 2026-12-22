@@ -1,0 +1,59 @@
+---
+// Support assignment: each waiting customer has an owner and a due time; an overdue one has escalated.
+import Frame from './Frame.astro';
+import Mark from './Mark.astro';
+
+interface Props {
+  /** Show WhatsApp conversations only (for the WhatsApp support page). */
+  whatsapp?: boolean;
+}
+const { whatsapp = false } = Astro.props;
+
+type State = 'ok' | 'warn' | 'alert';
+const rows: { name: string; ch: string; who: string; initials: string; due: string; state: State }[] = [
+  { name: 'Karim Traders', ch: 'whatsapp', who: 'Sadia', initials: 'SI', due: 'Due in 04:12', state: 'ok' },
+  { name: 'Mitu Rahman', ch: 'messenger', who: 'Rafi', initials: 'RH', due: 'Due in 00:48', state: 'warn' },
+  { name: 'Hasan Electronics', ch: 'whatsapp', who: 'Admins', initials: 'AD', due: 'Overdue 03:20', state: 'alert' },
+  { name: 'Priya Das', ch: 'instagram', who: 'Nabil', initials: 'NK', due: 'Due in 12:30', state: 'ok' },
+  { name: 'Anwar Hossain', ch: 'telegram', who: 'Sadia', initials: 'SI', due: 'Due in 09:05', state: 'ok' },
+];
+const badge: Record<State, string> = {
+  ok: 'border border-line text-ink',
+  warn: 'bg-warn-soft text-warn-ink',
+  alert: 'bg-alert-soft text-alert',
+};
+---
+
+<Frame
+  title="Support assignment"
+  meta="First reply within 15 min"
+  label="Chithii support assignment: waiting customers, each with an assigned person and a due time; one overdue conversation has escalated to admins"
+>
+  <ul class="text-[13px]">
+    {
+      rows.map((r) => (
+        <li class="flex items-center gap-3 border-b border-line px-4 py-3">
+          <Mark name={whatsapp ? 'whatsapp' : r.ch} />
+          <span class="min-w-0 flex-1 truncate font-medium">{r.name}</span>
+          <span class="hidden w-28 shrink-0 items-center gap-2 sm:flex">
+            <span
+              class:list={[
+                'flex size-7 shrink-0 items-center justify-center rounded-full font-mono text-[13px]',
+                r.state === 'alert' ? 'bg-alert-soft text-alert' : 'bg-sunken text-ink',
+              ]}
+              aria-hidden="true"
+            >
+              {r.initials}
+            </span>
+            <span class="truncate">{r.who}</span>
+          </span>
+          <span class:list={['shrink-0 rounded-full px-2.5 py-0.5 font-mono', badge[r.state]]}>{r.due}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 text-[13px]">
+    <span class="inline-flex items-center gap-2"><span class="size-2 rounded-full bg-ok"></span> Routing: least busy</span>
+    <span class="text-muted">3 of 4 on shift</span>
+  </div>
+</Frame>

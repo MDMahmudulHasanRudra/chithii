@@ -1,0 +1,18 @@
+/* Homepage only (imported by src/pages/index.astro). The one loop on the page: the "is typing" dots inside
+   the inbox picture (src/components/InboxMock.astro), 2.8 s, resting still under prefers-reduced-motion. */
+
+.typing-dot {
+  opacity: 0.35;
+  animation: home-typing 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.16s; }
+.typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes home-typing {
+  0%, 24%, 100% { opacity: 0.35; transform: none; }
+  12% { opacity: 1; transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot { animation: none; opacity: 0.6; }
+}

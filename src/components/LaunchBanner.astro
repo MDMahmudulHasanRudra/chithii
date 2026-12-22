@@ -12,20 +12,19 @@ const units = [
 ];
 ---
 
-<section aria-label="Grand launch" class="launch-banner relative overflow-hidden bg-tide-night text-tide-text" data-launch-at={site.launch.at}>
-  <div class="bg-brand-gradient absolute inset-x-0 top-0 h-[2px]" aria-hidden="true"></div>
+<section aria-label="Grand launch" class="launch-banner relative overflow-hidden bg-night-deep text-night-text" data-launch-at={site.launch.at}>
   <div class="container-site flex flex-col items-center gap-3 py-3.5 text-center sm:flex-row sm:justify-center sm:gap-5 sm:text-left">
     <p class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[0.95rem]">
-      <span class="launch-pill inline-flex items-center gap-1.5 rounded-full border border-tide-line bg-tide-surface px-2.5 py-0.5 text-xs font-semibold tracking-wide text-white uppercase">
-        <span class="launch-dot size-1.5 rounded-full bg-accent-bright" aria-hidden="true"></span>
+      <span class="launch-pill inline-flex items-center gap-1.5 rounded-full border border-night-line bg-night-surface px-2.5 py-0.5 text-xs font-medium text-night-text">
+        <span class="launch-dot size-1.5 rounded-full bg-wa" aria-hidden="true"></span>
         <span class="[.launch-open_&]:hidden">Coming soon</span>
         <span class="hidden [.launch-open_&]:inline">Now open</span>
       </span>
       <span class="[.launch-open_&]:hidden">
-        Chithii launches on <strong class="font-semibold text-white">{site.launch.label}</strong>
+        Chithii launches on <strong class="font-semibold text-night-text">{site.launch.label}</strong>
       </span>
       <span class="hidden [.launch-open_&]:inline">
-        <strong class="font-semibold text-white">We’re open!</strong> Celebrate the grand opening of Chithii.
+        <strong class="font-semibold text-night-text">We’re open!</strong> Celebrate the grand opening of Chithii.
       </span>
     </p>
 
@@ -34,10 +33,10 @@ const units = [
       {
         units.map((u, i) => (
           <>
-            {i > 0 && <span class="text-tide-muted" aria-hidden="true">:</span>}
-            <span class="inline-flex min-w-[2.6rem] flex-col items-center rounded-lg border border-tide-line bg-tide-surface px-1.5 py-1 leading-none sm:min-w-[3.1rem] sm:px-2">
-              <span class="launch-digit font-semibold text-white tabular-nums" data-unit={u.key}>00</span>
-              <span class="mt-1 text-[0.65rem] tracking-wide text-tide-muted uppercase">{u.label}</span>
+            {i > 0 && <span class="text-night-muted" aria-hidden="true">:</span>}
+            <span class="inline-flex min-w-[2.6rem] flex-col items-center rounded-lg border border-night-line bg-night-surface px-1.5 py-1 leading-none sm:min-w-[3.1rem] sm:px-2">
+              <span class="launch-digit font-medium text-night-text tabular-nums" data-unit={u.key}>00</span>
+              <span class="mt-1 text-[0.65rem] text-night-muted">{u.label}</span>
             </span>
           </>
         ))

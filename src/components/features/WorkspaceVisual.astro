@@ -1,0 +1,60 @@
+---
+// Platform: separate workspaces, and modules switched on and off per workspace.
+import Frame from './Frame.astro';
+
+const spaces = [
+  { name: 'Nakshi Crafts', initial: 'N', on: true },
+  { name: 'Dhaka Fresh Foods', initial: 'D' },
+  { name: 'Bitbyte Support', initial: 'B' },
+];
+const modules = [
+  { name: 'Inbox', on: true },
+  { name: 'AI replies', on: true },
+  { name: 'Commerce', on: true },
+  { name: 'Social Studio', on: false, note: 'Off · data kept' },
+];
+---
+
+<Frame
+  title="Workspace settings"
+  meta="Nakshi Crafts"
+  label="Chithii workspace settings: three workspaces for separate brands, and modules switched on or off for one of them; Social Studio is off with its data kept"
+>
+  <div class="grid text-[13px] sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)]">
+    <div class="border-b border-line p-3 sm:border-r sm:border-b-0">
+      <p class="px-1.5 pb-2 text-muted">Workspaces</p>
+      <ul class="space-y-1">
+        {
+          spaces.map((w) => (
+            <li class:list={['flex items-center gap-2.5 rounded-[8px] px-1.5 py-1.5', w.on && 'bg-cobalt-soft']}>
+              <span class="flex size-6 shrink-0 items-center justify-center rounded-[6px] bg-sunken font-medium">{w.initial}</span>
+              <span class="truncate font-medium">{w.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="min-w-0 p-3">
+      <p class="px-1.5 pb-2 text-muted">Modules</p>
+      <ul>
+        {
+          modules.map((m) => (
+            <li class="flex items-center justify-between gap-3 border-b border-line px-1.5 py-2.5 last:border-b-0">
+              <span class="min-w-0">
+                <span class="block truncate font-medium">{m.name}</span>
+                {m.note && <span class="block truncate text-muted">{m.note}</span>}
+              </span>
+              <span class:list={['relative h-[18px] w-8 shrink-0 rounded-full', m.on ? 'bg-cobalt' : 'bg-sunken']}>
+                <span class:list={['absolute top-[3px] size-3 rounded-full bg-card', m.on ? 'right-[3px]' : 'left-[3px]']} />
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-2 flex items-center justify-between gap-3 rounded-[8px] bg-page px-2.5 py-2">
+        <span class="truncate">API key · conversations:read</span>
+        <span class="shrink-0 font-mono text-muted">ck_••••7f2a</span>
+      </p>
+    </div>
+  </div>
+</Frame>

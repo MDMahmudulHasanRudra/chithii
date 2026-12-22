@@ -1,0 +1,36 @@
+---
+// A real platform mark on its own tile (from src/data/brandLogos.ts), sized for product mocks.
+// "web" (website chat, our own) has no brand logo: a globe on a sunken tile.
+import Icon from '../Icon.astro';
+import { brandLogos } from '../../data/brandLogos';
+interface Props {
+  name: string;
+  size?: 'sm' | 'md';
+}
+const { name, size = 'sm' } = Astro.props;
+const logo = brandLogos[name];
+const box = size === 'md' ? 'size-7 rounded-[7px]' : 'size-5 rounded-[5px]';
+const glyph = size === 'md' ? 'size-4' : 'size-3';
+const img = size === 'md' ? 'size-6' : 'size-4';
+---
+
+{
+  logo ? (
+    <span class:list={['inline-flex shrink-0 items-center justify-center text-card', box, logo.tile]} aria-hidden="true">
+      {logo.img ? (
+        <picture>
+          <source srcset={`${logo.img}.webp`} type="image/webp" />
+          <img src={`${logo.img}.png`} width="24" height="24" alt="" class={img} loading="lazy" />
+        </picture>
+      ) : (
+        <svg viewBox={logo.viewBox ?? '0 0 24 24'} class={glyph} fill="currentColor" aria-hidden="true">
+          <path d={logo.path} />
+        </svg>
+      )}
+    </span>
+  ) : (
+    <span class:list={['inline-flex shrink-0 items-center justify-center bg-sunken text-ink', box]} aria-hidden="true">
+      <Icon name="globe" size={size === 'md' ? 16 : 12} />
+    </span>
+  )
+}

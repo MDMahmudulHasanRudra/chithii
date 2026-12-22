@@ -1,0 +1,33 @@
+---
+// A real platform logo on its own tile (brand colours from src/data/brandLogos.ts), used inside the
+// homepage's product pictures and logo rows. No logo key = Chithii website chat (a globe on cobalt).
+import { brandLogos } from '../../data/brandLogos';
+import Icon from '../Icon.astro';
+
+interface Props {
+  logo?: string;
+  /** Tile size and radius, e.g. "size-5 rounded-[6px]". */
+  class?: string;
+  /** Glyph size inside the tile. */
+  glyph?: string;
+  /** Pixel size of the globe icon when there is no logo. */
+  iconSize?: number;
+}
+const { logo, class: tile = 'size-5 rounded-[6px]', glyph = 'size-[62%]', iconSize = 12 } = Astro.props;
+const b = logo ? brandLogos[logo] : undefined;
+---
+
+<span class:list={['inline-flex shrink-0 items-center justify-center overflow-hidden', tile, b ? b.tile : 'bg-cobalt text-night-text', b?.path && 'text-card']} aria-hidden="true">
+  {
+    b?.img ? (
+      <picture class="block size-full">
+        <source srcset={`${b.img}.webp`} type="image/webp" />
+        <img src={`${b.img}.png`} alt="" width="64" height="64" class="block size-full object-contain p-[12%]" loading="lazy" decoding="async" />
+      </picture>
+    ) : b?.path ? (
+      <svg viewBox={b.viewBox ?? '0 0 24 24'} class={glyph} fill="currentColor" aria-hidden="true"><path d={b.path} /></svg>
+    ) : (
+      <Icon name="globe" size={iconSize} />
+    )
+  }
+</span>

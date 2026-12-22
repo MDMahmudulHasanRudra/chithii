@@ -1,86 +1,234 @@
 ---
-// An illustration of the Chithii inbox, drawn in HTML so it stays sharp and needs no images.
-const threads = [
-  { name: 'Nusrat Jahan', ch: 'WhatsApp', color: 'bg-wa', last: '3 ta nile discount pabo? half advance dile hobe?', time: '2m', active: true, badge: 'AI handed over' },
-  { name: 'Tanvir Ahmed', ch: 'Messenger', color: 'bg-fb', last: 'Chattogram e delivery charge koto?', time: '4m', badge: 'AI answered' },
-  { name: 'nadia.styles', ch: 'Instagram', color: 'bg-ig', last: 'Is the maroon saree back in stock?', time: '9m', badge: 'AI answered' },
-  { name: 'Rafiq Hossain', ch: 'Telegram', color: 'bg-tg', last: 'Parcel peye gechi, thanks 🙏', time: '18m', badge: 'Resolved' },
-  { name: 'Website visitor', ch: 'Website chat', color: 'bg-accent', last: 'Can I pay with bKash?', time: '21m' },
+// The Chithii inbox as live HTML (homepage hero): navigation rail, the conversation list from every
+// channel, an open WhatsApp conversation (Bangla, English and Banglish) with an AI reply, the handover
+// to a person and a Copilot suggestion, and the details panel with assignee, SLA timer and the order.
+// Columns drop away as the window narrows: details below 1280px, rail below 1024px, list below 768px.
+// The typing dots are the one loop (src/styles/pages/home.css), still under prefers-reduced-motion.
+import Icon from './Icon.astro';
+import BrandMark from './home/BrandMark.astro';
+
+const rail = [
+  { icon: 'inbox', label: 'Inbox', on: true },
+  { icon: 'ticket', label: 'Tickets' },
+  { icon: 'id', label: 'Clients' },
+  { icon: 'bag', label: 'Orders' },
+  { icon: 'chart', label: 'Reports' },
+  { icon: 'bell', label: 'Alerts' },
 ];
+
+type Tone = 'warn' | 'ai' | 'ok' | 'plain';
+const threads: { name: string; initials: string; logo?: string; last: string; time: string; tag: string; tone: Tone; active?: boolean; bangla?: boolean }[] = [
+  { name: 'Nusrat Jahan', initials: 'NJ', logo: 'whatsapp', last: '3 ta nile discount pabo? half advance dile hobe?', time: '10:04', tag: 'Needs you', tone: 'warn', active: true },
+  { name: 'Tanvir Ahmed', initials: 'TA', logo: 'messenger', last: 'Chattogram e delivery charge koto?', time: '10:01', tag: 'AI answered', tone: 'ai' },
+  { name: 'nadia.styles', initials: 'NS', logo: 'instagram', last: 'Is the maroon saree back in stock?', time: '09:56', tag: 'AI answered', tone: 'ai' },
+  { name: 'Sadia Islam', initials: 'SI', logo: 'whatsapp', last: 'অর্ডারটা কবে পাব?', time: '09:49', tag: 'Arif · 12:10', tone: 'plain', bangla: true },
+  { name: 'Rafiq Hossain', initials: 'RH', logo: 'telegram', last: 'Parcel peye gechi, thanks 🙏', time: '09:41', tag: 'Resolved', tone: 'ok' },
+  { name: 'Website visitor', initials: 'WV', last: 'Can I pay with bKash?', time: '09:38', tag: 'AI answered', tone: 'ai' },
+];
+
+const tagClass: Record<Tone, string> = {
+  warn: 'bg-warn-soft text-warn-ink',
+  ai: 'bg-cobalt-soft text-ink',
+  ok: 'bg-ok-soft text-ok-ink',
+  plain: 'bg-sunken/60 text-ink font-mono',
+};
 ---
 
-<div class="overflow-hidden rounded-2xl border border-tide-line bg-white text-left text-ink shadow-[var(--shadow-float)]" role="img" aria-label="Illustration of the Chithii inbox: conversations from WhatsApp, Messenger, Instagram, Telegram and website chat in one list, with an AI reply, a handover to a teammate, a bKash payment and a courier booking in the open conversation.">
-  <!-- window bar -->
-  <div class="flex items-center gap-2 border-b border-line bg-mist px-4 py-2.5">
-    <span class="size-2.5 rounded-full bg-line-strong"></span><span class="size-2.5 rounded-full bg-line-strong"></span><span class="size-2.5 rounded-full bg-line-strong"></span>
-    <span class="ml-3 text-xs font-medium text-subtle">app.chithii.com / All conversations</span>
+<div
+  class="app-frame text-left text-ink"
+  role="img"
+  aria-label="The Chithii inbox: conversations from WhatsApp, Messenger, Instagram, Telegram and website chat in one list. In the open WhatsApp conversation AI answers a stock question in Bangla, hands a discount question to Rudra with the reason, and Copilot suggests a reply. The side panel shows the assignee, an SLA timer with 8 minutes left and a draft order."
+>
+  <!-- Window bar -->
+  <div class="flex items-center gap-3 border-b border-line bg-page px-4 py-2.5">
+    <span class="flex gap-1.5" aria-hidden="true"><i class="size-2.5 rounded-full bg-line-strong"></i><i class="size-2.5 rounded-full bg-line-strong"></i><i class="size-2.5 rounded-full bg-line-strong"></i></span>
+    <span class="ml-2 hidden truncate rounded-md border border-line bg-card px-2.5 py-1 font-mono text-[12px] text-muted sm:inline">yourshop.chithii.com/inbox</span>
+    <span class="ml-auto hidden items-center gap-2 rounded-md border border-line bg-card px-2.5 py-1 text-[13px] text-muted md:flex">
+      <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
+      Search conversations
+      <kbd class="rounded border border-line px-1 font-mono text-[12px]">/</kbd>
+    </span>
   </div>
-  <div class="grid md:grid-cols-[17rem_1fr]">
-    <!-- list -->
-    <ul class="hidden border-r border-line md:block">
+
+  <div class="grid md:h-[620px] md:grid-rows-[minmax(0,1fr)] md:grid-cols-[264px_minmax(0,1fr)] lg:grid-cols-[56px_288px_minmax(0,1fr)] xl:grid-cols-[56px_300px_minmax(0,1fr)_268px]">
+    <!-- Rail -->
+    <nav class="hidden flex-col items-center gap-1.5 bg-night py-3 lg:flex" aria-hidden="true">
+      <img src="/brand/chithii-mark.png" alt="" width="28" height="28" class="mb-3 size-7 rounded-md bg-card p-0.5" decoding="async" />
       {
-        threads.map((t) => (
-          <li class:list={['border-b border-line px-4 py-3', t.active && 'bg-accent-soft']}>
-            <div class="flex items-center gap-2">
-              <span class:list={['size-2 shrink-0 rounded-full', t.color]} />
-              <span class="truncate text-[0.82rem] font-semibold">{t.name}</span>
-              <span class="ml-auto text-[0.7rem] text-subtle">{t.time}</span>
-            </div>
-            <p class="mt-1 truncate pl-4 text-[0.78rem] text-muted">{t.last}</p>
-            <div class="mt-1.5 flex gap-1.5 pl-4">
-              <span class="rounded bg-sunken px-1.5 py-0.5 text-[0.65rem] font-medium text-muted">{t.ch}</span>
-              {t.badge && <span class="rounded bg-marigold-soft px-1.5 py-0.5 text-[0.65rem] font-medium text-marigold-ink">{t.badge}</span>}
-            </div>
-          </li>
+        rail.map((r) => (
+          <span class:list={['flex size-10 items-center justify-center rounded-[10px]', r.on ? 'bg-night-surface text-night-text' : 'text-night-muted']} title={r.label}>
+            <Icon name={r.icon} size={19} />
+          </span>
         ))
       }
-    </ul>
-    <!-- thread -->
-    <div class="flex flex-col">
-      <div class="flex items-center gap-3 border-b border-line px-5 py-3">
-        <span class="flex size-8 items-center justify-center rounded-full bg-wa/15 text-xs font-bold text-ok-ink">NJ</span>
-        <div class="min-w-0">
-          <p class="truncate text-sm font-semibold">Nusrat Jahan</p>
-          <p class="text-[0.72rem] text-subtle">WhatsApp · returning customer · assigned to Rudra</p>
+      <span class="mt-auto flex size-8 items-center justify-center rounded-full bg-night-text text-[12px] font-medium text-night">R</span>
+    </nav>
+
+    <!-- Conversation list -->
+    <div class="hidden min-h-0 flex-col border-r border-line md:flex">
+      <div class="border-b border-line px-4 pt-3.5 pb-3">
+        <div class="flex items-baseline justify-between">
+          <p class="text-[15px] font-medium">All conversations</p>
+          <span class="font-mono text-[12px] text-muted">24 open</span>
         </div>
-        <span class="ml-auto rounded-full border border-marigold-line bg-marigold-soft px-2.5 py-1 text-[0.7rem] font-semibold text-marigold-ink">Open · Sales</span>
+        <div class="mt-3 flex gap-1.5 text-[13px] font-medium">
+          <span class="rounded-md bg-cobalt px-2 py-0.5 text-night-text">All</span>
+          <span class="rounded-md border border-line px-2 py-0.5">Mine <span class="font-mono text-muted">6</span></span>
+          <span class="rounded-md border border-line px-2 py-0.5">Unassigned <span class="font-mono text-muted">3</span></span>
+        </div>
       </div>
-      <div class="flex-1 space-y-3 bg-mist/60 px-5 py-5 text-[0.85rem]">
-        <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 shadow-[var(--shadow-card)]">
-          <p class="text-[0.7rem] font-semibold text-muted">Nusrat · 10:02</p>
-          <p class="mt-0.5">Blue kurti ta M size e ache? Dhaka te koto din lagbe?</p>
+      <ul class="min-h-0 flex-1 overflow-hidden">
+        {
+          threads.map((t) => (
+            <li class:list={['relative border-b border-line px-4 py-3', t.active && 'bg-cobalt-soft']}>
+              {t.active && <span class="absolute inset-y-0 left-0 w-[3px] bg-cobalt" />}
+              <div class="flex gap-3">
+                <span class="relative mt-0.5 shrink-0">
+                  <span class="flex size-9 items-center justify-center rounded-full bg-sunken text-[12px] font-medium">{t.initials}</span>
+                  <span class="absolute -right-1 -bottom-1 rounded-[6px] ring-2 ring-card">
+                    <BrandMark logo={t.logo} class="size-4 rounded-[5px]" iconSize={10} />
+                  </span>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline gap-2">
+                    <span class="truncate text-[14px] font-medium">{t.name}</span>
+                    <span class="ml-auto shrink-0 font-mono text-[12px] text-muted">{t.time}</span>
+                  </div>
+                  <p class:list={['mt-0.5 truncate text-[13px] text-ink/75', t.bangla && 'font-bangla']}>{t.last}</p>
+                  <span class:list={['mt-1.5 inline-block rounded px-1.5 py-px text-[12px] font-medium', tagClass[t.tone]]}>{t.tag}</span>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Open conversation -->
+    <div class="flex min-h-0 min-w-0 flex-col">
+      <div class="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-5">
+        <span class="relative shrink-0">
+          <span class="flex size-9 items-center justify-center rounded-full bg-sunken text-[12px] font-medium">NJ</span>
+          <span class="absolute -right-1 -bottom-1 rounded-[6px] ring-2 ring-card"><BrandMark logo="whatsapp" class="size-4 rounded-[5px]" /></span>
+        </span>
+        <div class="min-w-0">
+          <p class="truncate text-[15px] font-medium">Nusrat Jahan</p>
+          <p class="truncate text-[13px] text-muted">WhatsApp · returning client</p>
         </div>
-        <div class="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm border border-accent-line bg-accent-soft px-3.5 py-2.5">
-          <p class="text-[0.7rem] font-semibold text-accent-ink">AI reply · 10:02 · 96% confident</p>
-          <p class="mt-0.5 font-bangla">জি আপু, নীল কুর্তি M সাইজে স্টকে আছে, দাম ৳১,৪৫০। ঢাকার ভেতরে ১–২ দিনে ডেলিভারি, চার্জ ৳৬০।</p>
-          <p class="mt-1 text-[0.68rem] text-accent-ink/80">From your product catalogue and delivery policy</p>
+        <div class="ml-auto flex shrink-0 items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-md bg-warn-soft px-2 py-1 font-mono text-[12px] font-medium text-warn-ink" title="SLA">
+            <Icon name="timer" size={13} /> 08:42
+          </span>
+          <span class="hidden items-center gap-1.5 rounded-md border border-line px-2 py-1 text-[13px] sm:inline-flex">
+            <span class="flex size-4 items-center justify-center rounded-full bg-cobalt text-[12px] leading-none font-medium text-night-text">R</span>
+            Rudra
+          </span>
+          <span class="hidden rounded-md border border-line px-2 py-1 text-[13px] font-medium lg:inline">Open</span>
         </div>
-        <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 shadow-[var(--shadow-card)]">
-          <p class="text-[0.7rem] font-semibold text-muted">Nusrat · 10:04</p>
-          <p class="mt-0.5">3 ta nile discount pabo? half advance dile hobe?</p>
+      </div>
+
+      <div class="flex min-h-0 flex-1 flex-col justify-end gap-3.5 overflow-hidden bg-page px-4 py-5 text-[14px] leading-[1.5] sm:px-5">
+        <div class="w-fit max-w-[85%]">
+          <div class="rounded-[14px] rounded-tl-[4px] border border-line bg-card px-3.5 py-2.5">
+            Blue kurti ta M size e ache? Dhaka te koto din lagbe?
+          </div>
+          <p class="mt-1 pl-1 font-mono text-[12px] text-muted">10:02</p>
         </div>
-        <div class="flex items-center gap-2 text-[0.72rem] font-medium text-marigold-ink">
-          <span class="h-px flex-1 bg-marigold-line"></span>
-          Discount asked · AI 58% sure · handed to Rudra
-          <span class="h-px flex-1 bg-marigold-line"></span>
+
+        <div class="ml-auto w-fit max-w-[85%]">
+          <div class="rounded-[14px] rounded-tr-[4px] border border-cobalt-line bg-cobalt-soft px-3.5 py-2.5">
+            <p class="flex items-center gap-1.5 text-[12px] font-medium"><Icon name="sparkles" size={13} /> AI reply <span class="font-mono font-medium text-muted">96%</span></p>
+            <p class="mt-1 font-bangla">জি আপু, নীল কুর্তি M সাইজে স্টকে আছে, দাম ৳১,৪৫০। ঢাকার ভেতরে ১–২ দিনে ডেলিভারি, চার্জ ৳৬০।</p>
+          </div>
+          <p class="mt-1 pr-1 text-right text-[12px] text-muted">From product catalogue and delivery policy · <span class="font-mono">10:02</span></p>
         </div>
-        <div class="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-tide px-3.5 py-2.5 text-white">
-          <p class="text-[0.7rem] font-semibold text-tide-muted">Rudra · sales team · 10:05</p>
-          <p class="mt-0.5">3 ta nile 10% off, apu! ৳500 advance bKash e din, baki ta cash on delivery.</p>
-          <div class="mt-2 flex flex-wrap gap-1.5 text-[0.68rem] font-semibold">
-            <span class="rounded bg-white/15 px-1.5 py-0.5">bKash link · ৳500</span>
-            <span class="rounded bg-white/15 px-1.5 py-0.5">Order #1042 · ৳3,975</span>
+
+        <div class="w-fit max-w-[85%]">
+          <div class="rounded-[14px] rounded-tl-[4px] border border-line bg-card px-3.5 py-2.5">
+            3 ta nile discount pabo? half advance dile hobe?
+          </div>
+          <p class="mt-1 pl-1 font-mono text-[12px] text-muted">10:04</p>
+        </div>
+
+        <div class="flex items-center gap-3 py-1 text-[12px] font-medium text-warn-ink">
+          <span class="h-px flex-1 bg-warn/30"></span>
+          <span class="text-center">AI 58% sure · discounts need a person · assigned to Rudra</span>
+          <span class="h-px flex-1 bg-warn/30"></span>
+        </div>
+
+        <div class="flex items-center gap-2 text-[12px] text-muted">
+          <span class="flex items-center gap-1 rounded-full border border-line bg-card px-2.5 py-2" aria-hidden="true">
+            <i class="typing-dot size-1.5 rounded-full bg-muted"></i><i class="typing-dot size-1.5 rounded-full bg-muted"></i><i class="typing-dot size-1.5 rounded-full bg-muted"></i>
+          </span>
+          Nusrat is typing
+        </div>
+      </div>
+
+      <!-- Composer with a Copilot suggestion -->
+      <div class="border-t border-line bg-card px-4 pt-3 pb-4 sm:px-5">
+        <div class="rounded-[12px] border border-cobalt-line bg-cobalt-soft p-3">
+          <p class="flex items-center gap-1.5 text-[12px] font-medium"><Icon name="wand" size={13} /> Copilot suggestion</p>
+          <p class="mt-1 text-[14px] leading-[1.5]">3 ta nile 10% off dite pari, apu. ৳500 advance bKash e din, baki ta cash on delivery.</p>
+          <div class="mt-2.5 flex gap-2 text-[13px] font-medium">
+            <span class="rounded-md bg-cobalt px-2.5 py-1 text-night-text">Use reply</span>
+            <span class="rounded-md border border-line-strong px-2.5 py-1">Rewrite</span>
           </div>
         </div>
-        <div class="flex items-center justify-center gap-2 text-[0.72rem] font-medium text-ok-ink">
-          <span class="size-1.5 rounded-full bg-ok"></span>
-          10:07 · ৳500 paid via bKash · Steadfast pickup booked
+        <div class="mt-3 flex items-center gap-2">
+          <span class="flex rounded-md border border-line p-0.5 text-[13px] font-medium">
+            <span class="rounded bg-sunken/70 px-2 py-0.5">Reply</span>
+            <span class="px-2 py-0.5 text-muted">Note</span>
+          </span>
+          <span class="min-w-0 flex-1 truncate rounded-md border border-line px-3 py-1.5 text-[13px] text-muted">Reply on WhatsApp…</span>
+          <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-cobalt text-night-text"><Icon name="send" size={15} /></span>
         </div>
       </div>
-      <div class="flex items-center gap-2 border-t border-line px-4 py-3">
-        <span class="flex-1 rounded-lg border border-line px-3 py-2 text-[0.8rem] text-subtle">Reply, or type / for Copilot…</span>
-        <span class="rounded-lg bg-tide px-3 py-2 text-[0.75rem] font-semibold text-white">Send</span>
-      </div>
     </div>
+
+    <!-- Details -->
+    <aside class="hidden min-h-0 flex-col gap-5 overflow-hidden border-l border-line px-5 py-4 text-[13px] xl:flex">
+      <div>
+        <p class="text-[12px] font-medium text-muted">Assignee</p>
+        <div class="mt-2 flex items-center gap-2.5">
+          <span class="flex size-8 items-center justify-center rounded-full bg-cobalt text-[12px] font-medium text-night-text">R</span>
+          <div>
+            <p class="text-[14px] font-medium">Rudra</p>
+            <p class="text-muted">Sales team · round robin</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-baseline justify-between">
+          <p class="text-[12px] font-medium text-muted">First reply SLA</p>
+          <span class="font-mono text-[12px] font-medium text-warn-ink">08:42 left</span>
+        </div>
+        <div class="mt-2 h-1.5 rounded-full bg-sunken"><div class="h-1.5 w-[58%] rounded-full bg-warn"></div></div>
+        <p class="mt-1.5 text-muted">Due <span class="font-mono">10:19</span> · then the manager is alerted</p>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <span class="rounded bg-alert-soft px-1.5 py-px font-medium text-alert">High priority</span>
+        <span class="rounded bg-sunken/70 px-1.5 py-px font-medium">Kurti</span>
+        <span class="rounded bg-sunken/70 px-1.5 py-px font-medium">Bulk order</span>
+      </div>
+
+      <div class="rounded-[12px] border border-line p-3.5">
+        <div class="flex items-baseline justify-between">
+          <p class="font-medium">Order <span class="font-mono">#1042</span></p>
+          <span class="rounded bg-sunken/70 px-1.5 py-px text-[12px] font-medium">Draft</span>
+        </div>
+        <dl class="mt-3 space-y-1.5">
+          <div class="flex justify-between gap-3"><dt>3 × Blue kurti, M</dt><dd class="font-mono">৳4,350</dd></div>
+          <div class="flex justify-between gap-3"><dt>Discount 10%</dt><dd class="font-mono">−৳435</dd></div>
+          <div class="flex justify-between gap-3"><dt>Delivery, Dhaka</dt><dd class="font-mono">৳60</dd></div>
+          <div class="flex justify-between gap-3 border-t border-line pt-1.5 font-medium"><dt>Total</dt><dd class="font-mono">৳3,975</dd></div>
+        </dl>
+        <div class="mt-3 flex items-center gap-2 rounded-md bg-sunken/50 px-2 py-1.5">
+          <BrandMark logo="bkash" class="size-5 rounded-[5px]" />
+          <span class="text-[12px]">Payment link · <span class="font-mono">৳500</span> advance</span>
+        </div>
+      </div>
+    </aside>
   </div>
 </div>

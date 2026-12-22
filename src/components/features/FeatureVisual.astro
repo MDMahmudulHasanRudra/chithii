@@ -1,0 +1,25 @@
+---
+// The product picture for one feature area (featureGroups[].id), shared by /features and /solutions.
+import InboxVisual from './InboxVisual.astro';
+import AiVisual from './AiVisual.astro';
+import SlaVisual from './SlaVisual.astro';
+import ReportVisual from './ReportVisual.astro';
+import OrderVisual from './OrderVisual.astro';
+import CalendarVisual from './CalendarVisual.astro';
+import WorkspaceVisual from './WorkspaceVisual.astro';
+
+interface Props {
+  area: string;
+  /** Only WhatsApp conversations in the team picture. */
+  whatsapp?: boolean;
+}
+const { area, whatsapp = false } = Astro.props;
+---
+
+{area === 'inbox' && <InboxVisual />}
+{area === 'ai' && <AiVisual />}
+{area === 'team' && <SlaVisual whatsapp={whatsapp} />}
+{area === 'reports' && <ReportVisual />}
+{area === 'commerce' && <OrderVisual />}
+{area === 'social' && <CalendarVisual />}
+{area === 'platform' && <WorkspaceVisual />}

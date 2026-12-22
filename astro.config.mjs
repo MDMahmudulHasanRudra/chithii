@@ -15,5 +15,9 @@ export default defineConfig({
     inlineStylesheets: 'never',
   },
   integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.endsWith('.txt') })],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // The CSP allows fonts only from 'self' (font-src), so small font subsets must stay files, never data: URLs.
+    build: { assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },
+  },
 });

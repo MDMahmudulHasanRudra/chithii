@@ -1,18 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+
+const pages = [
+  { href: '/features', t: 'Features', b: 'The inbox, AI replies, SLAs, reports and selling in the chat.' },
+  { href: '/integrations', t: 'Integrations', b: 'Channels, AI providers, shops, payments and couriers.' },
+  { href: '/pricing', t: 'Pricing', b: 'Plans and what each one includes.' },
+  { href: '/contact', t: 'Contact', b: 'Book a demo, get support or send a privacy request.' },
+];
 ---
 
 <Base title="Page not found" description="The page you were looking for does not exist.">
-  <section class="section bg-white">
-    <div class="container-site max-w-2xl text-center">
-      <p class="eyebrow">404</p>
-      <h1 class="mt-3 text-4xl font-semibold">This page does not exist</h1>
-      <p class="lead mt-4">It may have moved. Try one of these instead.</p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="/" class="btn btn-primary">Home</a>
-        <a href="/features" class="btn btn-secondary">Features</a>
-        <a href="/contact" class="btn btn-secondary">Contact</a>
+  <section class="section">
+    <div class="container-site">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="h1 mt-4 max-w-[14ch]">This page does not exist</h1>
+      <p class="lead mt-6">It may have moved, or the address may have a typo. Start from the homepage or one of these pages.</p>
+      <div class="mt-10">
+        <a href="/" class="btn btn-primary btn-lg">
+          Go to the homepage
+          <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
       </div>
+      <ul class="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          pages.map((p) => (
+            <li>
+              <a href={p.href} class="card card-link flex h-full flex-col p-6 sm:p-8">
+                <span class="text-[1.25rem] leading-snug font-medium tracking-[-0.015em]">{p.t}</span>
+                <span class="mt-2 flex-1 text-ink/85">{p.b}</span>
+                <Icon name="arrow" size={18} class="arrow-move mt-6" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </Base>

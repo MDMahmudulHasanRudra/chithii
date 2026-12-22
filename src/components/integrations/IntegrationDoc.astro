@@ -1,0 +1,84 @@
+---
+// A channel's integration page (read by Meta app reviewers): light hero with the facts and a conversation
+// in an app frame, then the document itself with an "On this page" index. The page supplies the article
+// (default slot) and the conversation (slot "visual").
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import LogoTile from './LogoTile.astro';
+import type { Crumb } from '../../config/schema';
+import '../../styles/pages/integration-doc.css';
+
+interface Props {
+  title: string;
+  metaTitle?: string;
+  description: string;
+  intro: string;
+  logo: string;
+  breadcrumbs: Crumb[];
+  toc: { id: string; label: string }[];
+  facts: { label: string; value: string }[];
+}
+const { title, metaTitle, description, intro, logo, breadcrumbs, toc, facts } = Astro.props;
+---
+
+<Base title={title} metaTitle={metaTitle} description={description} breadcrumbs={breadcrumbs}>
+  <section class="pt-12 pb-20 sm:pt-16 lg:pt-20 lg:pb-28">
+    <div class="container-site grid gap-14 lg:grid-cols-12 lg:gap-6">
+      <div class="lg:col-span-6">
+        <Breadcrumbs items={breadcrumbs} />
+        <div class="flex flex-wrap items-center gap-3">
+          <LogoTile logo={logo} size="sm" />
+          <p class="eyebrow">Integrations · Messaging channel</p>
+        </div>
+        <h1 class="h1 mt-5">{title}</h1>
+        <p class="lead mt-6">{intro}</p>
+        <dl class="mt-10 grid gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-3">
+          {
+            facts.map((f, i) => (
+              <div>
+                <dt class="text-label text-muted">{f.label}</dt>
+                <dd class="mt-1 font-medium">
+                  {i === 0 ? (
+                    <span class="inline-flex items-center gap-2">
+                      <span class="size-2 rounded-full bg-ok" aria-hidden="true" />
+                      {f.value}
+                    </span>
+                  ) : (
+                    f.value
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="lg:col-span-6 lg:pt-10">
+        <slot name="visual" />
+      </div>
+    </div>
+  </section>
+
+  <div class="section-sand">
+    <div class="container-site grid grid-cols-1 gap-12 py-16 lg:grid-cols-12 lg:gap-6 lg:py-24">
+      <aside class="no-print lg:col-span-3">
+        <nav aria-label="On this page" class="border-t border-line-strong pt-5 lg:sticky lg:top-[calc(var(--nav)+2rem)]">
+          <p class="text-label font-medium text-muted">On this page</p>
+          <ol class="mt-4 space-y-2.5 text-[0.95rem]">
+            {
+              toc.map((t) => (
+                <li>
+                  <a href={`#${t.id}`} class="nav-word font-normal">
+                    {t.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+      <article class="prose-legal doc lg:col-span-8 lg:col-start-5">
+        <slot />
+      </article>
+    </div>
+  </div>
+</Base>

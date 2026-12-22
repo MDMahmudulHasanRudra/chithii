@@ -7,11 +7,11 @@ interface Props {
 }
 const { items, tone = 'light' } = Astro.props;
 const all = [{ name: 'Home', href: '/' }, ...items];
-const link = tone === 'dark' ? 'text-tide-muted hover:text-white' : 'text-muted hover:text-accent';
-const current = tone === 'dark' ? 'text-tide-text' : 'text-ink';
+const link = tone === 'dark' ? 'text-night-muted hover:text-night-text' : 'text-muted hover:text-ink';
+const current = tone === 'dark' ? 'text-night-text' : 'text-ink';
 ---
 
-<nav aria-label="Breadcrumb" class:list={['mb-4 text-sm', tone === 'dark' ? 'text-tide-muted' : 'text-muted']}>
+<nav aria-label="Breadcrumb" class:list={['mb-6 text-label', tone === 'dark' ? 'text-night-muted' : 'text-muted']}>
   <ol class="flex flex-wrap items-center gap-x-2">
     {
       all.map((c, i) =>

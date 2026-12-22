@@ -1,0 +1,52 @@
+---
+// AI Copilot: a Banglish question, a suggested reply in Bangla from the knowledge base, its confidence
+// and the handover threshold.
+import Frame from './Frame.astro';
+import Mark from './Mark.astro';
+import Icon from '../Icon.astro';
+---
+
+<Frame
+  title="AI Copilot"
+  meta="Draft mode"
+  label="Chithii AI Copilot: a customer asks in Banglish how to generate a bill; AI suggests a Bangla reply from the billing guide with 92% confidence, above the 70% handover threshold"
+>
+  <div class="space-y-4 p-4 text-[13px] leading-snug sm:p-5">
+    <div class="flex items-start gap-2.5">
+      <span class="mt-0.5"><Mark name="messenger" /></span>
+      <div class="min-w-0">
+        <p class="font-medium">Shahin Alam <span class="font-normal text-muted">· Messenger</span></p>
+        <p class="mt-1.5 inline-block rounded-[12px] rounded-tl-[4px] border border-line bg-page px-3 py-2">bill kivabe generate korbo?</p>
+      </div>
+    </div>
+
+    <div class="rounded-[12px] border border-cobalt-line bg-cobalt-soft p-4">
+      <div class="flex items-center justify-between gap-3">
+        <span class="inline-flex items-center gap-1.5 font-medium"><Icon name="sparkles" size={14} /> Suggested reply</span>
+        <span class="font-mono text-muted">92% confident</span>
+      </div>
+      <p lang="bn" class="mt-2.5 text-[15px] leading-relaxed">
+        বিল তৈরি করতে Billing থেকে New invoice খুলুন, ক্লায়েন্ট বেছে নিন, তারপর Generate চাপুন।
+      </p>
+      <p class="mt-3 flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1 rounded-full border border-line bg-card px-2.5 py-0.5"><Icon name="book" size={13} /> Billing guide</span>
+        <span class="text-muted">from your knowledge base</span>
+      </p>
+      <div class="mt-4 flex gap-2">
+        <span class="rounded-[7px] bg-cobalt px-3 py-1.5 font-medium text-night-text">Use reply</span>
+        <span class="rounded-[7px] border border-line-strong bg-card px-3 py-1.5 font-medium">Rewrite</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="flex items-center justify-between gap-3">
+        <span>Hand over to a person below</span>
+        <span class="font-mono">70%</span>
+      </div>
+      <div class="relative mt-2.5 h-1.5 rounded-full bg-sunken">
+        <div class="absolute inset-y-0 left-0 w-[70%] rounded-full bg-line-strong"></div>
+        <div class="absolute top-1/2 left-[92%] size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-cobalt"></div>
+      </div>
+    </div>
+  </div>
+</Frame>

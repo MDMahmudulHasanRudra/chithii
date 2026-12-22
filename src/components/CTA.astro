@@ -1,4 +1,6 @@
 ---
+// The closing band: the last section on a page, on the night ground, right above the footer (a step darker),
+// so the two read as one close. Text starts on the left line; two actions at most.
 import { site } from '../config/site';
 interface Props {
   title?: string;
@@ -10,18 +12,18 @@ const {
 } = Astro.props;
 ---
 
-<section class="no-print bg-white py-16 sm:py-20">
-  <div class="container-site">
-    <div class="relative overflow-hidden rounded-3xl bg-tide-deep px-6 py-12 text-center sm:px-12 sm:py-16">
-      <div class="pointer-events-none absolute -top-24 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-accent/25 blur-3xl" aria-hidden="true"></div>
-      <div class="relative mx-auto max-w-2xl">
-        <h2 class="text-3xl font-semibold text-white sm:text-4xl">{title}</h2>
-        <p class="mt-4 text-lg leading-relaxed text-tide-muted">{body}</p>
-        <div class="mt-8 flex flex-wrap justify-center gap-3">
-          <a href={site.signupUrl} class="btn btn-light">Start free</a>
-          <a href="/contact" class="btn btn-ghost-dark">Book a demo</a>
-        </div>
-      </div>
+<section class="no-print bg-night text-night-text">
+  <div class="container-site grid gap-10 py-24 sm:py-28 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-7">
+      <h2 class="h2 text-night-text">{title}</h2>
+      <p class="mt-5 max-w-[56ch] text-lead leading-relaxed text-night-muted">{body}</p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+      <a href={site.signupUrl} class="btn btn-light btn-lg">
+        Start free
+        <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+      <a href="/contact" class="btn btn-ghost-dark btn-lg">Book a demo</a>
     </div>
   </div>
 </section>

@@ -1,0 +1,68 @@
+---
+// Social Studio: a week of posts for a Facebook Page and an Instagram account, one waiting for approval.
+import Frame from './Frame.astro';
+
+type State = 'published' | 'scheduled' | 'approval' | 'draft';
+const days: { d: string; n: number; today?: boolean; wide?: boolean; posts: { title: string; on: string; state: State; time?: string }[] }[] = [
+  { d: 'Sun', n: 20, posts: [{ title: 'Winter collection', on: 'Facebook', state: 'published' }] },
+  { d: 'Mon', n: 21, posts: [{ title: 'Reel: behind the loom', on: 'Instagram', state: 'published' }] },
+  {
+    d: 'Tue',
+    n: 22,
+    today: true,
+    posts: [
+      { title: 'Pitha utsob giveaway', on: 'Instagram', state: 'approval' },
+      { title: 'Shop hours', on: 'Facebook', state: 'scheduled', time: '6:00 pm' },
+    ],
+  },
+  { d: 'Wed', n: 23, wide: true, posts: [{ title: 'Customer story', on: 'Facebook', state: 'draft' }] },
+  { d: 'Thu', n: 24, wide: true, posts: [{ title: 'New arrivals', on: 'Instagram', state: 'scheduled', time: '8:00 pm' }] },
+];
+const label: Record<State, string> = {
+  published: 'Published',
+  scheduled: 'Scheduled',
+  approval: 'Needs approval',
+  draft: 'Draft',
+};
+const tone: Record<State, string> = {
+  published: 'bg-ok',
+  scheduled: 'bg-cobalt',
+  approval: 'bg-warn',
+  draft: 'bg-line-strong',
+};
+---
+
+<Frame
+  title="Content calendar"
+  meta="This week"
+  label="Chithii Social Studio calendar: a week of Facebook and Instagram posts, published, scheduled, drafted and one waiting for approval"
+>
+  <div class="grid grid-cols-3 text-[13px] sm:grid-cols-5">
+    {
+      days.map((day) => (
+        <div class:list={['min-w-0 border-r border-line last:border-r-0', day.wide && 'hidden sm:block', day.today && 'bg-cobalt-soft']}>
+          <div class="flex items-baseline gap-1.5 border-b border-line px-2.5 py-2">
+            <span class="text-muted">{day.d}</span>
+            <span class:list={['font-mono', day.today && 'font-medium']}>{day.n}</span>
+          </div>
+          <div class="flex min-h-48 flex-col gap-2 p-2">
+            {day.posts.map((p) => (
+              <div class="rounded-[8px] border border-line bg-card px-2 py-2 leading-snug">
+                <p class="line-clamp-2 font-medium">{p.title}</p>
+                <p class="mt-1 truncate text-muted">{p.on}</p>
+                <p class="mt-1.5 flex items-center gap-1.5">
+                  <span class:list={['size-1.5 shrink-0 rounded-full', tone[p.state]]} />
+                  <span class="truncate">{p.time ?? label[p.state]}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line px-4 py-3 text-[13px]">
+    <span class="inline-flex items-center gap-2"><span class="size-2 rounded-full bg-warn"></span> 1 post needs approval</span>
+    <span class="text-muted">Nothing goes out unapproved</span>
+  </div>
+</Frame>

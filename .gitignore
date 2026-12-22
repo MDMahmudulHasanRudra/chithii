@@ -4,3 +4,6 @@ dist/
 .wrangler/
 .env
 .dev.vars
+
+# Design-skill dealer history (local)
+.taste-skill/

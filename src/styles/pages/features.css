@@ -1,0 +1,67 @@
+/* /features and the product pictures it shares with /solutions (src/components/features/*).
+   Tokens and shared classes come from src/styles/global.css; this file holds only what those pages need. */
+
+/* ---- The section bar: sticky under the header, scrolls sideways on narrow screens. --------------------- */
+.section-nav-list {
+  scrollbar-width: none;
+}
+.section-nav-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Faded edges only where there is more to scroll (public/js/section-nav.js sets data-fade). */
+.section-nav-list[data-fade='end'] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+.section-nav-list[data-fade='start'] {
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem);
+}
+.section-nav-list[data-fade='both'] {
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+/* Without the script, a narrow bar still hints that it scrolls. */
+@media (max-width: 1279px) {
+  .section-nav-list:not([data-fade]) {
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+}
+
+.section-nav-link {
+  transition:
+    background-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease);
+}
+.section-nav-link:hover {
+  transition-duration: var(--m-in);
+}
+
+/* ---- Product pictures ------------------------------------------------------------------------------- */
+
+/* "Typing" dots in the inbox picture: one small loop, at rest under prefers-reduced-motion. */
+.typing-dot {
+  animation: typing-dot 3s var(--m-ease) infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes typing-dot {
+  0%,
+  30%,
+  100% {
+    opacity: 0.3;
+    transform: none;
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot {
+    animation: none;
+    opacity: 0.6;
+  }
+}

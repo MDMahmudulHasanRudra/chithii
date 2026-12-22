@@ -1,0 +1,45 @@
+---
+// A platform's real logo on its own brand-colour tile (from brandLogos.ts). Without a logo, an icon chip
+// in the ink (our own features: website chat, API, webhooks, Forge) or the monogram.
+import { brandLogos } from '../../data/brandLogos';
+import Icon from '../Icon.astro';
+
+interface Props {
+  logo?: string;
+  icon?: string;
+  mono?: string;
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+const { logo, icon, mono = '', size = 'md', class: className = '' } = Astro.props;
+const b = logo ? brandLogos[logo] : undefined;
+const box = { sm: 'size-7 rounded-[7px]', md: 'size-11 rounded-[10px]', lg: 'size-12 rounded-[12px]' }[size];
+const glyph = { sm: 'size-4', md: 'size-6', lg: 'size-7' }[size];
+const img = { sm: 20, md: 32, lg: 36 }[size];
+const imgCls = { sm: 'size-5', md: 'size-8', lg: 'size-9' }[size];
+---
+
+{
+  b ? (
+    <span class:list={['flex shrink-0 items-center justify-center text-card', box, b.tile, className]} aria-hidden="true">
+      {b.img ? (
+        <picture>
+          <source srcset={`${b.img}.webp`} type="image/webp" />
+          <img src={`${b.img}.png`} width={img} height={img} alt="" loading="lazy" decoding="async" class={imgCls} />
+        </picture>
+      ) : (
+        <svg viewBox={b.viewBox ?? '0 0 24 24'} class={glyph} fill="currentColor" aria-hidden="true">
+          <path d={b.path} />
+        </svg>
+      )}
+    </span>
+  ) : icon ? (
+    <span class:list={['flex shrink-0 items-center justify-center bg-cobalt-soft text-ink', box, className]} aria-hidden="true">
+      <Icon name={icon} size={size === 'sm' ? 16 : 22} />
+    </span>
+  ) : (
+    <span class:list={['flex shrink-0 items-center justify-center bg-cobalt-soft text-label font-medium text-ink', box, className]} aria-hidden="true">
+      {mono}
+    </span>
+  )
+}

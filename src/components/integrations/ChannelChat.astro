@@ -1,0 +1,67 @@
+---
+// One conversation from a connected channel, as it looks in the Chithii inbox (live HTML, no images).
+import LogoTile from './LogoTile.astro';
+
+interface Message {
+  from: 'customer' | 'ai';
+  time: string;
+  text: string;
+  bangla?: boolean;
+}
+interface Props {
+  label: string; // the accessible description of the whole picture
+  logo: string;
+  channel: string;
+  account: string;
+  customer: string;
+  initials: string;
+  messages: Message[];
+  typing: string;
+}
+const { label, logo, channel, account, customer, initials, messages, typing } = Astro.props;
+---
+
+<div class="app-frame text-left text-ink" role="img" aria-label={label}>
+  <div class="flex items-center gap-3 border-b border-line px-5 py-3.5">
+    <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-sunken text-[0.8125rem] font-medium" aria-hidden="true">{initials}</span>
+    <div class="min-w-0">
+      <p class="truncate text-[0.9375rem] font-medium">{customer}</p>
+      <p class="flex items-center gap-1.5 truncate text-[0.8125rem] text-muted">
+        <LogoTile logo={logo} size="sm" class="!size-4 !rounded-[4px] [&_svg]:!size-2.5" />
+        {channel} · {account}
+      </p>
+    </div>
+    <span class="ml-auto shrink-0 rounded-full border border-cobalt-line bg-cobalt-soft px-2.5 py-1 text-[0.8125rem] font-medium">Open</span>
+  </div>
+
+  <div class="space-y-4 bg-page px-5 py-6 text-[0.9375rem] leading-[1.5]">
+    {
+      messages.map((m) =>
+        m.from === 'customer' ? (
+          <div class="max-w-[85%] rounded-[14px] rounded-tl-[4px] border border-line bg-card px-3.5 py-2.5">
+            <p class="text-[0.8125rem] text-muted">
+              {customer.split(' ')[0]} · <span class="font-mono">{m.time}</span>
+            </p>
+            <p class:list={['mt-0.5', m.bangla && 'font-bangla']}>{m.text}</p>
+          </div>
+        ) : (
+          <div class="ml-auto max-w-[85%] rounded-[14px] rounded-tr-[4px] border border-cobalt-line bg-cobalt-soft px-3.5 py-2.5">
+            <p class="text-[0.8125rem] font-medium">
+              AI reply · <span class="font-mono font-normal">{m.time}</span> · from your knowledge base
+            </p>
+            <p class:list={['mt-0.5', m.bangla && 'font-bangla']}>{m.text}</p>
+          </div>
+        ),
+      )
+    }
+    <div class="ml-auto flex w-fit items-center gap-2 text-[0.8125rem] text-muted">
+      <span class="typing flex gap-1" aria-hidden="true"><span class="size-1.5 rounded-full bg-muted"></span><span class="size-1.5 rounded-full bg-muted"></span><span class="size-1.5 rounded-full bg-muted"></span></span>
+      {typing}
+    </div>
+  </div>
+
+  <div class="flex items-center gap-2 border-t border-line px-4 py-3">
+    <span class="flex-1 truncate rounded-[10px] border border-line bg-page px-3 py-2 text-[0.8125rem] text-muted">Reply in {channel}…</span>
+    <span class="rounded-[10px] bg-cobalt px-3.5 py-2 text-[0.8125rem] font-medium text-night-text">Send</span>
+  </div>
+</div>
