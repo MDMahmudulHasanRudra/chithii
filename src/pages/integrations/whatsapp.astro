@@ -3,11 +3,13 @@ import IntegrationDoc from '../../components/integrations/IntegrationDoc.astro';
 import ChannelChat from '../../components/integrations/ChannelChat.astro';
 import Icon from '../../components/Icon.astro';
 import { site } from '../../config/site';
+import { trialDays } from '../../data/pricing';
 const toc = [
   { id: 'what', label: 'What the integration does' },
   { id: 'requirements', label: 'What you need' },
   { id: 'connect', label: 'How to connect' },
   { id: 'window', label: 'The 24-hour window' },
+  { id: 'charges', label: 'What Meta charges' },
   { id: 'disconnect', label: 'How to disconnect' },
   { id: 'permissions', label: 'Permissions' },
   { id: 'data', label: 'How your data is handled' },
@@ -27,6 +29,7 @@ const toc = [
     { label: 'Connection', value: 'Official Cloud API' },
     { label: 'Permissions', value: 'Two, listed below' },
   ]}
+  cta={{ title: 'Connect your WhatsApp number', body: `WhatsApp is included in every paid plan, with a ${trialDays}-day free trial. Start with a free account, or book a demo and we will walk through the setup with you.` }}
 >
   <ChannelChat
     slot="visual"
@@ -58,7 +61,7 @@ const toc = [
   <h2 id="requirements">What you need</h2>
   <ul>
     <li>A Meta Business account and a WhatsApp Business Account (you can create one while connecting).</li>
-    <li>A phone number that can receive a verification code and is not already registered on another WhatsApp app.</li>
+    <li>A phone number that can receive a verification code and is not already registered on another WhatsApp app. A number in use on the WhatsApp or WhatsApp Business app has to be removed from it first.</li>
     <li>Admin access to that business in Meta Business Suite.</li>
   </ul>
 
@@ -72,9 +75,15 @@ const toc = [
 
   <h2 id="window">The 24-hour window and templates</h2>
   <p>
-    WhatsApp lets a business reply freely for 24 hours after the customer’s last message. After that, only message templates approved by Meta
-    can be sent. {site.name} shows when a conversation is outside the window and offers your approved templates. Meta may charge for some
-    conversations under its own pricing; those charges are between your business and Meta.
+    WhatsApp lets a business reply with any message for 24 hours after the customer’s last message. After that, only message templates approved by Meta
+    can be sent. {site.name} shows when a conversation is outside the window and offers your approved templates.
+  </p>
+
+  <h2 id="charges">What Meta charges</h2>
+  <p>
+    Meta charges your business per message under its own price list. The price depends on the customer’s country and the type of message, and
+    marketing messages usually cost the most. You pay Meta directly and {site.name} adds nothing on top.
+    <a href="https://developers.facebook.com/docs/whatsapp/pricing">See Meta’s current WhatsApp prices</a>.
   </p>
 
   <h2 id="disconnect">How to disconnect or revoke access</h2>

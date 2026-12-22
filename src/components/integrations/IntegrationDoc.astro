@@ -3,6 +3,7 @@
 // in an app frame, then the document itself with an "On this page" index. The page supplies the article
 // (default slot) and the conversation (slot "visual").
 import Base from '../../layouts/Base.astro';
+import CTA from '../CTA.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
 import LogoTile from './LogoTile.astro';
 import type { Crumb } from '../../config/schema';
@@ -17,8 +18,10 @@ interface Props {
   breadcrumbs: Crumb[];
   toc: { id: string; label: string }[];
   facts: { label: string; value: string }[];
+  /** Closing band. Left out on the pages Meta reviewers read as plain documentation. */
+  cta?: { title: string; body: string };
 }
-const { title, metaTitle, description, intro, logo, breadcrumbs, toc, facts } = Astro.props;
+const { title, metaTitle, description, intro, logo, breadcrumbs, toc, facts, cta } = Astro.props;
 ---
 
 <Base title={title} metaTitle={metaTitle} description={description} breadcrumbs={breadcrumbs}>
@@ -81,4 +84,5 @@ const { title, metaTitle, description, intro, logo, breadcrumbs, toc, facts } = 
       </article>
     </div>
   </div>
+  {cta && <CTA {...cta} />}
 </Base>

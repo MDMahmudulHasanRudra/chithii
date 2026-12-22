@@ -24,6 +24,8 @@ import {
 
 const firstPaid = plans.find((p) => p.price && !isFree(p))!;
 const mail = (subject: string) => `mailto:${site.email.contact}?subject=${encodeURIComponent(subject)}`;
+// A trial starts from the free sign-up; the plan's id travels along so the visit can be traced to a plan.
+const signupFor = (id: string) => `${site.signupUrl}/signup?plan=${encodeURIComponent(id)}`;
 const seatsOf = (label: string) => Number.parseInt(label, 10) || 1;
 
 // The billing and currency switches are radio buttons and CSS (:has), because the site's CSP allows no
@@ -239,11 +241,12 @@ const faqSchema = {
 
                   <div class="mt-6">
                     <a
-                      href={free ? site.signupUrl : mail(plan.cta.subject)}
+                      href={free ? site.signupUrl : signupFor(plan.id)}
                       class:list={['btn w-full', plan.popular ? 'btn-primary' : 'btn-secondary']}
                     >
                       {plan.cta.label}
                     </a>
+                    <p class="mt-3 text-center text-label text-muted">No card needed</p>
                   </div>
 
                   <div class="mt-8 border-t border-line pt-6">
@@ -266,7 +269,7 @@ const faqSchema = {
         <p class="mt-6 max-w-[80ch] text-[0.9375rem] leading-relaxed text-ink/85">
           On every paid plan: extra seat <span class={showInline.bdt}>{money('bdt', rates.extraSeat.bdt)}</span><span class={showInline.usd} data-usd={rates.extraSeat.usd}>{money('usd', rates.extraSeat.usd)}</span>,
           extra workspace <span class={showInline.bdt}>{money('bdt', rates.extraProject.bdt)}</span><span class={showInline.usd} data-usd={rates.extraProject.usd}>{money('usd', rates.extraProject.usd)}</span>,
-          extra 5 GB storage <span class={showInline.bdt}>{money('bdt', rates.extraStorage.bdt)}</span><span class={showInline.usd} data-usd={rates.extraStorage.usd}>{money('usd', rates.extraStorage.usd)}</span> a month.
+          extra 5 GB storage <span class={showInline.bdt}>{money('bdt', rates.extraStorage.bdt)}</span><span class={showInline.usd} data-usd={rates.extraStorage.usd}>{money('usd', rates.extraStorage.usd)}</span> a month. Meta’s own WhatsApp message charges are separate and paid to Meta.
           <a href="#compare" class="link-arrow ml-1">
             Compare all features
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -274,8 +277,17 @@ const faqSchema = {
         </p>
 
         <!-- Custom: build a plan option by option. Totals are worked out by /js/pricing-custom.js. -->
+        <details id="custom" class="group/c card mt-12 scroll-mt-24">
+        <summary class="flex cursor-pointer list-none items-center gap-4 rounded-[20px] p-6 transition-colors duration-200 hover:bg-brand-soft sm:p-8 lg:px-10 [&::-webkit-details-marker]:hidden">
+          <span class="min-w-0 flex-1">
+            <span class="block text-[1.25rem] leading-tight font-medium">Build your own plan</span>
+            <span class="mt-2 block text-[0.9375rem] leading-relaxed text-ink/85">
+              Tick only the channels and features you need, from <span class={showInline.bdt}>{money('bdt', custom.base.bdt)}</span><span class={showInline.usd} data-usd={custom.base.usd}>{money('usd', custom.base.usd)}</span> a month.
+            </span>
+          </span>
+          <svg class="shrink-0 transition-transform duration-200 group-open/c:rotate-180" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </summary>
         <div
-          id="custom"
           data-custom
           data-base-bdt={custom.base.bdt}
           data-base-usd={custom.base.usd}
@@ -287,7 +299,7 @@ const faqSchema = {
           data-plans={planFacts}
           data-mail={site.email.contact}
           data-discount={discount}
-          class="card mt-12 grid scroll-mt-24 gap-10 p-6 sm:p-8 lg:grid-cols-12 lg:gap-6 lg:p-10"
+          class="grid gap-10 border-t border-line p-6 sm:p-8 lg:grid-cols-12 lg:gap-6 lg:p-10"
         >
           <div class="lg:col-span-4 lg:pr-6">
             <div class="flex items-center justify-between gap-3">
@@ -344,7 +356,7 @@ const faqSchema = {
 
             <p data-custom-hint class="mt-5 hidden rounded-[12px] border border-ok/30 bg-ok-soft px-4 py-3 text-[0.9375rem] leading-relaxed text-ok-ink" aria-live="polite"></p>
 
-            <a href={mail('Chithii Custom plan')} data-custom-cta class="btn btn-primary mt-6 w-full">Get this plan</a>
+            <a href={mail('Chithii Custom plan')} data-custom-cta class="btn btn-primary mt-6 w-full">Email us this plan</a>
 
             <div class="mt-8 border-t border-line pt-6">
               <p class="text-label font-medium text-muted">Always included</p>
@@ -400,6 +412,7 @@ const faqSchema = {
             </div>
           </div>
         </div>
+        </details>
       </div>
     </section>
 

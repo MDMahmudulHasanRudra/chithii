@@ -113,7 +113,7 @@
         "Automatic routing, SLA assignment and escalations",
         "AI Copilot, Conversation Learning and mood detection",
         "Shifts, roster, leave, roles and permissions",
-        "All 22 reports, with customer satisfaction (CSAT)",
+        "All 23 reports, with customer satisfaction (CSAT)",
         "Clients, contacts, leads and sales pipeline",
         "Steadfast, Pathao and RedX courier booking",
         "Google Sheets"
@@ -421,8 +421,8 @@
           "cells": [
             "Basic",
             "Core",
-            "All 22",
-            "All 22"
+            "All 23",
+            "All 23"
           ]
         },
         {
@@ -842,7 +842,7 @@
           },
           {
             "id": "reports",
-            "label": "All 22 reports with CSAT",
+            "label": "All 23 reports with CSAT",
             "price": {
               "bdt": 400,
               "usd": 3.49
@@ -977,7 +977,7 @@
     },
     {
       "q": "What does WhatsApp cost on top?",
-      "a": "Meta charges for some WhatsApp Business Platform conversations under its own pricing. Those charges are between your business and Meta; Chithii adds nothing to them."
+      "a": "Meta charges your business per WhatsApp message under its own price list, which depends on the country and the type of message; marketing messages usually cost the most. You pay Meta directly and Chithii adds nothing on top. <a href=\"https://developers.facebook.com/docs/whatsapp/pricing\">See Meta’s current WhatsApp prices</a>."
     },
     {
       "q": "Which prices apply to me?",
