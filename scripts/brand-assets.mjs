@@ -11,6 +11,10 @@ const INK = '#062b8a'; // cobalt
 const PAPER = '#f3ede2';
 const NIGHT_DEEP = '#041d63'; // footer ground
 const MUTED = '#3253a4';
+// The logo's own colours: a deep teal bubble with a white flap, and a darker teal wordmark.
+const LOGO = '#0d7c66';
+const LOGO_WORD = '#0b3d33';
+const WHITE = '#ffffff';
 
 // ---- The mark, on a 64-unit grid --------------------------------------------------------------
 const BUBBLE =
@@ -59,11 +63,11 @@ const lockup = (bubble, flap, word) => {
 await mkdir('public/brand', { recursive: true });
 await mkdir('logo', { recursive: true });
 
-const dark = lockup(INK, PAPER, INK);
+const dark = lockup(LOGO, WHITE, LOGO_WORD);
 const light = lockup(PAPER, NIGHT_DEEP, PAPER);
 const darkSvg = svg(dark.w, dark.h, dark.body);
 const lightSvg = svg(light.w, light.h, light.body);
-const markSvg = svg(64, 64, mark(INK, PAPER));
+const markSvg = svg(64, 64, mark(LOGO, WHITE));
 await writeFile('logo/chithii-logo.svg', darkSvg + '\n');
 await writeFile('logo/chithii-logo-light.svg', lightSvg + '\n');
 await writeFile('logo/chithii-mark.svg', markSvg + '\n');
@@ -81,11 +85,11 @@ for (const [name, s] of [['chithii-logo', darkSvg], ['chithii-logo-light', light
 // ---- Icons ------------------------------------------------------------------------------------
 const render = (s, size) => sharp(Buffer.from(s), { density: Math.max(72, (72 * size) / 32) }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
 // The mark alone, centred on its 64 grid (ink spans y 7–58.5, so move it down 0.75).
-const markOnly = svg(64, 64, `<g transform="translate(0 0.75)">${mark(INK, PAPER)}</g>`);
-// Home-screen tiles: a paper bubble on cobalt, full bleed (iOS and Android round the corners).
+const markOnly = svg(64, 64, `<g transform="translate(0 0.75)">${mark(LOGO, WHITE)}</g>`);
+// Home-screen tiles: a white bubble on teal, full bleed (iOS and Android round the corners).
 const tile = (pad) => {
   const k = (1 - 2 * pad);
-  return svg(64, 64, `<rect width="64" height="64" fill="${INK}"/><g transform="translate(${32 - 32 * k} ${32 - 32 * k + 0.75 * k}) scale(${k})">${mark(PAPER, INK)}</g>`);
+  return svg(64, 64, `<rect width="64" height="64" fill="${LOGO}"/><g transform="translate(${32 - 32 * k} ${32 - 32 * k + 0.75 * k}) scale(${k})">${mark(WHITE, LOGO)}</g>`);
 };
 
 await writeFile('public/brand/chithii-mark.png', await render(markOnly, 512));
@@ -97,7 +101,7 @@ await writeFile('public/icon-512.png', await render(tile(0.2), 512));
 const halo = svg(
   64,
   64,
-  `<g transform="translate(0 0.75)"><path d="${BUBBLE}" fill="${PAPER}" stroke="${PAPER}" stroke-width="6" stroke-linejoin="round"/>${mark(INK, PAPER)}</g>`,
+  `<g transform="translate(0 0.75)"><path d="${BUBBLE}" fill="${PAPER}" stroke="${PAPER}" stroke-width="6" stroke-linejoin="round"/>${mark(LOGO, WHITE)}</g>`,
 );
 const favPng = (size) => render(halo, size);
 await writeFile('public/favicon-16x16.png', await favPng(16));
@@ -155,7 +159,7 @@ const l3 = text('WhatsApp · Messenger · Instagram · Telegram · Website chat'
 const og = svg(
   1200,
   630,
-  `<rect width="1200" height="630" fill="${PAPER}"/><rect y="606" width="1200" height="24" fill="${INK}"/>${ogLogo}${l1.path}${l2.path}${l3.path}`,
+  `<rect width="1200" height="630" fill="${PAPER}"/><rect y="606" width="1200" height="24" fill="${LOGO}"/>${ogLogo}${l1.path}${l2.path}${l3.path}`,
 );
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile('public/og-image.png');
 
