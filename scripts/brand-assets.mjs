@@ -1,115 +1,105 @@
-// Generates every Chithii logo file, the favicon, the app icons and the Open Graph image
-// from the master logo, logo/Colorful Chithii Ribbon Logo.png (a ribbon "C", the navy
-// "hithii" wordmark and a violet-to-amber swoosh, on white).
-// Run with `npm run brand` after changing the master logo, then commit the output.
+// Generates every Chithii logo file, the favicons, the app icons and the Open Graph image.
+// The mark is drawn here (a chat bubble whose face is an envelope flap: a message that is also a
+// letter, চিঠি); the wordmark and the OG text are Manrope, outlined to paths with fontkit, so no
+// output depends on an installed font. Run with `npm run brand` after changing anything below, then
+// commit the output (logo/*.svg masters and public/).
+import * as fontkit from 'fontkit';
 import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const SOURCE = 'logo/Colorful Chithii Ribbon Logo.png';
-const NAVY = '#040946'; // the wordmark
-const NIGHT = '#040630';
+const INK = '#062b8a'; // cobalt
+const PAPER = '#f3ede2';
+const NIGHT_DEEP = '#041d63'; // footer ground
+const MUTED = '#3253a4';
 
-// ---- 1. The master on a transparent background ("colour to alpha" against white) ---------------
-const { data, info } = await sharp(SOURCE).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-const { width: W, height: H } = info;
-const rgba = Buffer.alloc(W * H * 4);
-for (let i = 0, o = 0; i < data.length; i += 3, o += 4) {
-  const r = data[i], g = data[i + 1], b = data[i + 2];
-  const a = Math.max(255 - r, 255 - g, 255 - b) / 255;
-  if (a < 0.02) continue; // pure background: fully transparent
-  // Un-mix the white: the colour that, at alpha a over white, gives the pixel we see.
-  rgba[o] = Math.round((r - 255 * (1 - a)) / a);
-  rgba[o + 1] = Math.round((g - 255 * (1 - a)) / a);
-  rgba[o + 2] = Math.round((b - 255 * (1 - a)) / a);
-  rgba[o + 3] = Math.round(a * 255);
-}
-const transparent = () => sharp(rgba, { raw: { width: W, height: H, channels: 4 } });
+// ---- The mark, on a 64-unit grid --------------------------------------------------------------
+const BUBBLE =
+  'M16 7H48A12 12 0 0 1 60 19V37A12 12 0 0 1 48 49H27L14 58.5L16.5 49H16A12 12 0 0 1 4 37V19A12 12 0 0 1 16 7Z';
+const FLAP = 'M15 18L32 31L49 18';
+const mark = (bubble, flap) =>
+  `<path fill="${bubble}" d="${BUBBLE}"/><path fill="none" stroke="${flap}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="${FLAP}"/>`;
+const svg = (w, h, body, viewBox = `0 0 ${w} ${h}`) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${viewBox}">${body}</svg>`;
 
-// The same with the navy wordmark turned white, for dark backgrounds. The wordmark starts at
-// x ≈ 700 in the master and is the only dark, unsaturated-bright part there.
-const WORDMARK_X = 700;
-const light = Buffer.from(rgba);
-for (let y = 0; y < H; y++) {
-  for (let x = WORDMARK_X; x < W; x++) {
-    const o = (y * W + x) * 4;
-    if (light[o + 3] === 0) continue;
-    if (Math.max(light[o], light[o + 1], light[o + 2]) < 140) light[o] = light[o + 1] = light[o + 2] = 255;
-  }
+// ---- Manrope outlines ---------------------------------------------------------------------------
+const manrope = fontkit.openSync('node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2');
+/** One line of text as an SVG path: `y` is the baseline, `tracking` in em. Returns the path and its ink box. */
+function text(str, { size, weight, tracking = 0, x = 0, y = 0, fill }) {
+  const font = manrope.getVariation({ wght: weight });
+  const run = font.layout(str);
+  const s = size / font.unitsPerEm;
+  let pen = 0;
+  const d = [];
+  run.glyphs.forEach((g, i) => {
+    const p = run.positions[i];
+    d.push(g.path.scale(s, -s).translate(x + (pen + p.xOffset) * s, y - p.yOffset * s).toSVG());
+    pen += p.xAdvance + (i < run.glyphs.length - 1 ? tracking * font.unitsPerEm : 0);
+  });
+  const b = run.bbox;
+  return {
+    path: `<path fill="${fill}" d="${d.join('')}"/>`,
+    width: pen * s,
+    top: y - b.maxY * s, // ink top (ascenders)
+    bottom: y - b.minY * s,
+  };
 }
 
-// Bounding box of everything visible, and of the ribbon "C" alone (left of the wordmark).
-function bbox(buf, x0, x1, minAlpha = 24) {
-  let left = x1, right = x0, top = H, bottom = 0;
-  for (let y = 0; y < H; y++) {
-    for (let x = x0; x < x1; x++) {
-      if (buf[(y * W + x) * 4 + 3] >= minAlpha) {
-        if (x < left) left = x;
-        if (x > right) right = x;
-        if (y < top) top = y;
-        if (y > bottom) bottom = y;
-      }
-    }
-  }
-  return { left, top, width: right - left + 1, height: bottom - top + 1 };
-}
-const full = bbox(rgba, 0, W);
-
-// The ribbon C alone: the same pixels without the navy wordmark (the C's upper tip reaches past the
-// first stroke of the "h", so a plain crop would keep a sliver of it).
-const cOnly = Buffer.from(rgba);
-for (let y = 0; y < H; y++) {
-  for (let x = WORDMARK_X; x < W; x++) {
-    const o = (y * W + x) * 4;
-    if (Math.max(cOnly[o], cOnly[o + 1], cOnly[o + 2]) < 140) cOnly[o + 3] = 0;
-  }
-}
-// ...and without the start of the swoosh, which begins under the C at about (595, 690).
-const SWOOSH = { x: 560, y: 660 };
-for (let y = SWOOSH.y; y < H; y++) for (let x = SWOOSH.x; x < W; x++) cOnly[(y * W + x) * 4 + 3] = 0;
-const C = bbox(cOnly, 0, WORDMARK_X + 60, 96);
+// ---- Logo lockup: mark + "chithii" ------------------------------------------------------------
+// The word is 52/64 of the mark, 14 units after it, its ink (ascender to baseline) centred on the
+// bubble's body (y 7–49), not on the tail.
+const lockup = (bubble, flap, word) => {
+  const probe = text('chithii', { size: 52, weight: 650, tracking: -0.045, fill: word });
+  const inkH = probe.bottom - probe.top;
+  const baseline = 28 + inkH / 2 - (probe.bottom - 0); // shift so the ink centre sits at y 28
+  const t = text('chithii', { size: 52, weight: 650, tracking: -0.045, x: 78, y: baseline, fill: word });
+  const w = Math.ceil(78 + t.width + 2);
+  return { w, h: 64, body: mark(bubble, flap) + t.path };
+};
 
 await mkdir('public/brand', { recursive: true });
-const LOGO_H = 96; // 2× the 48px it is shown at
-const logo = async (buf, name) => {
-  const img = sharp(buf, { raw: { width: W, height: H, channels: 4 } }).extract(full).resize({ height: LOGO_H });
+await mkdir('logo', { recursive: true });
+
+const dark = lockup(INK, PAPER, INK);
+const light = lockup(PAPER, NIGHT_DEEP, PAPER);
+const darkSvg = svg(dark.w, dark.h, dark.body);
+const lightSvg = svg(light.w, light.h, light.body);
+const markSvg = svg(64, 64, mark(INK, PAPER));
+await writeFile('logo/chithii-logo.svg', darkSvg + '\n');
+await writeFile('logo/chithii-logo-light.svg', lightSvg + '\n');
+await writeFile('logo/chithii-mark.svg', markSvg + '\n');
+await writeFile('public/brand/chithii-logo.svg', darkSvg);
+await writeFile('public/brand/chithii-logo-light.svg', lightSvg);
+await writeFile('public/brand/chithii-mark.svg', markSvg);
+
+// PNG and WebP copies (the admin portal and anything that cannot take SVG), 96 px tall.
+for (const [name, s] of [['chithii-logo', darkSvg], ['chithii-logo-light', lightSvg]]) {
+  const img = sharp(Buffer.from(s), { density: 72 * (96 / 64) * 2 }).resize({ height: 96 });
   await img.clone().png({ compressionLevel: 9 }).toFile(`public/brand/${name}.png`);
   await img.clone().webp({ quality: 92, alphaQuality: 100 }).toFile(`public/brand/${name}.webp`);
-};
-await logo(rgba, 'chithii-logo');
-await logo(light, 'chithii-logo-light');
+}
 
-// The ribbon C, square, centred, for icons.
-const side = Math.max(C.width, C.height);
-const markPng = await sharp(cOnly, { raw: { width: W, height: H, channels: 4 } })
-  .extract(C)
-  .extend({
-    top: Math.floor((side - C.height) / 2),
-    bottom: Math.ceil((side - C.height) / 2),
-    left: Math.floor((side - C.width) / 2),
-    right: Math.ceil((side - C.width) / 2),
-    background: { r: 0, g: 0, b: 0, alpha: 0 },
-  })
-  .png()
-  .toBuffer();
-
-/** The C on a white rounded tile (or full-bleed square), `pad` = share of the side left empty. */
-const icon = async (size, { radius = 0.22, pad = 0.14, bg = '#ffffff' } = {}) => {
-  const inner = Math.round(size * (1 - 2 * pad));
-  const tile = Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${size * radius}" fill="${bg}"/></svg>`,
-  );
-  const c = await sharp(markPng).resize(inner, inner).toBuffer();
-  return sharp(tile).composite([{ input: c, gravity: 'center' }]).png().toBuffer();
+// ---- Icons ------------------------------------------------------------------------------------
+const render = (s, size) => sharp(Buffer.from(s), { density: Math.max(72, (72 * size) / 32) }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
+// The mark alone, centred on its 64 grid (ink spans y 7–58.5, so move it down 0.75).
+const markOnly = svg(64, 64, `<g transform="translate(0 0.75)">${mark(INK, PAPER)}</g>`);
+// Home-screen tiles: a paper bubble on cobalt, full bleed (iOS and Android round the corners).
+const tile = (pad) => {
+  const k = (1 - 2 * pad);
+  return svg(64, 64, `<rect width="64" height="64" fill="${INK}"/><g transform="translate(${32 - 32 * k} ${32 - 32 * k + 0.75 * k}) scale(${k})">${mark(PAPER, INK)}</g>`);
 };
 
-await sharp(markPng).resize(512, 512).png().toFile('public/brand/chithii-mark.png');
-await writeFile('public/apple-touch-icon.png', await icon(180, { radius: 0, pad: 0.12 }));
-await writeFile('public/icon-192.png', await icon(192));
-await writeFile('public/icon-512.png', await icon(512));
+await writeFile('public/brand/chithii-mark.png', await render(markOnly, 512));
+await writeFile('public/apple-touch-icon.png', await render(tile(0.17), 180));
+await writeFile('public/icon-192.png', await render(tile(0.2), 192));
+await writeFile('public/icon-512.png', await render(tile(0.2), 512));
 
-// Favicons: plain PNGs of the C (no tile, so it reads on light and dark tabs), which every browser
-// shows. (An SVG favicon wrapping a PNG was tried and can show blank in some browsers.)
-const favPng = (size) => sharp(markPng).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
+// Favicons: the bubble itself, no tile, with a thin paper outline so it still reads on dark tabs.
+const halo = svg(
+  64,
+  64,
+  `<g transform="translate(0 0.75)"><path d="${BUBBLE}" fill="${PAPER}" stroke="${PAPER}" stroke-width="6" stroke-linejoin="round"/>${mark(INK, PAPER)}</g>`,
+);
+const favPng = (size) => render(halo, size);
 await writeFile('public/favicon-16x16.png', await favPng(16));
 await writeFile('public/favicon-32x32.png', await favPng(32));
 await writeFile('public/favicon-48x48.png', await favPng(48));
@@ -147,8 +137,8 @@ await writeFile(
         { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
         { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
       ],
-      theme_color: '#060b4f',
-      background_color: '#ffffff',
+      theme_color: PAPER,
+      background_color: PAPER,
       display: 'browser',
       start_url: '/',
     },
@@ -157,27 +147,16 @@ await writeFile(
   ) + '\n',
 );
 
-// ---- 2. Open Graph image 1200×630: the logo on white, the promise in navy, the swoosh colours --------
-const ogLogo = await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).extract(full).resize({ width: 560 }).png().toBuffer();
-const og = `
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="swoosh" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#3400fa"/>
-      <stop offset="0.35" stop-color="#9f03fb"/>
-      <stop offset="0.65" stop-color="#f50368"/>
-      <stop offset="1" stop-color="#fca601"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="#ffffff"/>
-  <rect y="618" width="1200" height="12" fill="url(#swoosh)"/>
-  <text x="96" y="388" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="52" font-weight="700" fill="${NAVY}" letter-spacing="-1">Every conversation. Every team.</text>
-  <text x="96" y="456" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="52" font-weight="700" fill="${NAVY}" letter-spacing="-1">Every channel. One place.</text>
-  <text x="96" y="540" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="28" fill="#4b5280">WhatsApp · Messenger · Instagram · Telegram · Website chat   —   chithii.com</text>
-</svg>`;
-await sharp(Buffer.from(og))
-  .composite([{ input: ogLogo, top: 70, left: 80 }])
-  .png()
-  .toFile('public/og-image.png');
+// ---- Open Graph image 1200×630: the logo and the promise on letter paper ------------------------
+const ogLogo = `<g transform="translate(96 88) scale(1.25)">${dark.body}</g>`;
+const l1 = text('Every conversation. Every team.', { size: 60, weight: 500, tracking: -0.035, x: 96, y: 352, fill: INK });
+const l2 = text('Every channel. One place.', { size: 60, weight: 500, tracking: -0.035, x: 96, y: 428, fill: INK });
+const l3 = text('WhatsApp · Messenger · Instagram · Telegram · Website chat', { size: 26, weight: 500, x: 96, y: 528, fill: MUTED });
+const og = svg(
+  1200,
+  630,
+  `<rect width="1200" height="630" fill="${PAPER}"/><rect y="606" width="1200" height="24" fill="${INK}"/>${ogLogo}${l1.path}${l2.path}${l3.path}`,
+);
+await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile('public/og-image.png');
 
-console.log(`Brand assets written to public/ (logo ${full.width}×${full.height} in the master, C ${C.width}×${C.height}; night ${NIGHT}).`);
+console.log(`Brand assets written: logo ${dark.w}×${dark.h} (64-unit mark), icons, favicons, og-image.`);

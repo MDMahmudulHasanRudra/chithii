@@ -287,7 +287,7 @@ function page(title, body, status = 200) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | Chithii admin</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="/favicon.ico?v=2">
 <link rel="stylesheet" href="/admin-ui/admin.css"></head><body><main class="shell">
-<header class="top"><img src="/brand/chithii-logo.png" alt="Chithii" width="122" height="48"><span>Pricing admin</span></header>
+<header class="top"><img src="/brand/chithii-logo.png" alt="Chithii" width="113" height="32"><span>Pricing admin</span></header>
 ${body}</main></body></html>`;
   return new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', ...SECURITY } });
 }

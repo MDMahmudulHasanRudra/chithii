@@ -25,7 +25,7 @@ Open the folder in VS Code through `chithii.code-workspace`.
 | `npm run build` | Build to `dist/` — run this to check a change compiles |
 | `npm run preview` | Serve the built `dist/` |
 | `npx wrangler dev` | Run the Worker + built assets locally (needs `npm run build` first; secrets in `.dev.vars`) |
-| `npm run brand` | Regenerate logo/favicon assets (`scripts/brand-assets.mjs`) |
+| `npm run brand` | Regenerate the logo, favicons, app icons and OG image from `scripts/brand-assets.mjs` (the mark is drawn there; masters in `logo/*.svg`) |
 
 Preview configs for Claude are in `.claude/launch.json` (`chithii-dev`, `chithii-preview`).
 
