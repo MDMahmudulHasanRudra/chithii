@@ -13,7 +13,7 @@ const { title, meta, label, class: cls } = Astro.props;
 <div class:list={['app-frame text-ink', cls]} role="img" aria-label={label}>
   <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
     <span class="flex min-w-0 items-center gap-2 text-[13px] font-medium">
-      <span class="size-2 shrink-0 rounded-full bg-cobalt"></span>
+      <span class="size-2 shrink-0 rounded-full bg-brand"></span>
       <span class="truncate">{title}</span>
     </span>
     {meta && <span class="shrink-0 text-[13px] text-muted">{meta}</span>}

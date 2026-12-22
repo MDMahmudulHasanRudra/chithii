@@ -34,11 +34,11 @@ const imgCls = { sm: 'size-5', md: 'size-8', lg: 'size-9' }[size];
       )}
     </span>
   ) : icon ? (
-    <span class:list={['flex shrink-0 items-center justify-center bg-cobalt-soft text-ink', box, className]} aria-hidden="true">
+    <span class:list={['flex shrink-0 items-center justify-center bg-brand-soft text-ink', box, className]} aria-hidden="true">
       <Icon name={icon} size={size === 'sm' ? 16 : 22} />
     </span>
   ) : (
-    <span class:list={['flex shrink-0 items-center justify-center bg-cobalt-soft text-label font-medium text-ink', box, className]} aria-hidden="true">
+    <span class:list={['flex shrink-0 items-center justify-center bg-brand-soft text-label font-medium text-ink', box, className]} aria-hidden="true">
       {mono}
     </span>
   )

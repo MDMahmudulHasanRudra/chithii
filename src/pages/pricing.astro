@@ -52,17 +52,17 @@ const segGroup = 'inline-flex flex-wrap rounded-[12px] border border-line bg-san
 const seg = 'min-h-10 cursor-pointer items-center gap-2 rounded-[9px] px-4 text-[0.9375rem] font-medium whitespace-nowrap text-muted transition-colors duration-200 hover:text-ink';
 // Written out in full so Tailwind can see every class (it does not read classes built from a template).
 const on = {
-  bm: 'group-has-[#bm:checked]/p:bg-card group-has-[#bm:checked]/p:text-ink group-has-[#bm:checked]/p:ring-1 group-has-[#bm:checked]/p:ring-line-strong group-has-[#bm:focus-visible]/p:outline-2 group-has-[#bm:focus-visible]/p:outline-offset-2 group-has-[#bm:focus-visible]/p:outline-cobalt',
-  by: 'group-has-[#by:checked]/p:bg-card group-has-[#by:checked]/p:text-ink group-has-[#by:checked]/p:ring-1 group-has-[#by:checked]/p:ring-line-strong group-has-[#by:focus-visible]/p:outline-2 group-has-[#by:focus-visible]/p:outline-offset-2 group-has-[#by:focus-visible]/p:outline-cobalt',
-  cb: 'group-has-[#cb:checked]/p:bg-card group-has-[#cb:checked]/p:text-ink group-has-[#cb:checked]/p:ring-1 group-has-[#cb:checked]/p:ring-line-strong group-has-[#cb:focus-visible]/p:outline-2 group-has-[#cb:focus-visible]/p:outline-offset-2 group-has-[#cb:focus-visible]/p:outline-cobalt',
-  cu: 'group-has-[#cu:checked]/p:bg-card group-has-[#cu:checked]/p:text-ink group-has-[#cu:checked]/p:ring-1 group-has-[#cu:checked]/p:ring-line-strong group-has-[#cu:focus-visible]/p:outline-2 group-has-[#cu:focus-visible]/p:outline-offset-2 group-has-[#cu:focus-visible]/p:outline-cobalt',
-  cl: 'group-has-[#cl:checked]/p:bg-card group-has-[#cl:checked]/p:text-ink group-has-[#cl:checked]/p:ring-1 group-has-[#cl:checked]/p:ring-line-strong group-has-[#cl:focus-visible]/p:outline-2 group-has-[#cl:focus-visible]/p:outline-offset-2 group-has-[#cl:focus-visible]/p:outline-cobalt',
+  bm: 'group-has-[#bm:checked]/p:bg-card group-has-[#bm:checked]/p:text-ink group-has-[#bm:checked]/p:ring-1 group-has-[#bm:checked]/p:ring-line-strong group-has-[#bm:focus-visible]/p:outline-2 group-has-[#bm:focus-visible]/p:outline-offset-2 group-has-[#bm:focus-visible]/p:outline-brand',
+  by: 'group-has-[#by:checked]/p:bg-card group-has-[#by:checked]/p:text-ink group-has-[#by:checked]/p:ring-1 group-has-[#by:checked]/p:ring-line-strong group-has-[#by:focus-visible]/p:outline-2 group-has-[#by:focus-visible]/p:outline-offset-2 group-has-[#by:focus-visible]/p:outline-brand',
+  cb: 'group-has-[#cb:checked]/p:bg-card group-has-[#cb:checked]/p:text-ink group-has-[#cb:checked]/p:ring-1 group-has-[#cb:checked]/p:ring-line-strong group-has-[#cb:focus-visible]/p:outline-2 group-has-[#cb:focus-visible]/p:outline-offset-2 group-has-[#cb:focus-visible]/p:outline-brand',
+  cu: 'group-has-[#cu:checked]/p:bg-card group-has-[#cu:checked]/p:text-ink group-has-[#cu:checked]/p:ring-1 group-has-[#cu:checked]/p:ring-line-strong group-has-[#cu:focus-visible]/p:outline-2 group-has-[#cu:focus-visible]/p:outline-offset-2 group-has-[#cu:focus-visible]/p:outline-brand',
+  cl: 'group-has-[#cl:checked]/p:bg-card group-has-[#cl:checked]/p:text-ink group-has-[#cl:checked]/p:ring-1 group-has-[#cl:checked]/p:ring-line-strong group-has-[#cl:focus-visible]/p:outline-2 group-has-[#cl:focus-visible]/p:outline-offset-2 group-has-[#cl:focus-visible]/p:outline-brand',
 } as const;
 
 // Counters (seats, workspaces): 44px steppers, shown once a pricing script has added .js to <html>.
 const stepper = 'flex items-center rounded-[10px] border border-line-strong bg-card';
 const stepBtn =
-  'hidden size-11 items-center justify-center rounded-[9px] text-[1.25rem] leading-none text-ink transition-colors duration-200 hover:bg-cobalt-soft disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent [.js_&]:flex';
+  'hidden size-11 items-center justify-center rounded-[9px] text-[1.25rem] leading-none text-ink transition-colors duration-200 hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent [.js_&]:flex';
 const countOut = 'min-w-10 px-1 text-center font-medium tabular-nums';
 
 const priceBig = 'text-[2.5rem] leading-none font-medium tracking-[-0.035em] tabular-nums';
@@ -152,13 +152,13 @@ const faqSchema = {
               return (
                 <li
                   data-plan={plan.id}
-                  class:list={['card row-span-5 grid grid-rows-subgrid gap-y-0 p-6 sm:p-8 xl:p-7', plan.popular && 'border-cobalt']}
+                  class:list={['card row-span-5 grid grid-rows-subgrid gap-y-0 p-6 sm:p-8 xl:p-7', plan.popular && 'border-brand']}
                 >
                   <div>
                     <div class="flex items-center justify-between gap-3">
                       <h2 class="text-[1.25rem] leading-tight font-medium">{plan.name}</h2>
                       {plan.popular && (
-                        <span class="rounded-full bg-cobalt px-2.5 py-1 text-label font-medium text-night-text">Recommended</span>
+                        <span class="rounded-full bg-brand px-2.5 py-1 text-label font-medium text-night-text">Recommended</span>
                       )}
                     </div>
                     <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink/85">{plan.tagline}</p>
@@ -292,7 +292,7 @@ const faqSchema = {
           <div class="lg:col-span-4 lg:pr-6">
             <div class="flex items-center justify-between gap-3">
               <h2 class="text-[1.25rem] leading-tight font-medium">Custom</h2>
-              <span class="rounded-full border border-cobalt-line bg-cobalt-soft px-2.5 py-1 text-label font-medium text-ink">Build your own</span>
+              <span class="rounded-full border border-brand-line bg-brand-soft px-2.5 py-1 text-label font-medium text-ink">Build your own</span>
             </div>
             <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink/85">Tick only the channels and features you need, and see your price.</p>
 
@@ -373,7 +373,7 @@ const faqSchema = {
                     <ul class="divide-y divide-line border-y border-line">
                       {g.options.map((o) => (
                         <li>
-                          <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-[8px] px-2 py-2 text-[0.9375rem] leading-snug transition-colors duration-200 hover:bg-cobalt-soft has-[:checked]:bg-cobalt-soft">
+                          <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-[8px] px-2 py-2 text-[0.9375rem] leading-snug transition-colors duration-200 hover:bg-brand-soft has-[:checked]:bg-brand-soft">
                             <input
                               type="checkbox"
                               name={o.id}
@@ -383,7 +383,7 @@ const faqSchema = {
                               data-usd={o.price.usd}
                               data-per-seat={o.perSeat ? '1' : '0'}
                               data-in={o.in.join(' ')}
-                              class="size-[18px] shrink-0 accent-[var(--color-cobalt)]"
+                              class="size-[18px] shrink-0 accent-[var(--color-brand)]"
                             />
                             <span class="min-w-0 flex-1">{o.label}</span>
                             <span class="shrink-0 text-label whitespace-nowrap text-muted tabular-nums">
@@ -428,7 +428,7 @@ const faqSchema = {
               <tbody>
                 {
                   valueComparison.rows.map((row) => (
-                    <tr class:list={['border-t border-line first:border-t-0', row.ours && 'bg-cobalt-soft']}>
+                    <tr class:list={['border-t border-line first:border-t-0', row.ours && 'bg-brand-soft']}>
                       <th scope="row" class:list={['px-5 py-4 align-top', row.ours ? 'font-medium text-ink' : 'font-normal text-ink']}>
                         {row.name}
                         <span class="mt-1 block text-label font-normal text-muted sm:hidden">{row.note}</span>
@@ -509,7 +509,7 @@ const faqSchema = {
               <p class="flex items-end px-5 py-4 text-label font-medium text-muted">Features</p>
               {
                 plans.map((p) => (
-                  <div class:list={['px-3 py-4 text-center', p.popular && 'bg-cobalt-soft']}>
+                  <div class:list={['px-3 py-4 text-center', p.popular && 'bg-brand-soft']}>
                     <p class="font-medium text-ink">{p.name}</p>
                     <p class="mt-0.5 text-label text-muted">
                       {isFree(p) ? (
@@ -530,7 +530,7 @@ const faqSchema = {
               {
                 comparison.map((group, gi) => (
                   <details class="group/d border-t border-line first:border-t-0" open={gi < openGroups}>
-                    <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-medium text-ink transition-colors duration-200 hover:bg-cobalt-soft/50 [&::-webkit-details-marker]:hidden">
+                    <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-medium text-ink transition-colors duration-200 hover:bg-brand-soft/50 [&::-webkit-details-marker]:hidden">
                       {group.title}
                       <span class="text-muted transition-transform duration-200 group-open/d:rotate-180" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -558,7 +558,7 @@ const faqSchema = {
                           <tr class="border-t border-line">
                             <th scope="row" class="px-5 py-3.5 font-normal text-ink/85">{row.label}</th>
                             {row.cells.map((cell, i) => (
-                              <td class:list={['px-3 py-3.5 text-center', plans[i].popular && 'bg-cobalt-soft/60']}>
+                              <td class:list={['px-3 py-3.5 text-center', plans[i].popular && 'bg-brand-soft/60']}>
                                 {cell === true ? (
                                   <span class="inline-flex text-ink">
                                     <Icon name="tick" size={18} />
@@ -570,7 +570,7 @@ const faqSchema = {
                                     <span class="sr-only">Not included</span>
                                   </span>
                                 ) : cell === 'Add-on' ? (
-                                  <span class="inline-block rounded-full border border-cobalt-line px-2 py-0.5 text-label font-medium text-ink">Add-on</span>
+                                  <span class="inline-block rounded-full border border-brand-line px-2 py-0.5 text-label font-medium text-ink">Add-on</span>
                                 ) : (
                                   <span class="text-[0.9375rem] font-medium text-ink">{cell}</span>
                                 )}

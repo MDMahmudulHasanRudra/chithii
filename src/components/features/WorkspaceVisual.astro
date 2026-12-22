@@ -26,7 +26,7 @@ const modules = [
       <ul class="space-y-1">
         {
           spaces.map((w) => (
-            <li class:list={['flex items-center gap-2.5 rounded-[8px] px-1.5 py-1.5', w.on && 'bg-cobalt-soft']}>
+            <li class:list={['flex items-center gap-2.5 rounded-[8px] px-1.5 py-1.5', w.on && 'bg-brand-soft']}>
               <span class="flex size-6 shrink-0 items-center justify-center rounded-[6px] bg-sunken font-medium">{w.initial}</span>
               <span class="truncate font-medium">{w.name}</span>
             </li>
@@ -44,7 +44,7 @@ const modules = [
                 <span class="block truncate font-medium">{m.name}</span>
                 {m.note && <span class="block truncate text-muted">{m.note}</span>}
               </span>
-              <span class:list={['relative h-[18px] w-8 shrink-0 rounded-full', m.on ? 'bg-cobalt' : 'bg-sunken']}>
+              <span class:list={['relative h-[18px] w-8 shrink-0 rounded-full', m.on ? 'bg-brand' : 'bg-sunken']}>
                 <span class:list={['absolute top-[3px] size-3 rounded-full bg-card', m.on ? 'right-[3px]' : 'left-[3px]']} />
               </span>
             </li>

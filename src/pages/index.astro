@@ -51,7 +51,7 @@ const slaBars = [
   { n: 'Arif Hasan', v: 84, w: 'w-[84%]' },
   { n: 'Tania Akter', v: 72, w: 'w-[72%]' },
 ];
-const heat = ['bg-cobalt/10', 'bg-cobalt/20', 'bg-cobalt/35', 'bg-cobalt/55', 'bg-cobalt/75', 'bg-cobalt'];
+const heat = ['bg-brand/10', 'bg-brand/20', 'bg-brand/35', 'bg-brand/55', 'bg-brand/75', 'bg-brand'];
 const days = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const hours = Array.from({ length: 12 }, (_, i) => i);
 const heatAt = (d: number, h: number) => {
@@ -141,7 +141,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
         {
           channels.map((c) => (
             <li>
-              <a href={c.href ?? `/integrations#${c.id}`} class="group flex items-center gap-4 px-5 py-5 text-ink no-underline transition-colors duration-200 hover:bg-cobalt-soft sm:gap-5 sm:px-7">
+              <a href={c.href ?? `/integrations#${c.id}`} class="group flex items-center gap-4 px-5 py-5 text-ink no-underline transition-colors duration-200 hover:bg-brand-soft sm:gap-5 sm:px-7">
                 <BrandMark logo={c.logo} class="size-11 rounded-[12px]" glyph="size-6" iconSize={22} />
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
@@ -175,7 +175,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
             <div class:list={[frag, 'space-y-3 p-4']}>
               <div class="flex items-center gap-2 text-[12px] text-muted"><BrandMark logo="messenger" class="size-4 rounded-[5px]" /> Tanvir Ahmed · Messenger</div>
               <p class="w-fit rounded-[12px] rounded-tl-[4px] border border-line px-3 py-2">Chattogram e delivery charge koto?</p>
-              <div class="ml-auto w-fit max-w-[92%] rounded-[12px] rounded-tr-[4px] border border-cobalt-line bg-cobalt-soft px-3 py-2">
+              <div class="ml-auto w-fit max-w-[92%] rounded-[12px] rounded-tr-[4px] border border-brand-line bg-brand-soft px-3 py-2">
                 <p class="flex items-center gap-1.5 text-[12px] font-medium"><Icon name="sparkles" size={12} /> AI reply <span class="font-mono text-muted">94%</span></p>
                 <p class="mt-1 font-bangla">চট্টগ্রামে ডেলিভারি চার্জ ৳১২০, ২–৩ দিনে পৌঁছে যাবে।</p>
               </div>
@@ -219,11 +219,11 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
               <ul class="px-2 py-1.5">
                 {
                   aiProviders.map((p, i) => (
-                    <li class:list={['flex items-center gap-2.5 rounded-[8px] px-2 py-1.5', i === 0 && 'bg-cobalt-soft']}>
+                    <li class:list={['flex items-center gap-2.5 rounded-[8px] px-2 py-1.5', i === 0 && 'bg-brand-soft']}>
                       <BrandMark logo={p.logo} class="size-6 rounded-[6px]" />
                       <span class="truncate">{p.name}</span>
-                      <span class:list={['ml-auto flex size-4 shrink-0 items-center justify-center rounded-full border', i === 0 ? 'border-cobalt' : 'border-line-strong']}>
-                        {i === 0 && <span class="size-2 rounded-full bg-cobalt" />}
+                      <span class:list={['ml-auto flex size-4 shrink-0 items-center justify-center rounded-full border', i === 0 ? 'border-brand' : 'border-line-strong']}>
+                        {i === 0 && <span class="size-2 rounded-full bg-brand" />}
                       </span>
                     </li>
                   ))
@@ -258,7 +258,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
             <Icon name="timer" size={16} />
             <span class="text-[14px] font-medium">Support assignment</span>
             <span class="ml-auto flex gap-1.5 text-[12px] font-medium">
-              <span class="rounded-md bg-cobalt px-2 py-0.5 text-night-text">Today</span>
+              <span class="rounded-md bg-brand px-2 py-0.5 text-night-text">Today</span>
               <span class="hidden rounded-md border border-line px-2 py-0.5 sm:inline">15 min SLA</span>
             </span>
           </div>
@@ -315,7 +315,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
                         <span class="font-mono font-medium">{r.v}%</span>
                       </div>
                       <div class="mt-1.5 h-2 rounded-full bg-sunken/70">
-                        <div class:list={['h-2 rounded-full', i === 0 ? 'bg-cobalt' : 'bg-cobalt/45', r.w]} />
+                        <div class:list={['h-2 rounded-full', i === 0 ? 'bg-brand' : 'bg-brand/45', r.w]} />
                       </div>
                     </div>
                   ))
@@ -376,7 +376,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
                 <span class="rounded bg-ok-soft px-1.5 py-px text-[12px] font-medium text-ok-ink">Confirmed</span>
               </div>
               <div class="mt-3 flex items-center gap-3 rounded-[8px] bg-sunken/50 p-2.5">
-                <span class="flex size-9 items-center justify-center rounded-md bg-cobalt-soft"><Icon name="bag" size={16} /></span>
+                <span class="flex size-9 items-center justify-center rounded-md bg-brand-soft"><Icon name="bag" size={16} /></span>
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-medium">Blue kurti, M</span>
                   <span class="block font-mono text-[12px] text-muted">KRT-BLU-M · 14 in stock</span>
@@ -398,7 +398,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
           <p class={cardBody}>A bKash or SSLCOMMERZ link that pays into your own account.</p>
           <div class={panel} aria-hidden="true">
             <div class="max-w-[400px] space-y-2.5 text-[13px] leading-[1.5]">
-              <div class="ml-auto w-fit max-w-[88%] rounded-[12px] rounded-tr-[4px] bg-cobalt px-3 py-2 text-night-text">৳500 advance bKash e din, baki ta cash on delivery.</div>
+              <div class="ml-auto w-fit max-w-[88%] rounded-[12px] rounded-tr-[4px] bg-brand px-3 py-2 text-night-text">৳500 advance bKash e din, baki ta cash on delivery.</div>
               <div class:list={[frag, 'ml-auto max-w-[88%] p-3']}>
                 <div class="flex items-center gap-2.5">
                   <BrandMark logo="bkash" class="size-8 rounded-[8px]" glyph="size-5" />
@@ -430,11 +430,11 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
                     { logo: 'pathao', n: 'Pathao Courier' },
                     { logo: 'redx', n: 'RedX' },
                   ].map((c) => (
-                    <li class:list={['flex items-center gap-2.5 rounded-[8px] px-2 py-2', c.on && 'bg-cobalt-soft']}>
+                    <li class:list={['flex items-center gap-2.5 rounded-[8px] px-2 py-2', c.on && 'bg-brand-soft']}>
                       <BrandMark logo={c.logo} class="size-7 rounded-[7px]" />
                       <span>{c.n}</span>
-                      <span class:list={['ml-auto flex size-4 items-center justify-center rounded-full border', c.on ? 'border-cobalt' : 'border-line-strong']}>
-                        {c.on && <span class="size-2 rounded-full bg-cobalt" />}
+                      <span class:list={['ml-auto flex size-4 items-center justify-center rounded-full border', c.on ? 'border-brand' : 'border-line-strong']}>
+                        {c.on && <span class="size-2 rounded-full bg-brand" />}
                       </span>
                     </li>
                   ))

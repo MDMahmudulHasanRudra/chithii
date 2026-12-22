@@ -4,9 +4,9 @@
 @import '@fontsource-variable/jetbrains-mono';
 
 /* Chithii design system (December 2026 redesign). Read docs/design-system.md before changing it.
-   চিঠি means "letter": cobalt ink on warm letter paper. The page stays 90 to 95% neutral (paper and sand);
-   cobalt is the one accent: text, the primary button, links, focus and the dark bands. The logo keeps its
-   own ribbon colours. Never violet or lavender in the design itself. */
+   চিঠি means "letter": deep teal ink on warm letter paper, matching the teal letter-bubble logo. The page stays
+   90 to 95% neutral (paper and sand); teal is the one accent: text, the primary button, links, focus and the
+   dark bands. Never violet or lavender in the design itself. */
 @theme {
   --font-sans: 'Manrope Variable', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Manrope Variable', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif;
@@ -21,23 +21,23 @@
   --color-white: #fbf8f2; /* white is the card colour, so no pure white ever sits on the paper */
 
   /* Ink and lines */
-  --color-ink: #062b8a; /* every heading and running text */
-  --color-muted: #3253a4; /* labels, meta, a heading's quieter run-on: 5:1 on paper and sand */
-  --color-line: color-mix(in oklab, #062b8a 14%, transparent); /* the one hairline */
-  --color-line-strong: color-mix(in oklab, #062b8a 30%, transparent);
+  --color-ink: #0b3d33; /* every heading and running text: deep teal ink, 11:1 on paper */
+  --color-muted: #2f6358; /* labels, meta, a heading's quieter run-on: 5:1 on sand, 6:1 on paper */
+  --color-line: color-mix(in oklab, #0b3d33 14%, transparent); /* the one hairline */
+  --color-line-strong: color-mix(in oklab, #0b3d33 30%, transparent);
 
   /* The one accent: action and its states */
-  --color-cobalt: #062b8a;
-  --color-cobalt-hover: #04206a;
-  --color-cobalt-soft: color-mix(in oklab, #062b8a 8%, #fbf8f2); /* icon chips, selected rows */
-  --color-cobalt-line: color-mix(in oklab, #062b8a 24%, transparent);
+  --color-brand: #0b6b58; /* a step deeper than the logo's #0d7c66, so sand text on it passes 4.5:1 */
+  --color-brand-hover: #08574a;
+  --color-brand-soft: color-mix(in oklab, #0d7c66 9%, #fbf8f2); /* icon chips, selected rows */
+  --color-brand-line: color-mix(in oklab, #0d7c66 28%, transparent);
 
   /* Inverse (dark) bands: the closing band, the footer, product windows' sidebars */
-  --color-night: #062b8a;
-  --color-night-surface: #153a90;
-  --color-night-deep: #041d63;
+  --color-night: #0b3d33;
+  --color-night-surface: #145247;
+  --color-night-deep: #072b24;
   --color-night-text: #e6dbc7;
-  --color-night-muted: #b9bfcc;
+  --color-night-muted: #a9c2b9;
   --color-night-line: color-mix(in oklab, #e6dbc7 20%, transparent);
 
   /* Status, used small (a dot, a badge) */
@@ -74,7 +74,7 @@
   --radius-btn: 10px;
 
   --shadow-card: none;
-  --shadow-float: 0 12px 24px -12px rgb(6 43 138 / 0.16);
+  --shadow-float: 0 12px 24px -12px rgb(11 61 51 / 0.16);
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -103,6 +103,9 @@
     scroll-padding-top: calc(var(--nav) + 16px);
     background: var(--color-page);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
   body {
     @apply bg-page font-sans text-ink antialiased;
     font-size: 1rem;
@@ -122,11 +125,11 @@
   a { @apply text-ink underline decoration-line-strong decoration-1 underline-offset-[3px]; transition: text-decoration-color var(--m-out) var(--m-ease); }
   a:hover { @apply decoration-ink; }
   :focus-visible {
-    outline: 2px solid var(--color-cobalt);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
     border-radius: 6px;
   }
-  ::selection { background: color-mix(in oklab, #062b8a 18%, transparent); }
+  ::selection { background: color-mix(in oklab, #0b3d33 18%, transparent); }
   :lang(bn), .font-bangla { font-family: var(--font-bangla); letter-spacing: 0; }
 }
 
@@ -176,10 +179,10 @@
     .btn:hover { transform: translateY(-1px); transition-duration: var(--m-in); }
   }
   .btn:active { transform: translateY(1px) scale(0.985); transition-duration: var(--m-press); }
-  .btn-primary { background: var(--color-cobalt); color: var(--color-night-text); }
-  .btn-primary:hover { background: var(--color-cobalt-hover); color: var(--color-night-text); }
+  .btn-primary { background: var(--color-brand); color: var(--color-night-text); }
+  .btn-primary:hover { background: var(--color-brand-hover); color: var(--color-night-text); }
   .btn-secondary { background: transparent; color: var(--color-ink); border-color: var(--color-line-strong); }
-  .btn-secondary:hover { color: var(--color-ink); border-color: var(--color-ink); background: color-mix(in oklab, #062b8a 4%, transparent); }
+  .btn-secondary:hover { color: var(--color-ink); border-color: var(--color-ink); background: color-mix(in oklab, #0b3d33 4%, transparent); }
   /* The same pair on a dark (night) band. */
   .btn-light { background: var(--color-night-text); color: var(--color-night); }
   .btn-light:hover { background: #f3ede2; color: var(--color-night); }
@@ -207,7 +210,7 @@
   .card-link:hover .arrow-move { transform: translateX(3px); }
 
   /* An icon chip inside a card. */
-  .chip-icon { @apply flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-cobalt-soft text-ink; }
+  .chip-icon { @apply flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-soft text-ink; }
 
   /* Text link with an arrow (for "See all integrations" etc.). */
   .link-pill,
@@ -248,7 +251,7 @@
   /* A product window (the app shown as live HTML): one radius, one hairline, light top bar. */
   .app-frame {
     @apply overflow-hidden rounded-[16px] border border-line-strong bg-card;
-    box-shadow: 0 30px 60px -30px rgb(6 43 138 / 0.28);
+    box-shadow: 0 30px 60px -30px rgb(11 61 51 / 0.28);
   }
 
   .lead-muted { color: var(--color-muted); }
@@ -320,7 +323,7 @@
   }
 }
 .launch-dialog::backdrop {
-  background: rgb(4 29 99 / 0);
+  background: rgb(7 43 36 / 0);
   backdrop-filter: blur(0);
   transition:
     background-color 320ms var(--ease-out-strong),
@@ -329,12 +332,12 @@
     display 320ms allow-discrete;
 }
 .launch-dialog[open]::backdrop {
-  background: rgb(4 29 99 / 0.6);
+  background: rgb(7 43 36 / 0.6);
   backdrop-filter: blur(4px);
 }
 @starting-style {
   .launch-dialog[open]::backdrop {
-    background: rgb(4 29 99 / 0);
+    background: rgb(7 43 36 / 0);
     backdrop-filter: blur(0);
   }
 }

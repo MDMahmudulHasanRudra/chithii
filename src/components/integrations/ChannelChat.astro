@@ -31,7 +31,7 @@ const { label, logo, channel, account, customer, initials, messages, typing } = 
         {channel} · {account}
       </p>
     </div>
-    <span class="ml-auto shrink-0 rounded-full border border-cobalt-line bg-cobalt-soft px-2.5 py-1 text-[0.8125rem] font-medium">Open</span>
+    <span class="ml-auto shrink-0 rounded-full border border-brand-line bg-brand-soft px-2.5 py-1 text-[0.8125rem] font-medium">Open</span>
   </div>
 
   <div class="space-y-4 bg-page px-5 py-6 text-[0.9375rem] leading-[1.5]">
@@ -45,7 +45,7 @@ const { label, logo, channel, account, customer, initials, messages, typing } = 
             <p class:list={['mt-0.5', m.bangla && 'font-bangla']}>{m.text}</p>
           </div>
         ) : (
-          <div class="ml-auto max-w-[85%] rounded-[14px] rounded-tr-[4px] border border-cobalt-line bg-cobalt-soft px-3.5 py-2.5">
+          <div class="ml-auto max-w-[85%] rounded-[14px] rounded-tr-[4px] border border-brand-line bg-brand-soft px-3.5 py-2.5">
             <p class="text-[0.8125rem] font-medium">
               AI reply · <span class="font-mono font-normal">{m.time}</span> · from your knowledge base
             </p>
@@ -62,6 +62,6 @@ const { label, logo, channel, account, customer, initials, messages, typing } = 
 
   <div class="flex items-center gap-2 border-t border-line px-4 py-3">
     <span class="flex-1 truncate rounded-[10px] border border-line bg-page px-3 py-2 text-[0.8125rem] text-muted">Reply in {channel}…</span>
-    <span class="rounded-[10px] bg-cobalt px-3.5 py-2 text-[0.8125rem] font-medium text-night-text">Send</span>
+    <span class="rounded-[10px] bg-brand px-3.5 py-2 text-[0.8125rem] font-medium text-night-text">Send</span>
   </div>
 </div>

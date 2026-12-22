@@ -88,9 +88,9 @@ so pull before editing that file.
 
 ## Design and motion
 
-- **Read `docs/design-system.md` before any visual change.** Cobalt ink (#062b8a) on letter paper (#f3ede2), sand
+- **Read `docs/design-system.md` before any visual change.** Deep teal ink (#0b3d33) on letter paper (#f3ede2), teal `brand` (#0b6b58) for buttons and chips to match the teal logo (#0d7c66), sand
   (#e6dbc7) for alternate sections, night bands for the close and footer; Manrope (display 500), Noto Sans Bengali
-  for Bangla. Use the tokens (`page`, `sand`, `card`, `ink`, `muted`, `line`, `cobalt`, `night-*`), never the removed
+  for Bangla. Use the tokens (`page`, `sand`, `card`, `ink`, `muted`, `line`, `brand`, `night-*`), never the removed
   old names (`tide*`, `accent*`, `mist`, `marigold*`), gradients, violet, pure white or shadows at rest.
 - Shared classes in `src/styles/global.css`: `container-site`, `section`, `h1`/`h2`/`h3`/`lead`/`eyebrow`, `btn btn-primary`
   / `btn-secondary` (`btn-light` / `btn-ghost-dark` on night), `card`, `card-link`, `chip-icon`, `link-arrow`, `nav-word`,

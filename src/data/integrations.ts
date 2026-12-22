@@ -60,7 +60,7 @@ export const integrationGroups: IntegrationGroup[] = [
         name: 'Website chat',
         body: 'A chat box for your own website. Visitor conversations land in the shared inbox and can end with a CSAT card.',
         mono: 'W',
-        color: 'bg-cobalt',
+        color: 'bg-brand',
         id: 'website-chat',
       },
     ],

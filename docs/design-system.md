@@ -1,7 +1,7 @@
 # Chithii design system (redesign, December 2026)
 
-চিঠি means "letter": **cobalt ink on warm letter paper**. A calm, editorial, international SaaS look: the
-page stays 90 to 95% neutral, the product (shown as live HTML) brings the colour, and cobalt is the one
+চিঠি means "letter": **deep teal ink on warm letter paper**, matching the teal letter-bubble logo. A calm, editorial, international SaaS look: the
+page stays 90 to 95% neutral, the product (shown as live HTML) brings the colour, and teal is the one
 accent. Tokens and shared classes live in `src/styles/global.css`; never add a second button, card,
 radius, hairline or link style.
 
@@ -13,16 +13,16 @@ radius, hairline or link style.
 | `sand` | #e6dbc7 | alternate section ground (`section-sand`), the legal page head |
 | `card` | #fbf8f2 | cards, frames, product windows (`white` is the same colour, never pure white) |
 | `sunken` | #ddd0b9 | panels inside cards, inputs, code |
-| `ink` | #062b8a | every heading and running text |
-| `muted` | #3253a4 | labels, meta, a heading's quieter run-on only; never paragraphs |
+| `ink` | #0b3d33 | every heading and running text |
+| `muted` | #2f6358 | labels, meta, a heading's quieter run-on only; never paragraphs |
 | `line`, `line-strong` | ink 14% / 30% | the one hairline / a stronger border (secondary button, hover) |
-| `cobalt`, `cobalt-hover`, `cobalt-soft`, `cobalt-line` | | primary button, icon chips, selected rows |
-| `night`, `night-surface`, `night-deep`, `night-text`, `night-muted`, `night-line` | #062b8a ... | dark bands: the closing CTA, the footer (night-deep), dark panels |
+| `brand`, `brand-hover`, `brand-soft`, `brand-line` | #0b6b58, #08574a | primary button, icon chips, selected rows |
+| `night`, `night-surface`, `night-deep`, `night-text`, `night-muted`, `night-line` | #0b3d33, #145247, #072b24 ... | dark bands: the closing CTA, the footer (night-deep), dark panels |
 | `ok`, `warn`, `alert` (+ `-soft`, `-ink`) | | status dots and badges only |
 | `wa`, `fb`, `ig`, `tg` | | real channel colours, only in product mocks beside real logos |
 
-The old colour names (`tide*`, `accent*`, `mist`, `subtle`, `marigold*`, `brand-*`, `bg-brand-gradient`) were removed
-in December 2026: a class using them now draws nothing.
+The old colour names (`tide*`, `accent*`, `mist`, `subtle`, `marigold*`, `cobalt*`, `bg-brand-gradient`) were removed
+in December 2026 (`cobalt*` became `brand*` when the theme moved to teal): a class using them now draws nothing.
 
 Never: gradients (no `bg-brand-gradient`, no gradient text, no glow blobs), violet or lavender, pure white
 (#fff) or black, shadows at rest, glass or blur, coloured highlight bars behind words.
@@ -60,7 +60,7 @@ Sentence case everywhere. Nothing under 13px. Lines at most 62 characters (`meas
 
 ## Components (shared classes)
 
-- Buttons: `btn btn-primary` (the one filled action, cobalt) and `btn btn-secondary` (outline); on night
+- Buttons: `btn btn-primary` (the one filled action, teal `brand`) and `btn btn-secondary` (outline); on night
   bands `btn btn-light` and `btn btn-ghost-dark`. `btn-lg` once in a hero or close. Add the arrow
   `<svg class="m-arrow">` only to the main action. At most two buttons side by side.
 - Cards: `card` (hairline, 20px radius, card fill, padding 32 / 24 on phones). A card that links:

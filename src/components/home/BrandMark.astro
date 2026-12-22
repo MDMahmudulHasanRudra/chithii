@@ -1,6 +1,6 @@
 ---
 // A real platform logo on its own tile (brand colours from src/data/brandLogos.ts), used inside the
-// homepage's product pictures and logo rows. No logo key = Chithii website chat (a globe on cobalt).
+// homepage's product pictures and logo rows. No logo key = Chithii website chat (a globe on brand).
 import { brandLogos } from '../../data/brandLogos';
 import Icon from '../Icon.astro';
 
@@ -17,7 +17,7 @@ const { logo, class: tile = 'size-5 rounded-[6px]', glyph = 'size-[62%]', iconSi
 const b = logo ? brandLogos[logo] : undefined;
 ---
 
-<span class:list={['inline-flex shrink-0 items-center justify-center overflow-hidden', tile, b ? b.tile : 'bg-cobalt text-night-text', b?.path && 'text-card']} aria-hidden="true">
+<span class:list={['inline-flex shrink-0 items-center justify-center overflow-hidden', tile, b ? b.tile : 'bg-brand text-night-text', b?.path && 'text-card']} aria-hidden="true">
   {
     b?.img ? (
       <picture class="block size-full">

@@ -7,10 +7,10 @@ import * as fontkit from 'fontkit';
 import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const INK = '#062b8a'; // cobalt
+const INK = '#0b3d33'; // teal ink
 const PAPER = '#f3ede2';
-const NIGHT_DEEP = '#041d63'; // footer ground
-const MUTED = '#3253a4';
+const NIGHT_DEEP = '#072b24'; // footer ground
+const MUTED = '#2f6358';
 // The logo's own colours: a deep teal bubble with a white flap, and a darker teal wordmark.
 const LOGO = '#0d7c66';
 const LOGO_WORD = '#0b3d33';

@@ -26,7 +26,7 @@ const label: Record<State, string> = {
 };
 const tone: Record<State, string> = {
   published: 'bg-ok',
-  scheduled: 'bg-cobalt',
+  scheduled: 'bg-brand',
   approval: 'bg-warn',
   draft: 'bg-line-strong',
 };
@@ -40,7 +40,7 @@ const tone: Record<State, string> = {
   <div class="grid grid-cols-3 text-[13px] sm:grid-cols-5">
     {
       days.map((day) => (
-        <div class:list={['min-w-0 border-r border-line last:border-r-0', day.wide && 'hidden sm:block', day.today && 'bg-cobalt-soft']}>
+        <div class:list={['min-w-0 border-r border-line last:border-r-0', day.wide && 'hidden sm:block', day.today && 'bg-brand-soft']}>
           <div class="flex items-baseline gap-1.5 border-b border-line px-2.5 py-2">
             <span class="text-muted">{day.d}</span>
             <span class:list={['font-mono', day.today && 'font-medium']}>{day.n}</span>
