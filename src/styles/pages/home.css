@@ -201,10 +201,3 @@
   .art-row > .feature.art-reports:nth-child(1) { background-position-x: 0; }
   .art-row > .feature.art-reports:nth-child(2) { background-position-x: 100%; }
 }
-.card.card-night,
-.card.card-night:hover { border-color: var(--color-night); background: var(--color-night) url('/art/threads-close.webp') 60% 100% / auto 130%; color: var(--color-night-text); }
-.card-night { position: relative; isolation: isolate; overflow: hidden; }
-.card-night::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(7 43 36 / 0.74); }
-.card-night .plan-quiet { color: var(--color-night-muted); }
-.card-night .plan-tick { color: var(--color-glow); }
-.card-night .border-line { border-color: var(--color-night-line); }

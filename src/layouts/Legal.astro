@@ -24,7 +24,7 @@ const { title, metaTitle, description, intro, toc = [], dated = true, eyebrow = 
 ---
 
 <Base title={title} metaTitle={metaTitle} description={description} breadcrumbs={breadcrumbs} jsonLd={jsonLd}>
-  <div class="border-b border-line bg-sand">
+  <div class="page-head on-night" data-night>
     <div class="container-site pt-16 pb-14 sm:pt-24 sm:pb-20">
       {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
       <p class="eyebrow">{eyebrow}</p>

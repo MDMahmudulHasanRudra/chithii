@@ -10,7 +10,7 @@ radius, hairline or link style.
 | Token | Value | Use |
 | --- | --- | --- |
 | `page` | #f8faf8 | main ground (body), near-white |
-| `sand` | #e9f2ee | pale mint: alternate section ground (`section-sand`), the legal page head |
+| `sand` | #e9f2ee | pale mint: alternate section ground (`section-sand`) |
 | `card` | #ffffff | cards, frames, product windows (`white` is the same) |
 | `sunken` | #dce8e3 | panels inside cards, inputs, code |
 | `ink` | #0c2f28 | every heading and running text |
@@ -40,7 +40,13 @@ Every conversation is a thread, and all of them run into one inbox. It is the si
   `art art-ai`, `art-commerce`, `art-reports` behind feature cards (`.feature`, in an `.art-row` one picture runs across
   the cards), `art-story` behind the scroll story, `art-close` behind the closing band on every page.
 - Text on artwork keeps 4.5:1 against the brightest thread behind it: darken the picture there, never the words.
-- A section on night carries `data-night`: on the homepage the header takes night colours while it is over one.
+- Page heads: every page but the homepage starts with `page-head on-night` + `data-night` (light on the right, words on the
+  left). Colourings: `is-pricing` (gold), `is-whatsapp`, `is-messenger`, `is-instagram` (the channel's own colour);
+  `is-wide` when words also run along the foot. Anything on the right side of a head is a `card`, never bare text.
+- `on-night` gives the ordinary tokens (`ink`, `muted`, `line`, `card`...) their night values, so normal markup reads on a
+  dark ground; `card` and `app-frame` inside it go back to day by themselves, anything else with `on-day`.
+- Product pictures on /features and /solutions stand on artwork (`FeatureVisual.astro` picks it by area).
+- A section on night carries `data-night`: the header takes night colours while it is over one (`public/js/header-night.js`).
 
 ## Type
 
@@ -66,7 +72,7 @@ Sentence case everywhere. Nothing under 13px. Lines at most 62 characters (`meas
   ends on its right line; use `grid lg:grid-cols-12 gap-6` with spans 4/4/4, 6/6, 5+7, 3/3/3/3.
 - Sections: `section` (padding 120/96 desktop, 72/64 phone). Alternate grounds `bg-page` and
   `section-sand`; separate sections by ground or space only, never rules or inset coloured boxes.
-- Text left-aligned on the left line (headings, section heads, pricing heads); only the homepage hero is centred. Splits: text left, visual right, top-aligned, the same on every split; never
+- Text left-aligned on the left line (headings, section heads, pricing heads); only the homepage hero is centred. On /pricing the plan cards rise out of the night head. Splits: text left, visual right, top-aligned, the same on every split; never
   alternate sides.
 - Cards rows: first card on the left line, last on the right, one height per row, every row full.
 - Homepage hero: centred words, then the product at full width (the familiar shape in this category). Other pages: left.

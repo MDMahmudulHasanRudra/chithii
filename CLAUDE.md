@@ -97,7 +97,7 @@ so pull before editing that file.
   for Bangla. Use the tokens (`page`, `sand`, `card`, `ink`, `muted`, `line`, `brand`, `night-*`), never the removed
   old names (`tide*`, `accent*`, `mist`, `marigold*`), gradients, violet or shadows at rest.
 - **Threads of light** is the site's one picture world: live in the homepage hero (`public/js/threads.js`, WebGL2), still artwork
-  elsewhere (`public/art/`, regenerate with `npm run art` from `scripts/threads-art.mjs`; classes `art art-*`). See the design system.
+  elsewhere (`public/art/`, regenerate with `npm run art` from `scripts/threads-art.mjs`; classes `art art-*`). Every other page opens with `page-head on-night` + `data-night`. See the design system.
 - Shared classes in `src/styles/global.css`: `container-site`, `section`, `h1`/`h2`/`h3`/`lead`/`eyebrow`, `btn btn-primary`
   / `btn-secondary` (`btn-light` / `btn-ghost-dark` on night), `card`, `card-link`, `chip-icon`, `link-arrow`, `nav-word`,
   `app-frame`. Page-only CSS goes in `src/styles/pages/<page>.css`, imported by the page.

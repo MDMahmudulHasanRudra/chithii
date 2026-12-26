@@ -270,6 +270,46 @@
     .art-close { background-image: linear-gradient(rgb(7 43 36 / 0.78) 55%, rgb(7 43 36 / 0.2)), url('/art/threads-close.webp'); background-position: 0 0, 78% 100%; }
   }
 
+  .art-inbox { background-image: url('/art/threads-inbox.webp'); }
+
+  /* Page heads: night, the picture on the right, darkened under the words on the left. */
+  .page-head { background: var(--color-night-deep) 100% 100% / cover no-repeat; --head-art: url('/art/threads-head-page.webp'); background-image: linear-gradient(90deg, rgb(7 43 36 / 0.9) 42%, rgb(7 43 36 / 0) 72%), var(--head-art); }
+  /* Words along the foot too (the facts on /about). */
+  @media (min-width: 1280px) {
+    .page-head.is-wide { background-image: linear-gradient(0deg, rgb(7 43 36 / 0.92) 26%, rgb(7 43 36 / 0) 52%), linear-gradient(90deg, rgb(7 43 36 / 0.9) 42%, rgb(7 43 36 / 0) 72%), var(--head-art); }
+  }
+  .page-head.is-pricing { --head-art: url('/art/threads-head-pricing.webp'); }
+  .page-head.is-whatsapp { --head-art: url('/art/threads-head-whatsapp.webp'); }
+  .page-head.is-messenger { --head-art: url('/art/threads-head-messenger.webp'); }
+  .page-head.is-instagram { --head-art: url('/art/threads-head-instagram.webp'); }
+  @media (max-width: 1279px) {
+    .page-head { background-image: linear-gradient(rgb(7 43 36 / 0.8), rgb(7 43 36 / 0.8)), var(--head-art); }
+  }
+
+  /* A dark ground: the same tokens in their night values, so ordinary markup reads on it. Cards and product
+     windows inside go back to day (as does anything marked on-day). */
+  .on-night {
+    --color-ink: #eaf4f0;
+    --color-muted: #a9c7bd;
+    --color-line: rgb(234 244 240 / 0.2);
+    --color-line-strong: rgb(234 244 240 / 0.4);
+    --color-card: #145247;
+    --color-brand-soft: rgb(234 244 240 / 0.1);
+    color: var(--color-ink);
+  }
+  .on-night :is(.card, .app-frame, .on-day):not(.on-night) {
+    --color-ink: #0c2f28;
+    --color-muted: #45635b;
+    --color-line: rgb(12 47 40 / 0.14);
+    --color-line-strong: rgb(12 47 40 / 0.3);
+    --color-card: #ffffff;
+    --color-brand-soft: color-mix(in oklab, #0d7c66 9%, #ffffff);
+    color: var(--color-ink);
+  }
+  .on-night .btn-primary { background: #eaf4f0; color: #0b3d33; }
+  .on-night .btn-primary:hover { background: #f8faf8; color: #0b3d33; }
+  .on-night .btn-secondary:hover { background: rgb(234 244 240 / 0.08); }
+
   .lead-muted { color: var(--color-muted); }
 
   /* Old gradient classes: no gradients in the redesign. Kept only until every page has moved. */
@@ -294,7 +334,16 @@
   .prose-legal .note { @apply my-6 rounded-[12px] border border-line bg-sand px-5 py-4 text-[1rem]; }
 }
 
-/* ---- The header over the homepage's night hero (unlayered, so it wins over the utilities in Header.astro) ---- */
+/* ---- The recommended plan (homepage and /pricing) ---- */
+.card.card-night,
+.card.card-night:hover { border-color: var(--color-night); background: var(--color-night) url('/art/threads-close.webp') 60% 100% / auto 130%; color: var(--color-night-text); }
+.card-night { position: relative; isolation: isolate; overflow: hidden; }
+.card-night::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(7 43 36 / 0.74); }
+.card-night .plan-quiet { color: var(--color-night-muted); }
+.card-night .plan-tick { color: var(--color-glow); }
+.card-night .border-line { border-color: var(--color-night-line); }
+
+/* ---- The header over a night section (public/js/header-night.js; unlayered, so it wins over the utilities in Header.astro) ---- */
 .site-header { transition: background-color var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease); }
 .site-header.is-night { border-color: var(--color-night-line); background: var(--color-night-deep); }
 .is-night .nav-word,

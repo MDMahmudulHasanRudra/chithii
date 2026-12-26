@@ -11,7 +11,7 @@ const pages = [
 ---
 
 <Base title="Page not found" description="The page you were looking for does not exist.">
-  <section class="section">
+  <section class="page-head on-night section" data-night>
     <div class="container-site">
       <p class="eyebrow">Error 404</p>
       <h1 class="h1 mt-4 max-w-[14ch]">This page does not exist</h1>
@@ -22,7 +22,12 @@ const pages = [
           <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </a>
       </div>
-      <ul class="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-site">
+      <h2 class="sr-only">Pages to start from</h2>
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {
           pages.map((p) => (
             <li>

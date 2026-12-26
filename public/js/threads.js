@@ -1,7 +1,7 @@
 // The homepage hero (src/pages/index.astro, .hero): threads of light run from the five channels into the one
 // inbox, with a bright bead for each message on its way. WebGL2, no library, no inline code (strict CSP).
 // Decoration only: without WebGL2 the hero stands on its plain night ground. Reduced motion gets one still frame.
-// It also straightens the tilted inbox as the page scrolls, and gives the header the colours of the section under it (night over [data-night]).
+// It also straightens the tilted inbox as the page scrolls.
 (function () {
   var hero = document.querySelector('[data-threads]');
   if (!hero) return;
@@ -10,17 +10,11 @@
   var win = hero.querySelector('[data-threads-window]');
   var button = hero.querySelector('[data-threads-pause]');
   var nodes = Array.prototype.slice.call(hero.querySelectorAll('[data-threads-node]'));
-  var header = document.querySelector('.site-header');
-  var dark = Array.prototype.slice.call(document.querySelectorAll('[data-night]'));
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // ---- Header and the inbox's tilt ----
+  // ---- The inbox's tilt ----
   function onScroll() {
     var box = hero.getBoundingClientRect();
-    if (header) header.classList.toggle('is-night', window.scrollY < 4 || dark.some(function (d) {
-      var b = d.getBoundingClientRect();
-      return b.top <= header.offsetHeight && b.bottom > header.offsetHeight;
-    }));
     if (still.matches) { win.style.transform = ''; return; }
     var far = window.innerWidth < 768 ? 7 : 13;
     var k = Math.min(1, Math.max(0, -(box.top - 72) / (window.innerHeight * 0.55)));

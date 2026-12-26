@@ -14,12 +14,16 @@ interface Props {
   whatsapp?: boolean;
 }
 const { area, whatsapp = false } = Astro.props;
+// Each picture stands on threads-of-light artwork.
+const art: Record<string, string> = { inbox: 'art-inbox', ai: 'art-ai', team: 'art-reports', reports: 'art-reports', commerce: 'art-commerce', social: 'art-commerce', platform: 'art-ai' };
 ---
 
-{area === 'inbox' && <InboxVisual />}
-{area === 'ai' && <AiVisual />}
-{area === 'team' && <SlaVisual whatsapp={whatsapp} />}
-{area === 'reports' && <ReportVisual />}
-{area === 'commerce' && <OrderVisual />}
-{area === 'social' && <CalendarVisual />}
-{area === 'platform' && <WorkspaceVisual />}
+<div class:list={['art overflow-hidden rounded-[20px] p-4 sm:p-8 xl:p-10', art[area]]}>
+  {area === 'inbox' && <InboxVisual />}
+  {area === 'ai' && <AiVisual />}
+  {area === 'team' && <SlaVisual whatsapp={whatsapp} />}
+  {area === 'reports' && <ReportVisual />}
+  {area === 'commerce' && <OrderVisual />}
+  {area === 'social' && <CalendarVisual />}
+  {area === 'platform' && <WorkspaceVisual />}
+</div>

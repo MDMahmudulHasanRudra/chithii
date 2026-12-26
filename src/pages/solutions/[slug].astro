@@ -38,7 +38,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 
 <Base title={s.name} metaTitle={s.metaTitle} description={s.description} breadcrumbs={crumbs} jsonLd={[faqSchema(s.faqs)]}>
   <!-- Hero: the answer, two actions, and the page's headline features at a glance -->
-  <section class="bg-page">
+  <section class="page-head on-night" data-night>
     <div class="container-site pt-10 pb-20 sm:pt-12 sm:pb-24">
       <Breadcrumbs items={crumbs} />
       <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-6">

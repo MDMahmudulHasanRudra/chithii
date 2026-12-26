@@ -50,7 +50,7 @@ const views: { key: keyof typeof show; c: Currency; yearly: boolean }[] = [
 ];
 
 // One segmented-control style for both switches. The selected segment is the card colour with a hairline.
-const segGroup = 'inline-flex flex-wrap rounded-[12px] border border-line bg-sand p-1';
+const segGroup = 'on-day inline-flex flex-wrap rounded-[12px] border border-line bg-sand p-1';
 const seg = 'min-h-10 cursor-pointer items-center gap-2 rounded-[9px] px-4 text-[0.9375rem] font-medium whitespace-nowrap text-muted transition-colors duration-200 hover:text-ink';
 // Written out in full so Tailwind can see every class (it does not read classes built from a template).
 const on = {
@@ -113,7 +113,7 @@ const faqSchema = {
     <input type="radio" name="currency" id="cl" class="sr-only" />
 
     <!-- Plans -->
-    <section class="pt-14 pb-20 sm:pt-20 lg:pt-24 lg:pb-[var(--padb)]">
+    <section class="page-head on-night is-pricing pt-14 pb-40 sm:pt-20 lg:pt-24 lg:pb-52" data-night>
       <div class="container-site">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
           <div class="lg:col-span-7">
@@ -143,8 +143,14 @@ const faqSchema = {
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <!-- The cards rise out of the night head -->
+    <section class="-mt-28 pb-20 lg:-mt-40 lg:pb-[var(--padb)]" aria-label="Plans">
+      <div class="container-site">
         <!-- Four plans in one row; each card is a subgrid so names, prices, counters and buttons line up. -->
-        <ul class="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <ul class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {
             plans.map((plan) => {
               const free = isFree(plan);
@@ -154,13 +160,13 @@ const faqSchema = {
               return (
                 <li
                   data-plan={plan.id}
-                  class:list={['card row-span-5 grid grid-rows-subgrid gap-y-0 p-6 sm:p-8 xl:p-7', plan.popular && 'border-brand']}
+                  class:list={['card row-span-5 grid grid-rows-subgrid gap-y-0 p-6 sm:p-8 xl:p-7', plan.popular && 'card-night on-night']}
                 >
                   <div>
                     <div class="flex items-center justify-between gap-3">
                       <h2 class="text-[1.25rem] leading-tight font-medium">{plan.name}</h2>
                       {plan.popular && (
-                        <span class="rounded-full bg-brand px-2.5 py-1 text-label font-medium text-night-text">Recommended</span>
+                        <span class="rounded-full bg-glow px-2.5 py-1 text-label font-medium text-night">Recommended</span>
                       )}
                     </div>
                     <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink/85">{plan.tagline}</p>

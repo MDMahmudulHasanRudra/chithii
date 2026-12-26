@@ -81,4 +81,17 @@ await Promise.all([
     { from: [2080, 1180], bend: [1600, 1180], bend2: [1000, 1120], to: [-80, 860], to2: [-80, 1240], n: 130, color: MINT, alpha: 0.3 },
     { from: [2080, 1180], bend: [1960, 900], bend2: [1900, 500], to: [1300, -80], to2: [2080, -80], n: 110, color: GOLD, alpha: 0.26 },
   ], 77),
+  // The five channel colours into one point: behind the shared inbox.
+  draw('threads-inbox', 1200, 900, [1100, 800, 760],
+    [GREEN, SKY, CORAL, GOLD, MINT].map((color, i) => ({
+      from: [1260, 780], bend: [960, 760 - i * 8], bend2: [560, 560 - (4 - i) * 70], to: [-60, -160 + i * 190], to2: [-60, 40 + i * 190], n: 60, color, alpha: 0.5,
+    })), 91),
+  // Page heads: the light rises on the right, the words stand on the left. One picture, a few colourings.
+  ...Object.entries({
+    page: [MINT, GOLD, 101], pricing: [GOLD, MINT, 113], whatsapp: [GREEN, MINT, 127], messenger: [SKY, '#7f9dff', 131], instagram: [CORAL, GOLD, 139],
+  }).map(([name, [a, b, seed]]) => draw(`threads-head-${name}`, 2000, 900, [1850, 820, 1000], [
+    { from: [2080, 760], bend: [1760, 700], bend2: [1500, 380], to: [860, -80], to2: [1720, -80], n: 170, color: a, alpha: 0.5 },
+    { from: [2080, 760], bend: [1900, 640], bend2: [1840, 300], to: [1720, -80], to2: [2300, -80], n: 80, color: b, alpha: 0.5 },
+    { from: [2080, 760], bend: [1640, 860], bend2: [1000, 900], to: [-80, 820], to2: [-80, 1120], n: 90, color: a, alpha: 0.26 },
+  ], seed)),
 ]);

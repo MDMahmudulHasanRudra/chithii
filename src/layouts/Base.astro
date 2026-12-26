@@ -15,10 +15,8 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** Trail below Home, for the BreadcrumbList structured data. */
   breadcrumbs?: Crumb[];
-  /** Header in night colours while a night hero is behind it (homepage; public/js/threads.js switches it back). */
-  nightHeader?: boolean;
 }
-const { title, metaTitle, description = site.description, jsonLd = [], breadcrumbs = [], nightHeader = false } = Astro.props;
+const { title, metaTitle, description = site.description, jsonLd = [], breadcrumbs = [] } = Astro.props;
 const fullTitle = metaTitle ?? (title ? `${title} | ${site.name}` : `${site.name} — WhatsApp, Messenger and Instagram inbox with AI`);
 const canonical = new URL(pagePath(Astro.url), site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
@@ -66,7 +64,7 @@ const schema = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#f8faf8" />
+    <meta name="theme-color" content="#072b24" />
     <!-- Favicons on every page (all pages use this layout). ?v= makes browsers fetch a new icon. -->
     <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
@@ -99,12 +97,13 @@ const schema = [
       class="sr-only z-50 rounded-md bg-ink px-4 py-2 font-medium text-night-text focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
       >Skip to content</a
     >
-    <Header night={nightHeader} />
+    <Header />
     <main id="main" class="flex-1">
       <slot />
     </main>
     <Footer />
     <!-- Website chat (our own product). Loads last and async, so it never holds up the page. -->
     <script is:inline src={site.chat.src} data-key={site.chat.key} async></script>
+    <script is:inline src="/js/header-night.js" defer></script>
   </body>
 </html>

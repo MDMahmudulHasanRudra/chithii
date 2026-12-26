@@ -5,17 +5,15 @@
 import Logo from './Logo.astro';
 import { nav, pagePath, site } from '../config/site';
 
-interface Props { night?: boolean }
-const { night = false } = Astro.props;
 const path = pagePath(Astro.url);
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
 ---
 
-<header class:list={['site-header no-print sticky top-0 z-40 border-b border-line bg-page', night && 'is-night']}>
+<header class="site-header is-night no-print sticky top-0 z-40 border-b border-line bg-page">
   <div class="container-site flex h-[var(--nav)] items-center justify-between gap-6">
     <a href="/" class="-ml-1 shrink-0 rounded-md p-1 no-underline" aria-label={`${site.name} home`}>
       <Logo class="logo-day h-8 sm:h-9" />
-      {night && <Logo tone="light" class="logo-night h-8 sm:h-9" />}
+      <Logo tone="light" class="logo-night h-8 sm:h-9" />
     </a>
 
     <nav aria-label="Main" class="hidden items-center gap-8 xl:flex">
