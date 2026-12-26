@@ -1,0 +1,80 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { site } from '../../config/site';
+---
+
+<Guide
+  slug="first-response-time"
+  intro="First response time is how long a customer waits for the first answer from a person. It sounds simple, but in chat most teams measure it in a way that makes them look better than they are."
+  toc={[
+    { id: 'what', label: 'What to count' },
+    { id: 'example', label: 'A worked example' },
+    { id: 'bots', label: 'Why bot replies do not count' },
+    { id: 'average', label: 'Why averages mislead' },
+    { id: 'target', label: 'Set a target you can keep' },
+    { id: 'improve', label: 'How to get faster' },
+  ]}
+>
+  <h2 id="what">What to count</h2>
+  <p>
+    A chat has no clear beginning and end, unlike an email ticket. A customer can write today, get an answer, and write again on Friday in the same thread. So do not count
+    once per thread. Count once per <strong>wait</strong>:
+  </p>
+  <ul>
+    <li>A wait starts when the customer writes and nobody owes them an answer yet.</li>
+    <li>It ends with the first reply from a person.</li>
+    <li>If the customer sends three messages in a row, the wait still starts at the first one.</li>
+    <li>A wait with no reply stays open. Report it, do not leave it out.</li>
+  </ul>
+
+  <h2 id="example">A worked example</h2>
+  <table>
+    <thead><tr><th>Time</th><th>What happens</th><th>Wait</th></tr></thead>
+    <tbody>
+      <tr><td>10:00</td><td>Customer: “Is the blue one in stock?”</td><td>Starts</td></tr>
+      <tr><td>10:00</td><td>Automatic: “Thanks, we will be with you soon.”</td><td>Goes on</td></tr>
+      <tr><td>10:04</td><td>Customer: “Hello?”</td><td>Goes on, from 10:00</td></tr>
+      <tr><td>10:18</td><td>Teammate: “Yes, in M and L.”</td><td>Ends after 18 minutes</td></tr>
+      <tr><td>15:30</td><td>Customer: “I will take L.”</td><td>A new wait starts</td></tr>
+      <tr><td>15:33</td><td>Teammate: “Great, please send your address.”</td><td>Ends after 3 minutes</td></tr>
+    </tbody>
+  </table>
+  <p>This chat has two waits, 18 minutes and 3 minutes. Counting from the automatic reply would have shown zero.</p>
+
+  <h2 id="bots">Why bot replies do not count</h2>
+  <p>
+    An automatic greeting arrives in a second, whatever the question is. If it counts, your first response time is perfect on the day your team is at its slowest. Show automatic
+    replies as a separate number. If an AI really solves the question, count that as solved without a person, not as a fast person.
+  </p>
+
+  <h2 id="average">Why averages mislead</h2>
+  <p>
+    Say nine customers wait 2 minutes and one waits 5 hours. The average is about 32 minutes, which describes none of them. Use two other numbers:
+  </p>
+  <ul>
+    <li>The <strong>median</strong>: half of the waits are shorter. Here it is 2 minutes.</li>
+    <li>The <strong>share within target</strong>: with a target of 15 minutes, 9 of 10, so 90%.</li>
+  </ul>
+  <p>Then look at the slow ones by hand. The one customer who waited 5 hours tells you more than the other nine.</p>
+
+  <h2 id="target">Set a target you can keep</h2>
+  <ol>
+    <li>Measure two normal weeks first, without telling anyone to hurry.</li>
+    <li>Take a target that you already meet about seven times out of ten.</li>
+    <li>Decide what happens when it is missed: who hears about it, and after how long.</li>
+    <li>Set a separate rule for nights and holidays, and tell customers in the automatic reply when you will be back.</li>
+    <li>Tighten the target when you meet it nine times out of ten for a month.</li>
+  </ol>
+
+  <h2 id="improve">How to get faster</h2>
+  <ul>
+    <li>Give every new chat to one person. A chat that belongs to everyone belongs to nobody.</li>
+    <li>Put WhatsApp, Messenger and Instagram in one list, so that nobody has to look in three apps.</li>
+    <li>Save answers to the ten most common questions.</li>
+    <li>Look at which hours are slow. Often it is lunch or the first hour of the day, and moving one shift is enough.</li>
+  </ul>
+  <p class="note">
+    {site.name} reports how fast people answer and how often within target. AI and rule replies are shown but never counted. See the
+    <a href="/features#reports">reports</a> and the <a href="/solutions/shared-inbox">shared inbox</a>.
+  </p>
+</Guide>

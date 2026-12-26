@@ -1,0 +1,38 @@
+---
+// Layout for one guide: the text page layout with Article data, the date, and links to the other guides.
+import Legal from './Legal.astro';
+import { articleSchema } from '../config/schema';
+import { guide, guides } from '../data/guides';
+
+interface Props {
+  slug: string;
+  intro: string;
+  toc: { id: string; label: string }[];
+}
+const { slug, intro, toc } = Astro.props;
+const g = guide(slug);
+const crumbs = [
+  { name: 'Guides', href: '/guides' },
+  { name: g.title, href: `/guides/${g.slug}` },
+];
+const updated = new Date(g.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Legal
+  title={g.title}
+  metaTitle={g.metaTitle}
+  description={g.description}
+  intro={intro}
+  toc={toc}
+  dated={false}
+  eyebrow="Guide"
+  breadcrumbs={crumbs}
+  jsonLd={[articleSchema(g)]}
+>
+  <slot />
+  <h2 id="more">More guides</h2>
+  <ul>
+    {guides.filter((o) => o.slug !== slug).map((o) => <li><a href={`/guides/${o.slug}`}>{o.title}</a></li>)}
+  </ul>
+  <p class="text-label text-muted">Last updated <time datetime={g.updated}>{updated}</time>.</p>
+</Legal>

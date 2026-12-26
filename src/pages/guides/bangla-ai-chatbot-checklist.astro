@@ -1,0 +1,76 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { site } from '../../config/site';
+---
+
+<Guide
+  slug="bangla-ai-chatbot-checklist"
+  intro="An AI chatbot can take the routine questions off your team. It can also promise a discount that does not exist. The difference is in the preparation, and most of it is writing things down."
+  toc={[
+    { id: 'language', label: 'How your customers really write' },
+    { id: 'teach', label: 'What to teach it' },
+    { id: 'never', label: 'What it must not answer' },
+    { id: 'test', label: 'Test it with real questions' },
+    { id: 'start', label: 'Start with drafts' },
+    { id: 'watch', label: 'What to check every week' },
+  ]}
+>
+  <h2 id="language">How your customers really write</h2>
+  <p>The same question reaches a shop in Bangladesh in at least three forms:</p>
+  <ul>
+    <li>Bangla: <span lang="bn">ডেলিভারি চার্জ কত?</span></li>
+    <li>Banglish: Delivery charge koto?</li>
+    <li>English: How much is delivery?</li>
+  </ul>
+  <p>
+    Test all three. A bot that is good in English can still misread Banglish, because spelling differs from person to person: “koto”, “kto” and “kotto” all turn up. Decide which language it answers in as well. Answering in the customer’s own way of writing is the safest choice.
+  </p>
+
+  <h2 id="teach">What to teach it</h2>
+  <p>AI answers are only as good as the facts behind them. Write these down before anything else, in short sentences:</p>
+  <ul>
+    <li>Prices, and what is included.</li>
+    <li>Delivery areas, charges and days, inside and outside Dhaka.</li>
+    <li>How to pay, and what you need from the customer afterwards.</li>
+    <li>Exchange, return and refund rules, with the number of days.</li>
+    <li>Opening hours, and when a person will answer.</li>
+  </ul>
+  <p>If a rule has an exception, write the exception too. A bot cannot guess what your team “just knows”.</p>
+
+  <h2 id="never">What it must not answer</h2>
+  <p>Make a list of topics that always go to a person:</p>
+  <ul>
+    <li>Payments that did not arrive, and refunds.</li>
+    <li>Complaints, and customers who are angry.</li>
+    <li>Discounts and special prices.</li>
+    <li>Anything about health, law or safety.</li>
+    <li>Every question whose answer is not in your notes.</li>
+  </ul>
+  <p>The last one matters most. “I will ask a colleague” is a good answer. An invented delivery date is not.</p>
+
+  <h2 id="test">Test it with real questions</h2>
+  <ol>
+    <li>Copy 30 real customer questions from last month. Take easy ones, unclear ones and rude ones.</li>
+    <li>Add five questions that your notes do not answer.</li>
+    <li>Let the bot answer all 35, and mark each answer as right, wrong or handed over.</li>
+    <li>Fix the notes, not the bot, for every wrong answer. Then run the same list again.</li>
+  </ol>
+  <p>Do not go live while it invents an answer to any of the five. Those are the ones that cost you money.</p>
+
+  <h2 id="start">Start with drafts</h2>
+  <p>
+    For the first week, let the AI write and let a person press send. Your team sees quickly where it is weak. After that, switch on automatic replies for the
+    topics that went well, and keep the rest as drafts.
+  </p>
+
+  <h2 id="watch">What to check every week</h2>
+  <ul>
+    <li>Ten automatic answers, picked at random. Would you have sent them?</li>
+    <li>Why chats were handed over. The same reason three times means a fact is missing in your notes.</li>
+    <li>What changed in the business: prices, stock, holidays. Old facts make wrong answers.</li>
+  </ul>
+  <p class="note">
+    In {site.name}, AI replies come from your own knowledge base, in drafts or automatically, and a chat goes to a person with the reason when the AI is not sure. See
+    <a href="/solutions/bangla-ai-chatbot">Bangla AI support</a> and <a href="/ai-transparency">how AI works in {site.name}</a>.
+  </p>
+</Guide>

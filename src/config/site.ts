@@ -56,6 +56,7 @@ export const footerNav = [
       { href: '/features#commerce', label: 'Commerce' },
       { href: '/integrations', label: 'Integrations' },
       { href: '/pricing', label: 'Pricing' },
+      { href: '/guides', label: 'Guides' },
     ],
   },
   {

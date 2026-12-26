@@ -16,12 +16,14 @@ interface Props {
   badge?: string;
   /** Trail below Home, ending with this page. Shown above the title and sent as BreadcrumbList. */
   breadcrumbs?: Crumb[];
+  /** Extra structured data for this page. */
+  jsonLd?: Record<string, unknown>[];
 }
-const { title, metaTitle, description, intro, toc = [], dated = true, eyebrow = "Trust and legal", badge, breadcrumbs = [] } =
+const { title, metaTitle, description, intro, toc = [], dated = true, eyebrow = "Trust and legal", badge, breadcrumbs = [], jsonLd = [] } =
   Astro.props;
 ---
 
-<Base title={title} metaTitle={metaTitle} description={description} breadcrumbs={breadcrumbs}>
+<Base title={title} metaTitle={metaTitle} description={description} breadcrumbs={breadcrumbs} jsonLd={jsonLd}>
   <div class="border-b border-line bg-sand">
     <div class="container-site pt-16 pb-14 sm:pt-24 sm:pb-20">
       {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
