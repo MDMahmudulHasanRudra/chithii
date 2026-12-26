@@ -88,3 +88,9 @@ export const footerNav = [
     ],
   },
 ];
+
+/**
+ * The address a visitor sees: /pricing, not /pricing.html. With `build.format: 'file'` Astro gives the name of the
+ * file it writes, and the Worker moves those addresses away (`cleanPath` in worker/index.js).
+ */
+export const pagePath = (url: URL) => url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
