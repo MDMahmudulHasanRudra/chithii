@@ -64,6 +64,8 @@ so pull before editing that file.
   Base adds Organization + WebSite on every page. Never add ratings, reviews or claims the page doesn't show.
 - `/solutions/*`: one landing page per search intent, from `src/data/solutions.ts` (template
   `src/pages/solutions/[slug].astro`). Every claim must come from `features.ts` or pricing data; no hard-coded prices.
+- `/guides/*`: practical guides, listed in `src/data/guides.ts`, one `.astro` file each in `src/pages/guides/` with
+  `src/layouts/Guide.astro` (Article data, date, links to the others). Facts about Meta link to Meta's own page.
 - Pages below `/integrations` and `/solutions` pass `breadcrumbs` (shown on the page and sent as BreadcrumbList).
 - `/llms.txt` (`src/pages/llms.txt.ts`) is the summary AI assistants read, built from the same data as the pages.
 - The Worker 301s http → https and `/x/`, `/x.html`, `/index.html` → the clean URL (`cleanPath`).

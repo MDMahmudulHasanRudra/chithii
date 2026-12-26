@@ -3,9 +3,9 @@
 // hover, Sign in as a plain word, Start free as the one filled button. Under 1280px a full-width menu sheet
 // (a native <details>, so it works without JavaScript).
 import Logo from './Logo.astro';
-import { nav, site } from '../config/site';
+import { nav, pagePath, site } from '../config/site';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = pagePath(Astro.url);
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
 ---
 

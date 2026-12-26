@@ -82,6 +82,7 @@ export const solutions: Solution[] = [
       { href: '/integrations/whatsapp', label: 'How the WhatsApp integration works' },
       { href: '/features#team', label: 'Routing, SLAs and escalations' },
       { href: '/pricing', label: 'Plans with WhatsApp numbers' },
+      { href: '/guides/whatsapp-business-app-or-platform', label: 'Guide: WhatsApp Business app or Platform?' },
     ],
     faqs: [
       {
@@ -154,6 +155,7 @@ export const solutions: Solution[] = [
       { href: '/features#inbox', label: 'Everything in the inbox' },
       { href: '/integrations', label: 'All channels and integrations' },
       { href: '/integrations/instagram', label: 'Instagram DM integration' },
+      { href: '/guides/first-response-time', label: 'Guide: how to measure first response time' },
     ],
     faqs: [
       {
@@ -222,6 +224,7 @@ export const solutions: Solution[] = [
       { href: '/features#ai', label: 'AI and automation features' },
       { href: '/ai-transparency', label: 'How AI works in Chithii' },
       { href: '/integrations#ai', label: 'Supported AI providers' },
+      { href: '/guides/bangla-ai-chatbot-checklist', label: 'Guide: checklist for a Bangla AI chatbot' },
     ],
     faqs: [
       {

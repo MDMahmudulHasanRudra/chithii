@@ -6,6 +6,7 @@ import { site, nav } from '../config/site';
 import { featureGroups, totalFeatures, totalReports } from '../data/features';
 import { integrationGroups } from '../data/integrations';
 import { solutions } from '../data/solutions';
+import { guides } from '../data/guides';
 import { plans, isFree, money, trialDays, rates, pricingFaqs, yearlyDiscount } from '../data/pricing';
 
 const strip = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -57,6 +58,10 @@ ${pricingFaqs.map((f) => `- ${strip(f.q)} ${strip(f.a)}`).join('\n')}
 ## Solutions
 
 ${solutions.map((s) => `- [${s.name}](${abs(`/solutions/${s.slug}`)}): ${s.description}`).join("\n")}
+
+## Guides
+
+${guides.map((g) => `- [${g.title}](${abs(`/guides/${g.slug}`)}): ${g.description}`).join('\n')}
 
 ## Pages
 

@@ -1,0 +1,81 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { site } from '../../config/site';
+---
+
+<Guide
+  slug="whatsapp-business-app-or-platform"
+  intro="The app is free and made for one phone and a few helpers. The Platform, also called the WhatsApp Business API, is made for a team and its software. This guide helps you pick the one that fits today."
+  toc={[
+    { id: 'short', label: 'The short answer' },
+    { id: 'compare', label: 'Side by side' },
+    { id: 'window', label: 'The 24-hour window' },
+    { id: 'cost', label: 'What it costs' },
+    { id: 'move', label: 'Signs that it is time to move' },
+    { id: 'before', label: 'Before you move your number' },
+  ]}
+>
+  <h2 id="short">The short answer</h2>
+  <p>
+    Stay on the <strong>WhatsApp Business app</strong> if one to three people answer, everyone trusts each other with the same account, and you can
+    keep up by hand. Move to the <strong>WhatsApp Business Platform</strong> when several people share the work and you need to know who owns each chat, how long
+    customers wait, or let software answer the routine questions.
+  </p>
+
+  <h2 id="compare">Side by side</h2>
+  <table>
+    <thead><tr><th>Question</th><th>Business app</th><th>Business Platform (API)</th></tr></thead>
+    <tbody>
+      <tr><td>Where do you answer?</td><td>In the app on a phone, and on linked devices</td><td>In a separate inbox tool that connects to it. It has no screen of its own</td></tr>
+      <tr><td>How many people?</td><td>One phone and up to four linked devices. Meta sells a subscription for more</td><td>As many seats as your inbox tool gives you</td></tr>
+      <tr><td>Who answered whom?</td><td>Hard to follow, because everyone writes from one account</td><td>The inbox tool can give each chat an owner and a history</td></tr>
+      <tr><td>Automatic replies</td><td>Greetings, away messages and quick replies</td><td>Rules, menus and AI, depending on the tool</td></tr>
+      <tr><td>Starting a chat first</td><td>You write as you like, within WhatsApp’s rules</td><td>With message templates that Meta has approved</td></tr>
+      <tr><td>Price</td><td>The app is free</td><td>Meta charges per message, plus the price of the inbox tool</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The device limit comes from <a href="https://faq.whatsapp.com/647349420360876">WhatsApp’s help page on linked devices</a>. Check it before you decide, because
+    WhatsApp changes these limits.
+  </p>
+
+  <h2 id="window">The 24-hour window</h2>
+  <p>
+    On the Platform, a business can send any reply for 24 hours after the customer’s last message. Every new message from the customer starts the 24 hours
+    again. After that you can send only an approved template, such as “Your order is ready for delivery”.
+  </p>
+  <p>
+    In daily work this means two things. Answer the same day, and prepare three or four templates in advance: order update, payment reminder, and a polite
+    “we have an answer for you”.
+  </p>
+
+  <h2 id="cost">What it costs</h2>
+  <p>
+    Meta charges for messages on the Platform. The price depends on the customer’s country and on the kind of message, and marketing messages usually cost the most.
+    Meta has changed what it charges for more than once, including for ordinary replies, so work from
+    <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">Meta’s current price page</a> and not from an old article.
+  </p>
+  <p>Then add your inbox tool. Many charge per person, some charge per workspace. Compare the total for your whole team, with AI replies included.</p>
+
+  <h2 id="move">Signs that it is time to move</h2>
+  <ul>
+    <li>Two people answer the same customer, or each thinks the other one did.</li>
+    <li>Messages from the night are found at noon.</li>
+    <li>You cannot say how long customers waited last week.</li>
+    <li>Someone leaves, and the phone or the chats leave with them.</li>
+    <li>Half of the day goes into the same five questions about price, delivery and stock.</li>
+  </ul>
+
+  <h2 id="before">Before you move your number</h2>
+  <ol>
+    <li>Get admin access to your business in Meta Business Suite.</li>
+    <li>Decide which number to use. To connect it to {site.name}, a number that is in use on the WhatsApp or WhatsApp Business app has to be removed from that app first.</li>
+    <li>Save the chats you still need. They do not come along to the new inbox.</li>
+    <li>Write your first templates, so that you can still reach customers after 24 hours.</li>
+    <li>Choose a quiet day, and tell your team where they will answer from now on.</li>
+  </ol>
+  <p class="note">
+    {site.name} connects through Meta’s official Cloud API. See <a href="/integrations/whatsapp">how the WhatsApp integration works</a> and
+    <a href="/solutions/whatsapp-customer-support">how teams share one number</a>.
+  </p>
+</Guide>

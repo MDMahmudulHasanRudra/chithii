@@ -1,0 +1,54 @@
+---
+// Hub for the guides (src/data/guides.ts).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CTA from '../../components/CTA.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { rowSpan } from '../../components/solutions/rows';
+import { guides } from '../../data/guides';
+
+const crumbs = [{ name: 'Guides', href: '/guides' }];
+---
+
+<Base
+  title="Guides"
+  metaTitle="Guides to WhatsApp support, Bangla AI and SLAs | Chithii"
+  description="Guides for teams that answer customers in chat: WhatsApp Business app or Platform, preparing a Bangla AI chatbot, and measuring response times."
+  breadcrumbs={crumbs}
+>
+  <section class="bg-page">
+    <div class="container-site pt-10 pb-16 sm:pt-12 sm:pb-20">
+      <Breadcrumbs items={crumbs} />
+      <div class="mt-10 max-w-[52rem] lg:mt-14">
+        <p class="eyebrow">Guides</p>
+        <h1 class="h1 mt-4">Answering customers in chat, explained</h1>
+        <p class="lead mt-6">Short, practical answers to the questions teams ask before they change how they handle customer messages.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-page pb-24 sm:pb-32">
+    <div class="container-site">
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+        {
+          guides.map((g, i) => (
+            <li class={rowSpan(i, guides.length)}>
+              <a href={`/guides/${g.slug}`} class="card card-link flex h-full flex-col p-6 sm:p-8">
+                <span class="chip-icon">
+                  <Icon name={g.icon} />
+                </span>
+                <h2 class="mt-6 text-[1.25rem] leading-snug font-medium tracking-[-0.015em]">{g.title}</h2>
+                <p class="mt-2 flex-1 text-ink/85">{g.description}</p>
+                <span class="mt-8 inline-flex items-center gap-1.5 font-medium">
+                  Read the guide <Icon name="arrow" size={16} class="arrow-move" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

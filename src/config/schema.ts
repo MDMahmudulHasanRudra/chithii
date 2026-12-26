@@ -3,6 +3,7 @@
 // reviews or claims the site does not make (Google's structured-data guidelines).
 import { site } from './site';
 import { plans } from '../data/pricing';
+import type { Guide } from '../data/guides';
 
 export const orgId = `${site.url}/#organization`;
 
@@ -59,4 +60,18 @@ export const faqSchema = (items: { q: string; a: string }[]) => ({
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
   })),
+});
+
+/** Article for a guide (src/data/guides.ts). */
+export const articleSchema = (g: Guide) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: g.title,
+  description: g.description,
+  datePublished: g.published,
+  dateModified: g.updated,
+  inLanguage: 'en',
+  mainEntityOfPage: `${site.url}/guides/${g.slug}`,
+  author: { '@id': orgId },
+  publisher: { '@id': orgId },
 });

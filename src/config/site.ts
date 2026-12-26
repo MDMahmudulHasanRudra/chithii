@@ -56,6 +56,7 @@ export const footerNav = [
       { href: '/features#commerce', label: 'Commerce' },
       { href: '/integrations', label: 'Integrations' },
       { href: '/pricing', label: 'Pricing' },
+      { href: '/guides', label: 'Guides' },
     ],
   },
   {
@@ -88,3 +89,9 @@ export const footerNav = [
     ],
   },
 ];
+
+/**
+ * The address a visitor sees: /pricing, not /pricing.html. With `build.format: 'file'` Astro gives the name of the
+ * file it writes, and the Worker moves those addresses away (`cleanPath` in worker/index.js).
+ */
+export const pagePath = (url: URL) => url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
