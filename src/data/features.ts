@@ -38,10 +38,10 @@ export const featureGroups: FeatureGroup[] = [
         points: ['Filter by channel, status, person or team', 'Full history on every thread', 'Webhooks recorded so nothing is lost'],
       },
       {
-        title: 'WhatsApp chats and groups',
-        body: 'A shared WhatsApp inbox for one-to-one chats and the customer groups you support, with profile pictures and group icons.',
+        title: 'WhatsApp for the whole team',
+        body: 'A shared WhatsApp inbox for one-to-one customer chats, so every teammate sees the same conversation and its history.',
         icon: 'whatsapp',
-        points: ['Reply as the business from any seat', 'Group support tracked per customer', 'Works with the WhatsApp Business Platform'],
+        points: ['Reply as the business from any seat', 'One owner for every chat', 'Works with the WhatsApp Business Platform'],
       },
       {
         title: 'WhatsApp Official API',
@@ -179,6 +179,11 @@ export const featureGroups: FeatureGroup[] = [
         title: 'Roles and permissions',
         body: 'Invite teammates and decide exactly what each role can see and do, down to individual pages and actions.',
         icon: 'key',
+      },
+      {
+        title: 'Team groups',
+        body: 'Private groups for your own staff, separate from customer chats. Make one for each team or shift, message and call each other there, and see reports on each group.',
+        icon: 'users',
       },
     ],
   },
@@ -334,7 +339,8 @@ export const featureGroups: FeatureGroup[] = [
   },
 ];
 
-// The full report catalogue from the app (REPORT_CATALOGUE).
+// The full report catalogue from the app (REPORT_CATALOGUE). The group reports are about the team's own internal groups;
+// never describe them as WhatsApp groups (CLAUDE.md).
 export const reports: { category: string; items: string[] }[] = [
   { category: 'Executive', items: ['Executive Support Health', 'Executive Support Intelligence'] },
   {
@@ -347,7 +353,7 @@ export const reports: { category: string; items: string[] }[] = [
     category: 'Team and employee',
     items: ['Employee Support Breakdown', 'Chat User Activity', 'Duty History', 'Duty & Workload'],
   },
-  { category: 'Group and client health', items: ['Group Support Coverage', 'Group Activity Trend', 'Inactive Groups'] },
+  { category: 'Group health', items: ['Group Support Coverage', 'Group Activity Trend', 'Inactive Groups'] },
   {
     category: 'Activity and workload',
     items: ['Team Workload', 'Support Activity Heatmap', 'Call Activity', 'Workload Distribution'],

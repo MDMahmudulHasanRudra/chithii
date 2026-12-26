@@ -23,7 +23,7 @@ export const integrationGroups: IntegrationGroup[] = [
     items: [
       {
         name: 'WhatsApp',
-        body: 'Official Cloud API numbers, personal chats and the customer groups you support.',
+        body: 'One-to-one customer chats on your official Cloud API number, answered by your team and AI.',
         mono: 'WA',
         logo: 'whatsapp',
         color: 'bg-wa',

@@ -84,7 +84,8 @@ so pull before editing that file.
 - **Keep URLs stable.** `/integrations/facebook` and `/integrations/instagram` are referenced by Meta
   app reviewers. Don't rename pages without a redirect in `public/_redirects`.
 - **Never market on the public site:** WhatsApp Legacy / QR-linked WhatsApp, Broadcast, Add Number to Groups,
-  Groups Admin Maker (Meta app-review risk). WhatsApp is presented only via the official Cloud API.
+  Groups Admin Maker, WhatsApp groups (they run only on QR-linked numbers) (Meta app-review risk). "Team groups" are the team's own
+  internal groups (messages, calls, reports) and may be shown. WhatsApp is presented only via the official Cloud API.
 - Messenger and Instagram are live (Meta-approved) — never "coming soon".
 - No unverifiable claims ("best", "first", invented customer numbers or testimonials).
 - Launch: grand launch is 1 January 2027 00:00 Dhaka (`site.launch`); `public/js/launch.js` flips the
