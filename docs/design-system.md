@@ -118,3 +118,15 @@ customers, quotes, numbers or logos.
 
 No inline `<script>`, `<style>` or `style=""`. Client JS only in `public/js/*.js`. Page-only CSS goes in
 `src/styles/pages/<page>.css`, imported in the page's frontmatter (`import '../styles/pages/home.css'`).
+
+## Page parts added in the December 2026 upgrade
+
+- **Covers** (`src/components/CoverCard.astro`): linked cards for lists of pages (solutions, guides) open with a strip of
+  threads artwork and the page's icon. The artwork is chosen per page, in the data or the list page.
+- **Channel cards** on /integrations: only channels with their own page are dark, each in its channel's light. Dark means
+  "opens a page"; white cards there are not links.
+- **Wide feature cards** (`.wide-lit`, features.css): the two-column cards stand on artwork, with a scrim under the words.
+- **White card on a dark head**: buttons inside return to the day look by themselves (`.on-night .card .btn-primary`).
+- **Contact demo request** (`public/js/demo-request.js`): the choices only write an email in the visitor's own mail app.
+  Nothing is posted or stored, so it is not a `<form>`; if that ever changes, /privacy must say so.
+- **On this page** lists follow the reader from 1024px (`.toc`).

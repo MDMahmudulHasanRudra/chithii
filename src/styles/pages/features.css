@@ -65,3 +65,8 @@
     opacity: 0.6;
   }
 }
+
+/* ---- Wide feature cards on artwork: darkened on the left, where the words are. ---- */
+.wide-lit { position: relative; isolation: isolate; overflow: hidden; border-color: var(--color-night); background-color: var(--color-night-deep); background-position: 100% 60%; }
+.wide-lit::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(7 43 36 / 0.72), rgb(7 43 36 / 0) 45%), linear-gradient(90deg, rgb(7 43 36 / 0.9) 45%, rgb(7 43 36 / 0.4)); }
+@media (max-width: 1279px) { .wide-lit::before { background: rgb(7 43 36 / 0.8); } }

@@ -68,6 +68,7 @@ so pull before editing that file.
 - `/guides/*`: practical guides, listed in `src/data/guides.ts`, one `.astro` file each in `src/pages/guides/` with
   `src/layouts/Guide.astro` (Article data, date, links to the others). Facts about Meta link to Meta's own page.
 - Pages below `/integrations` and `/solutions` pass `breadcrumbs` (shown on the page and sent as BreadcrumbList).
+- "Book a demo" links go to `/contact#demo`, which writes an email in the visitor's own mail app (`public/js/demo-request.js`; nothing is posted).
 - `/llms.txt` (`src/pages/llms.txt.ts`) is the summary AI assistants read, built from the same data as the pages.
 - The Worker 301s http → https and `/x/`, `/x.html`, `/index.html` → the clean URL (`cleanPath`).
 - Product term is **workspace** (formerly "project"); data keys `projects` / `extraProject` stay for the admin portal.

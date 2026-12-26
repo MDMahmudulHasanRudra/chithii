@@ -89,3 +89,8 @@
 @media (prefers-reduced-motion: reduce) {
   .typing span { animation: none; opacity: 0.6; }
 }
+
+/* Permission names stay in one piece. */
+@media (min-width: 640px) {
+  .doc .table-card td:first-child code { font-size: 0.8125rem; white-space: nowrap; }
+}

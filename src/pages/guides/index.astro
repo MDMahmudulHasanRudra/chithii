@@ -1,4 +1,6 @@
 ---
+import CoverCard from '../../components/CoverCard.astro';
+import { guideDate, guideMinutes } from '../../data/guideMinutes';
 // Hub for the guides (src/data/guides.ts).
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
@@ -33,16 +35,7 @@ const crumbs = [{ name: 'Guides', href: '/guides' }];
         {
           guides.map((g, i) => (
             <li class={rowSpan(i, guides.length)}>
-              <a href={`/guides/${g.slug}`} class="card card-link flex h-full flex-col p-6 sm:p-8">
-                <span class="chip-icon">
-                  <Icon name={g.icon} />
-                </span>
-                <h2 class="mt-6 text-[1.25rem] leading-snug font-medium tracking-[-0.015em]">{g.title}</h2>
-                <p class="mt-2 flex-1 text-ink/85">{g.description}</p>
-                <span class="mt-8 inline-flex items-center gap-1.5 font-medium">
-                  Read the guide <Icon name="arrow" size={16} class="arrow-move" />
-                </span>
-              </a>
+              <CoverCard href={`/guides/${g.slug}`} icon={g.icon} title={g.title} body={g.description} meta={`${guideMinutes(g.slug)} min read · ${guideDate(g.updated)}`} action="Read the guide" art={g.art} />
             </li>
           ))
         }

@@ -1,4 +1,5 @@
 ---
+import CoverCard from '../../components/CoverCard.astro';
 // Hub for the search-intent landing pages (src/data/solutions.ts).
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
@@ -10,6 +11,13 @@ import { solutions } from '../../data/solutions';
 import { featureGroups, totalFeatures } from '../../data/features';
 
 const crumbs = [{ name: 'Solutions', href: '/solutions' }];
+const art: Record<string, string> = {
+  'whatsapp-customer-support': 'cover-whatsapp',
+  'shared-inbox': 'art-inbox',
+  'bangla-ai-chatbot': 'art-ai',
+  'customer-support-software-bangladesh': 'art-reports',
+  'conversational-commerce': 'art-commerce',
+};
 ---
 
 <Base
@@ -38,17 +46,7 @@ const crumbs = [{ name: 'Solutions', href: '/solutions' }];
         {
           solutions.map((s, i) => (
             <li class={rowSpan(i, solutions.length)}>
-              <a href={`/solutions/${s.slug}`} class="card card-link flex h-full flex-col p-6 sm:p-8">
-                <span class="chip-icon">
-                  <Icon name={s.icon} />
-                </span>
-                <p class="mt-6 text-label font-medium text-muted">{s.eyebrow}</p>
-                <h2 class="mt-1.5 text-[1.25rem] leading-snug font-medium tracking-[-0.015em]">{s.name}</h2>
-                <p class="mt-2 flex-1 text-ink/85">{s.description}</p>
-                <span class="mt-8 inline-flex items-center gap-1.5 font-medium">
-                  See how it works <Icon name="arrow" size={16} class="arrow-move" />
-                </span>
-              </a>
+              <CoverCard href={`/solutions/${s.slug}`} icon={s.icon} title={s.name} body={s.description} action="See how it works" art={art[s.slug] ?? 'art-inbox'} />
             </li>
           ))
         }

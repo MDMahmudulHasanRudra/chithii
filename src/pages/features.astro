@@ -28,6 +28,8 @@ const stats = [
 ];
 const anyBeta = featureGroups.some((g) => g.features.some((f) => f.status === 'beta'));
 
+// The wide cards stand on artwork, so each area has a light among its white cards.
+const art: Record<string, string> = { inbox: 'inbox', ai: 'ai', team: 'reports', reports: 'reports', commerce: 'commerce', social: 'commerce', platform: 'ai' };
 // Card rows are always full. From 1280px three across: when the count does not divide by three, the first one
 // or two rows open with a wide card (two columns) and one normal card. From 768px two across: an odd last card
 // spans both columns.
@@ -130,10 +132,10 @@ function cardSpan(i: number, n: number) {
             <ul class="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {g.features.map((f, fi) => {
                 const { wide, lastOdd } = cardSpan(fi, n);
-                const body = <p class:list={['mt-2 text-ink/85', wide && !f.points && 'xl:mt-0 xl:pt-16']}>{f.body}</p>;
+                const body = <p class:list={['mt-2 text-ink/85', wide && 'xl:text-[1.125rem] xl:leading-relaxed']}>{f.body}</p>;
                 return (
-                  <li class:list={['card flex flex-col p-6 sm:p-8', wide && 'xl:col-span-2', lastOdd && 'md:col-span-2 xl:col-span-1']}>
-                    <div class:list={[wide && 'xl:grid xl:grid-cols-2 xl:gap-10']}>
+                  <li class:list={['card flex flex-col p-6 sm:p-8', wide && `wide-lit on-night art art-${art[g.id]} xl:col-span-2`, lastOdd && 'md:col-span-2 xl:col-span-1']}>
+                    <div class:list={[wide && 'xl:flex xl:h-full xl:flex-col', wide && !f.points && 'xl:max-w-[30rem]']}>
                       <div>
                         <div class="flex items-start justify-between gap-3">
                           <span class="chip-icon">
@@ -144,11 +146,10 @@ function cardSpan(i: number, n: number) {
                           )}
                         </div>
                         <h3 class="mt-6 text-[1.25rem] leading-snug font-medium tracking-[-0.015em]">{f.title}</h3>
-                        {(f.points || !wide) && body}
+                        {body}
                       </div>
-                      {wide && !f.points && body}
                       {f.points && (
-                        <ul class:list={['mt-6 space-y-2.5 border-t border-line pt-5 text-ink/85', wide && 'xl:mt-0 xl:border-t-0 xl:pt-16']}>
+                        <ul class:list={['mt-6 space-y-2.5 border-t border-line pt-5 text-ink/85', wide && 'xl:mt-auto xl:flex xl:flex-wrap xl:gap-x-8 xl:space-y-0 xl:gap-y-2']}>
                           {f.points.map((p) => (
                             <li class="flex gap-2.5">
                               <Icon name="tick" size={18} class="mt-[3px] shrink-0 text-ink" />

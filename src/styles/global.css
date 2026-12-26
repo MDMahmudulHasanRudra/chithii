@@ -286,6 +286,13 @@
     .page-head { background-image: linear-gradient(rgb(7 43 36 / 0.8), rgb(7 43 36 / 0.8)), var(--head-art); }
   }
 
+  /* Covers on list cards, and the channel cards on /integrations (each in its channel's light). */
+  .cover { background-position: 100% 70%; }
+  .cover-whatsapp { background-image: url('/art/threads-head-whatsapp.webp'); }
+  .channel-card.page-head { border-color: var(--color-night); background-image: linear-gradient(rgb(7 43 36 / 0.62), rgb(7 43 36 / 0.82)), var(--head-art); }
+  .channel-card.page-head,
+  .channel-card.page-head:hover { color: var(--color-ink); }
+
   /* A dark ground: the same tokens in their night values, so ordinary markup reads on it. Cards and product
      windows inside go back to day (as does anything marked on-day). */
   .on-night {
@@ -309,12 +316,18 @@
   .on-night .btn-primary { background: #eaf4f0; color: #0b3d33; }
   .on-night .btn-primary:hover { background: #f8faf8; color: #0b3d33; }
   .on-night .btn-secondary:hover { background: rgb(234 244 240 / 0.08); }
+  /* Buttons in a white card on a dark ground are day buttons again. */
+  .on-night :is(.card, .on-day):not(.on-night) .btn-primary { background: var(--color-brand); color: var(--color-night-text); }
+  .on-night :is(.card, .on-day):not(.on-night) .btn-primary:hover { background: var(--color-brand-hover); color: var(--color-night-text); }
+  .on-night :is(.card, .on-day):not(.on-night) .btn-secondary:hover { background: color-mix(in oklab, #0c2f28 4%, transparent); }
 
   .lead-muted { color: var(--color-muted); }
 
   /* Old gradient classes: no gradients in the redesign. Kept only until every page has moved. */
 
   /* Long-form legal and trust pages */
+  /* A long index scrolls by itself while it follows the reader. */
+  @media (min-width: 1024px) { .toc { max-height: calc(100vh - var(--nav) - 4rem); overflow-y: auto; } }
   .prose-legal {
     @apply max-w-[44rem] text-[1.0625rem] leading-[1.75] text-ink;
   }

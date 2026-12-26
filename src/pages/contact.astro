@@ -1,19 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import BrandMark from '../components/home/BrandMark.astro';
+import FAQ from '../components/FAQ.astro';
 import { site } from '../config/site';
 
 const subject = (s: string) => `?subject=${encodeURIComponent(s)}`;
+const channels = [
+  { t: 'WhatsApp', logo: 'whatsapp' },
+  { t: 'Messenger', logo: 'messenger' },
+  { t: 'Instagram', logo: 'instagram' },
+  { t: 'Telegram', logo: 'telegram' },
+  { t: 'Website chat', logo: undefined },
+];
+const teamSizes = ['Just me', '2 to 5', '6 to 15', 'More than 15'];
+const needs = ['Shared inbox', 'AI replies', 'Orders and delivery', 'SLAs and reports'];
+const steps = [
+  { t: 'Tell us how you work', b: 'Pick your channels and team size. Your email is written for you.' },
+  { t: 'We reply by email', b: 'A person on our team answers and agrees a time with you.' },
+  { t: 'See it with your own case', b: 'We show Chithii set up for your channels and your team.' },
+];
+const faqs = [
+  { q: 'Do I need a demo to start?', a: `No. You can <a href="${site.signupUrl}">open a free account</a> yourself, with no card. The demo is for teams who want to see their own setup first.` },
+  { q: 'Is there a free plan?', a: 'Yes, for one person, with no time limit. The <a href="/pricing">pricing page</a> shows every plan and what it includes.' },
+  { q: 'Can we talk in Bangla?', a: 'Yes. We are in Dhaka, so write in Bangla or English, whichever is easier for you.' },
+  { q: 'Can I use the number my customers already know?', a: 'Often, yes. The <a href="/integrations/whatsapp">WhatsApp page</a> explains what your number needs before it connects to Meta’s official Cloud API.' },
+];
+// Shared look of the choices: a pill that fills when it is picked.
+const pill =
+  'flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line-strong px-4 text-[0.9375rem] font-medium transition-colors duration-200 hover:bg-brand-soft has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand';
+const field = 'mt-2 w-full rounded-[12px] border border-line-strong bg-page px-4 py-3 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-2 focus:outline-brand';
 const cards = [
-  {
-    i: 'calendar',
-    t: 'Book a demo or ask about pricing',
-    b: 'Tell us your channels, team size and how you handle customer messages today. We will set up a walkthrough with your own use case.',
-    email: site.email.contact,
-    q: subject('Demo request'),
-    cta: 'Request a demo',
-    primary: true,
-  },
   {
     i: 'message',
     t: 'Help with your account',
@@ -21,6 +38,7 @@ const cards = [
     email: site.email.support,
     q: '',
     cta: 'Email support',
+    more: { href: '/guides', t: 'Read the guides' },
   },
   {
     i: 'lock',
@@ -29,69 +47,110 @@ const cards = [
     email: site.email.privacy,
     q: '',
     cta: 'Send a privacy request',
+    more: { href: '/data-deletion', t: 'Read the deletion steps' },
   },
-];
-
-const more = [
   {
     i: 'shield',
     t: 'Report a security issue',
-    body: '',
-    mail: site.email.support,
-    href: '/security',
-    link: 'Read the security page',
-  },
-  {
-    i: 'trash',
-    t: 'Delete your data',
-    body: 'What to include in a deletion request, how it is verified and how long it takes.',
-    href: '/data-deletion',
-    link: 'Read the deletion steps',
-  },
-  {
-    i: 'pin',
-    t: `Who runs ${site.name}`,
-    body: `${site.name} is run by its founders, ${site.founders[0]} and ${site.founders[1]}, from ${site.location}.`,
-    href: '/about',
-    link: 'Read about us',
+    b: 'Found a problem in Chithii? Write to us with the subject “Security” before telling others.',
+    email: site.email.support,
+    q: subject('Security'),
+    cta: 'Report an issue',
+    more: { href: '/security', t: 'Read the security page' },
   },
 ];
+
 ---
 
 <Base title="Contact" metaTitle="Contact Chithii: book a demo or get support" description={`Book a demo, get help with your account, or send a privacy request. ${site.name} is run from ${site.location}.`}>
-  <section class="page-head on-night pt-16 pb-16 sm:pt-24 lg:pt-28 lg:pb-24" data-night>
-    <div class="container-site">
-      <p class="eyebrow">Contact</p>
-      <h1 class="h1 mt-4 max-w-[14ch]">Contact the {site.name} team</h1>
-      <p class="lead mt-6">
-        Email the address that fits your question and a person on our team will reply. For deletion requests, the <a href="/data-deletion">data deletion page</a> lists what to include.
-      </p>
-      <p class="mt-8 inline-flex items-center gap-2 text-label font-medium text-muted">
-        <Icon name="pin" size={16} />
-        Run from {site.location}
-      </p>
+  <section class="page-head on-night pt-14 pb-20 sm:pt-20 lg:pb-28" data-night>
+    <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
+      <div class="lg:col-span-5 lg:pt-6">
+        <p class="eyebrow">Contact</p>
+        <h1 class="h1 mt-4">Talk to the {site.name} team</h1>
+        <p class="lead mt-6">See {site.name} with your own channels, or ask us anything. A person on our team replies, not a bot.</p>
+        <ol class="mt-10 space-y-6">
+          {
+            steps.map((st, i) => (
+              <li class="flex gap-4">
+                <span class="flex size-9 shrink-0 items-center justify-center rounded-full border border-line-strong text-[0.9375rem] font-medium" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <p class="text-[1.125rem] leading-snug font-medium">{st.t}</p>
+                  <p class="mt-1 text-ink/85">{st.b}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <!-- Writes an email; it does not post anywhere, so it is not a <form> (public/js/demo-request.js) -->
+      <div id="demo" class="card scroll-mt-24 p-6 sm:p-8 lg:col-span-7 xl:col-span-6 xl:col-start-7" role="group" aria-labelledby="demo-title" data-demo data-to={site.email.contact}>
+        <h2 id="demo-title" class="h3">Ask for a demo</h2>
+        <fieldset class="mt-6">
+          <legend class="font-medium">Where do customers write to you?</legend>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {channels.map((c) => (
+              <label class={pill}>
+                <input type="checkbox" name="channel" value={c.t} class="sr-only" />
+                <BrandMark logo={c.logo} class="size-5 rounded-[6px]" glyph="size-[60%]" iconSize={12} />
+                {c.t}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="mt-6">
+          <legend class="font-medium">How many people answer them?</legend>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {teamSizes.map((t) => (
+              <label class={pill}><input type="radio" name="team" value={t} class="sr-only" />{t}</label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="mt-6">
+          <legend class="font-medium">What matters most?</legend>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {needs.map((t) => (
+              <label class={pill}><input type="checkbox" name="need" value={t} class="sr-only" />{t}</label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+          <label class="font-medium">Your name<input type="text" name="name" autocomplete="name" class={field} /></label>
+          <label class="font-medium">Business name<input type="text" name="business" autocomplete="organization" class={field} /></label>
+          <label class="font-medium sm:col-span-2">
+            <span>Anything else? <span class="font-normal text-muted">Optional</span></span>
+            <textarea name="note" rows="2" class={field}></textarea>
+          </label>
+        </div>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href={`mailto:${site.email.contact}${subject('Demo request')}`} class="btn btn-primary btn-lg" data-demo-send><Icon name="mail" size={18} />Write the email</a>
+          <button type="button" class="btn btn-secondary btn-lg" data-demo-copy hidden>Copy the message</button>
+        </div>
+        <p class="mt-4 text-label leading-relaxed text-muted">
+          Opens your email app with the message ready to send to <span class="whitespace-nowrap">{site.email.contact}</span>. What you type stays on this page until you send it.
+        </p>
+        <p class="mt-2 text-label font-medium text-ok-ink" role="status" data-demo-said></p>
+      </div>
     </div>
   </section>
 
   <section class="section section-sand">
     <div class="container-site">
-      <h2 class="sr-only">Email addresses</h2>
-      <ul class="grid gap-6 lg:grid-cols-3">
+      <h2 class="h2">Other ways to reach us</h2>
+      <p class="lead mt-5">For a quick question, use the chat button in the corner of this page.</p>
+      <ul class="mt-12 grid gap-6 lg:grid-cols-3">
         {
           cards.map((c) => (
             <li class="card flex flex-col p-6 sm:p-8">
-              <span class="chip-icon">
-                <Icon name={c.i} />
-              </span>
+              <span class="chip-icon"><Icon name={c.i} /></span>
               <h3 class="mt-8 text-[1.25rem] leading-snug font-medium tracking-[-0.015em]">{c.t}</h3>
               <p class="mt-2 flex-1 text-ink/85">{c.b}</p>
-              <a href={`mailto:${c.email}${c.q}`} class="mt-8 font-mono text-[0.9375rem] break-all">
-                {c.email}
-              </a>
-              <a href={`mailto:${c.email}${c.q}`} class:list={['btn mt-5 self-start', c.primary ? 'btn-primary' : 'btn-secondary']}>
-                <Icon name="mail" size={18} />
-                {c.cta}
-              </a>
+              <p class="mt-6 font-medium break-all">{c.email}</p>
+              <a href={`mailto:${c.email}${c.q}`} class="btn btn-secondary mt-4 self-start"><Icon name="mail" size={18} />{c.cta}</a>
+              <p class="mt-5 min-h-6">
+                {c.more && <a href={c.more.href} class="link-arrow">{c.more.t} <Icon name="arrow" size={16} /></a>}
+              </p>
             </li>
           ))
         }
@@ -100,36 +159,15 @@ const more = [
   </section>
 
   <section class="section">
-    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-6">
-      <div class="lg:col-span-5">
-        <h2 class="h2">Security, data and company details</h2>
+    <div class="container-site">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 class="h2 lg:col-span-7">Before you write</h2>
+        <p class="lg:col-span-5 lg:text-right">
+          {site.name} is run by its founders from {site.location}.{' '}<a href="/about" class="link-arrow">Read about us <Icon name="arrow" size={16} /></a>
+        </p>
       </div>
-      <ul class="lg:col-span-6 lg:col-start-7">
-        {
-          more.map((m) => (
-            <li class="flex gap-5 border-t border-line py-7 last:border-b">
-              <span class="chip-icon">
-                <Icon name={m.i} />
-              </span>
-              <div class="min-w-0">
-                <h3 class="text-[1.25rem] leading-snug font-medium tracking-[-0.015em]">{m.t}</h3>
-                <p class="mt-2 text-ink/85">
-                  {m.mail ? (
-                    <>
-                      Email <a href={`mailto:${m.mail}${subject('Security')}`}>{m.mail}</a> with the subject “Security”.
-                    </>
-                  ) : (
-                    m.body
-                  )}
-                </p>
-                <a href={m.href} class="link-arrow mt-3">
-                  {m.link} <Icon name="arrow" size={16} />
-                </a>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="mt-12"><FAQ items={faqs} /></div>
     </div>
   </section>
+  <script is:inline src="/js/demo-request.js" defer></script>
 </Base>

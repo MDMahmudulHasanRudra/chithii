@@ -1,4 +1,6 @@
 ---
+import { totalFeatures, totalReports } from '../data/features';
+import { integrationGroups } from '../data/integrations';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CTA from '../components/CTA.astro';
@@ -33,6 +35,13 @@ const facts = [
   { k: 'Founders', v: site.founders.join(' and ') },
   { k: 'Based in', v: site.location },
   { k: 'Grand launch', v: site.launch.label },
+];
+// What the product has today, counted from the same data as /features and /integrations.
+const today = [
+  { k: 'features, all live', v: `${totalFeatures}+` },
+  { k: 'integrations', v: String(integrationGroups.reduce((n, g) => n + g.items.length, 0)) },
+  { k: 'ready-made reports', v: String(totalReports) },
+  { k: 'messaging channels', v: String(integrationGroups.find((g) => g.id === 'channels')?.items.length ?? 5) },
 ];
 ---
 
@@ -82,6 +91,16 @@ const facts = [
       <div class="lg:col-span-5">
         <p class="eyebrow">The story</p>
         <h2 class="h2 mt-4">Why we built {site.name}</h2>
+        <dl class="card mt-10 grid grid-cols-2 px-6 sm:px-8 lg:mr-10">
+          {
+            today.map((t, i) => (
+              <div class:list={['flex flex-col-reverse py-6', i > 1 && 'border-t border-line', i % 2 === 1 && 'border-l border-line pl-6']}>
+                <dt class="text-label font-medium text-muted">{t.k}</dt>
+                <dd class="mb-2 text-[2.25rem] leading-none font-medium tracking-[-0.03em]">{t.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
       <div class="space-y-6 text-lead leading-[1.6] lg:col-span-6 lg:col-start-7 lg:pt-10">
         <p class="measure">

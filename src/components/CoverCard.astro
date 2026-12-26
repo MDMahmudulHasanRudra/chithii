@@ -1,0 +1,29 @@
+---
+// A linked card with a threads-of-light cover: solutions and guides lists.
+import Icon from './Icon.astro';
+interface Props {
+  href: string;
+  icon: string;
+  title: string;
+  body: string;
+  /** Small line above the title. */
+  meta?: string;
+  action: string;
+  /** Artwork class: art-ai, art-inbox, art-commerce, art-reports or cover-whatsapp. */
+  art: string;
+  heading?: 'h2' | 'h3';
+}
+const { href, icon, title, body, meta, action, art, heading: H = 'h2' } = Astro.props;
+---
+
+<a href={href} class="card card-link flex h-full flex-col overflow-hidden">
+  <span class:list={['art cover flex h-40 items-end p-6 sm:px-8', art]}>
+    <span class="flex size-12 items-center justify-center rounded-[14px] bg-card text-ink"><Icon name={icon} size={24} /></span>
+  </span>
+  <span class="flex flex-1 flex-col p-6 sm:p-8">
+    {meta && <span class="mb-2 text-label font-medium text-muted">{meta}</span>}
+    <H class="text-[1.375rem] leading-snug font-medium tracking-[-0.015em]">{title}</H>
+    <span class="mt-2 flex-1 text-ink/85">{body}</span>
+    <span class="mt-8 inline-flex items-center gap-1.5 font-medium">{action} <Icon name="arrow" size={16} class="arrow-move" /></span>
+  </span>
+</a>

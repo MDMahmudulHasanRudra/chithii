@@ -11,6 +11,8 @@ export interface Guide {
   /** Meta description, ≤ 160 characters. */
   description: string;
   icon: string;
+  /** Cover artwork on its card. */
+  art: string;
   /** ISO dates, sent as Article dates; `updated` is shown on the page. */
   published: string;
   updated: string;
@@ -24,6 +26,7 @@ export const guides: Guide[] = [
     description:
       'The WhatsApp Business app and the WhatsApp Business Platform compared: people, costs, templates, automation, and when a growing team should move.',
     icon: 'whatsapp',
+    art: 'cover-whatsapp',
     published: '2026-12-26',
     updated: '2026-12-26',
   },
@@ -34,6 +37,7 @@ export const guides: Guide[] = [
     description:
       'How to prepare an AI chatbot for customers who write in Bangla and Banglish: what to teach it, what it must never answer, and how to test it first.',
     icon: 'sparkles',
+    art: 'art-ai',
     published: '2026-12-26',
     updated: '2026-12-26',
   },
@@ -44,6 +48,7 @@ export const guides: Guide[] = [
     description:
       'What first response time means on WhatsApp and Messenger, a worked example, why bot replies and averages mislead, and how to set a target you can keep.',
     icon: 'timer',
+    art: 'art-reports',
     published: '2026-12-26',
     updated: '2026-12-26',
   },

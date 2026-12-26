@@ -30,6 +30,8 @@ const picture: Record<string, { area: string; whatsapp?: boolean }> = {
   'customer-support-software-bangladesh': { area: 'commerce' },
   'conversational-commerce': { area: 'commerce' },
 };
+// The head's light: the channel's or the subject's own colour.
+const light: Record<string, string> = { 'whatsapp-customer-support': 'is-whatsapp', 'shared-inbox': 'is-messenger', 'conversational-commerce': 'is-pricing' };
 const pic = picture[s.slug] ?? { area: 'inbox' };
 // Point cards: three across when the count divides by three, else two.
 const pointCols = s.points.length % 3 === 0 ? 'md:grid-cols-2 xl:grid-cols-3' : 'md:grid-cols-2';
@@ -38,7 +40,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 
 <Base title={s.name} metaTitle={s.metaTitle} description={s.description} breadcrumbs={crumbs} jsonLd={[faqSchema(s.faqs)]}>
   <!-- Hero: the answer, two actions, and the page's headline features at a glance -->
-  <section class="page-head on-night" data-night>
+  <section class:list={['page-head on-night', light[s.slug]]} data-night>
     <div class="container-site pt-10 pb-20 sm:pt-12 sm:pb-24">
       <Breadcrumbs items={crumbs} />
       <div class="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-6">
@@ -57,7 +59,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
                 ></path></svg
               >
             </a>
-            <a href="/contact" class="btn btn-secondary btn-lg">Book a demo</a>
+            <a href="/contact#demo" class="btn btn-secondary btn-lg">Book a demo</a>
           </div>
         </div>
         <aside class="card self-start p-6 sm:p-8 lg:col-span-4 lg:col-start-9" aria-labelledby="glance">
