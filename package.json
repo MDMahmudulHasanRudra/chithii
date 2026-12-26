@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "brand": "node scripts/brand-assets.mjs",
+    "art": "node scripts/threads-art.mjs",
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {

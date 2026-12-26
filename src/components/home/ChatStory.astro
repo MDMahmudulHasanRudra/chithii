@@ -1,0 +1,122 @@
+---
+// The homepage scroll story: five messages from five channels gather into one inbox, AI answers in Bangla,
+// then payment and delivery happen in the same chat. The markup below IS the finished picture, so it reads
+// complete without JavaScript, under prefers-reduced-motion and on very short screens. public/js/chat-story.js
+// adds .is-live, pins the stage and plays the picture with the scroll, forwards and back.
+// Styles: src/styles/pages/home.css (.story*).
+import Icon from '../Icon.astro';
+import BrandMark from './BrandMark.astro';
+
+const steps = [
+  { title: 'Customers write where they like', body: 'WhatsApp, Messenger, Instagram, Telegram or the chat on your website.' },
+  { title: 'Every message lands in one inbox', body: 'One list for the whole team, so nobody has to check five apps.' },
+  { title: 'AI replies in Bangla', body: 'It answers from your catalogue and policies. When it is not sure, a person takes over.' },
+  { title: 'Payment and delivery in the same chat', body: 'Send a bKash link, see it paid, and book Steadfast, Pathao or RedX.' },
+];
+
+const messages: { name: string; logo?: string; text: string; time: string; bangla?: boolean }[] = [
+  { name: 'Farhana Akter', logo: 'whatsapp', text: 'Maroon saree ta ache?', time: '11:20' },
+  { name: 'Tanvir Ahmed', logo: 'messenger', text: 'Chattogram e delivery koto?', time: '11:19' },
+  { name: 'nadia.styles', logo: 'instagram', text: 'Is this available in green?', time: '11:18' },
+  { name: 'Rafiq Hossain', logo: 'telegram', text: 'অর্ডারটা কবে পাব?', time: '11:16', bangla: true },
+  { name: 'Website visitor', text: 'Can I pay with bKash?', time: '11:15' },
+];
+
+const reply = 'জি আপু, মেরুন শাড়িটি স্টকে আছে, দাম ৳২,২০০। আজ অর্ডার করলে ঢাকায় ১–২ দিনে পৌঁছে যাবে, ডেলিভারি চার্জ ৳৬০।'.split(' ');
+---
+
+<section class="story bg-night-deep text-night-text" data-night data-story aria-labelledby="story-title">
+  <div class="story-stage art art-story">
+    <div class="story-grid container-site">
+      <div class="story-text">
+        <h2 id="story-title" class="h2 text-night-text">From first message to delivery, in one place</h2>
+        <ol class="story-steps">
+          {
+            steps.map((s, i) => (
+              <li class="story-step" data-story-step={i}>
+                <h3 class="text-inherit text-[1.125rem] leading-snug font-medium lg:text-[1.25rem]">{s.title}</h3>
+                <p class="mt-1 text-[0.9375rem] leading-[1.55] lg:text-base">{s.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div
+        class="story-window text-ink text-[13px] leading-[1.5]"
+        data-story-window
+        role="img"
+        aria-label="Messages from WhatsApp, Messenger, Instagram, Telegram and website chat gather into one Chithii inbox. In the WhatsApp conversation AI answers in Bangla that a saree is in stock, the customer pays 2,260 taka with bKash, and a Steadfast pickup is booked."
+      >
+        <div class="story-frame" data-story-frame></div>
+
+        <div class="story-list">
+          <div class="story-list-head flex items-baseline justify-between px-4 pt-4 pb-3" data-story-head>
+            <span class="text-[15px] font-medium">All conversations</span>
+            <span class="font-mono text-[12px] text-muted">5 open</span>
+          </div>
+          <ul>
+            {
+              messages.map((m, i) => (
+                <li class:list={['story-msg', i === 0 && 'is-first']} data-story-msg>
+                  <BrandMark logo={m.logo} class="size-9 rounded-[10px]" iconSize={19} />
+                  <span class="min-w-0 flex-1">
+                    <span class="flex items-baseline gap-2">
+                      <span class="truncate text-[14px] font-medium">{m.name}</span>
+                      <span class="ml-auto shrink-0 font-mono text-[12px] text-muted">{m.time}</span>
+                    </span>
+                    <span class:list={['block truncate text-ink/85', m.bangla && 'font-bangla']}>{m.text}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="story-chat" data-story-chat>
+          <div class="flex items-center gap-2.5 border-b border-line bg-card px-4 py-3" data-story-chathead>
+            <BrandMark logo="whatsapp" class="size-7 rounded-[8px]" />
+            <span class="min-w-0">
+              <span class="block truncate text-[14px] leading-tight font-medium">Farhana Akter</span>
+              <span class="block text-[12px] text-muted">WhatsApp</span>
+            </span>
+          </div>
+          <div class="story-scroll" data-story-scroll>
+            <div class="story-thread" data-story-thread>
+              <p class="w-fit max-w-[88%] rounded-[12px] rounded-tl-[4px] border border-line bg-card px-3 py-2" data-story-item="1.3,1.42">
+                Maroon saree ta ache? Aaj order korle kobe pabo?
+              </p>
+              <div class="ml-auto w-fit max-w-[92%] rounded-[12px] rounded-tr-[4px] border border-brand-line bg-brand-soft px-3 py-2" data-story-item="1.48,1.58">
+                <p class="flex items-center gap-1.5 text-[12px] font-medium"><Icon name="sparkles" size={12} /> AI reply <span class="font-mono text-muted">95%</span></p>
+                <p class="mt-1 font-bangla">{reply.map((w) => <><span data-story-word>{w}</span>{' '}</>)}</p>
+              </div>
+              <p class="w-fit max-w-[88%] rounded-[12px] rounded-tl-[4px] border border-line bg-card px-3 py-2" data-story-item="2.36,2.46">
+                Thik ache, bKash e pay korbo
+              </p>
+              <div class="ml-auto w-full max-w-[290px] rounded-[12px] border border-line bg-card p-3" data-story-item="2.54,2.66">
+                <div class="flex items-center gap-2.5">
+                  <BrandMark logo="bkash" class="size-8 rounded-[8px]" glyph="size-5" />
+                  <span class="min-w-0">
+                    <span class="block font-medium">bKash payment</span>
+                    <span class="block text-[12px] text-muted">Order <span class="font-mono">#1043</span></span>
+                  </span>
+                  <span class="ml-auto font-mono font-medium">৳2,260</span>
+                </div>
+                <p class="mt-2.5 flex items-center gap-2 rounded-[8px] bg-ok-soft px-2.5 py-1.5 text-[12px] font-medium text-ok-ink" data-story-item="2.78,2.88">
+                  <span class="size-1.5 rounded-full bg-ok"></span> Paid <span class="font-mono">11:24</span>
+                </p>
+              </div>
+              <div class="ml-auto flex w-full max-w-[290px] items-center gap-2.5 rounded-[12px] border border-line bg-card p-3" data-story-item="3,3.12">
+                <BrandMark logo="steadfast" class="size-8 rounded-[8px]" />
+                <span class="min-w-0">
+                  <span class="block font-medium">Steadfast pickup booked</span>
+                  <span class="block text-[12px] text-muted">Tracking added to the order</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

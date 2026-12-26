@@ -16,3 +16,195 @@
 @media (prefers-reduced-motion: reduce) {
   .typing-dot { animation: none; opacity: 0.6; }
 }
+
+/* ---- The scroll story (src/components/home/ChatStory.astro, public/js/chat-story.js) --------------------
+   The one place on the site where something moves with the scroll. At rest (no JavaScript, reduced motion, a
+   very short screen) it is a normal section showing the finished picture; .is-live pins it and the script
+   writes transforms and opacity only. */
+
+.story-stage { padding-block: var(--padt) var(--padb); }
+.story-grid { display: grid; gap: 40px; }
+.story-steps { display: grid; gap: 24px; margin-top: 32px; }
+
+.story-window { position: relative; display: grid; min-width: 0; }
+.story-frame {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 16px;
+  background: var(--color-card);
+  box-shadow: 0 30px 60px -30px rgb(11 61 51 / 0.28);
+}
+.story-list { position: relative; min-width: 0; margin-inline: 1px; }
+.story-msg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 66px;
+  padding-inline: 16px;
+}
+/* The loose card a message starts as; it dissolves into the list row as the message arrives (--loose 1 → 0). */
+.story-msg::before,
+.story-msg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.story-msg { z-index: 1; isolation: isolate; }
+.story-msg::before { border-top: 1px solid var(--color-line); opacity: calc(1 - var(--loose, 0)); }
+.story-msg::after {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 14px;
+  background: var(--color-card);
+  box-shadow: var(--shadow-float);
+  opacity: var(--loose, 0);
+}
+.story-msg.is-first::before { background: var(--color-brand-soft); }
+
+.story-chat {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 1px;
+  border-top: 1px solid var(--color-line);
+  border-radius: 0 0 15px 15px;
+  background: var(--color-page);
+}
+.story-scroll { flex: 1; min-height: 0; overflow: hidden; }
+.story-thread { display: grid; gap: 12px; padding: 16px; }
+
+@media (min-width: 768px) {
+  .story-window { grid-template-columns: minmax(212px, 0.62fr) minmax(0, 1fr); }
+  .story-chat { border-top: 0; border-left: 1px solid var(--color-line); border-radius: 0 15px 15px 0; }
+}
+@media (min-width: 1280px) {
+  .story-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+}
+
+/* Playing: a tall track with the stage pinned under the header. */
+.story.is-live { height: 380svh; }
+.is-live .story-stage {
+  position: sticky;
+  top: var(--nav);
+  height: calc(100svh - var(--nav));
+  padding-block: 24px;
+  overflow: clip;
+}
+.is-live .story-grid { height: 100%; grid-template-rows: auto minmax(0, 500px); align-content: center; gap: 20px; }
+.is-live .story-window { height: 100%; }
+.is-live .story-msg { height: auto; min-height: 0; transform-origin: 0 0; will-change: transform; }
+/* Rows give up a little height on short phones, so all five always fit the window. */
+.is-live .story-list { display: flex; height: calc(100% - 2px); min-height: 0; flex-direction: column; }
+.is-live .story-list ul { display: grid; flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(5, minmax(0, 66px)); }
+
+/* Phones, tablets and short windows: one step at a time, in the same spot above the picture. */
+.is-live .story-steps { margin-top: 14px; gap: 0; }
+.is-live .story-step { grid-area: 1 / 1; opacity: 0; }
+.is-live .story-step.is-on { opacity: 1; transition: opacity 200ms var(--m-ease); } /* the old line goes at once, so two never overlap */
+
+@media (max-width: 767px) {
+  /* One pane, like the app on a phone: the open chat slides over the list. */
+  .is-live .story-chat { position: absolute; inset: 0; border: 0; border-radius: 15px; }
+}
+@media (min-width: 1280px) {
+  .is-live .story-grid { grid-template-rows: minmax(0, 1fr); gap: 64px; align-items: center; }
+  .is-live .story-window { height: min(100%, 520px); }
+}
+@media (min-width: 1280px) and (min-height: 660px) {
+  /* Wide and tall enough: all four steps stay readable; the current one is in ink with a bar beside it. */
+  .is-live .story-steps { margin-top: 28px; gap: 4px; }
+  .is-live .story-step {
+    grid-area: auto;
+    opacity: 1;
+    padding: 10px 0 10px 20px;
+    border-left: 2px solid var(--color-night-line);
+    color: var(--color-night-muted);
+    transition: color 200ms var(--m-ease), border-color 200ms var(--m-ease);
+  }
+  .is-live .story-step h3 { color: inherit; }
+  .is-live .story-step.is-on { border-color: var(--color-glow); color: var(--color-night-text); }
+}
+
+/* ---- The hero: threads of light into one inbox (public/js/threads.js) ---------------------------------- */
+.hero { position: relative; overflow: clip; background: var(--color-night-deep); color: var(--color-night-text); padding-bottom: 88px; }
+.hero-threads { position: absolute; top: 0; left: 0; width: 100%; height: 0; opacity: 0; transition: opacity 500ms linear; }
+.hero-threads.is-on { opacity: 1; }
+.hero-window { position: relative; margin-top: 64px; transform-origin: 50% 0; }
+.hero-window::before { /* light where the threads land */
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  z-index: 1;
+  height: 2px;
+  margin-inline: 16px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #8ff0d2 20%, #fff 50%, #f6d58a 80%, transparent);
+}
+.hero-nodes { display: flex; justify-content: space-between; max-width: 30rem; margin: 44px auto 0; }
+.hero-nodes li { border-radius: 16px; box-shadow: 0 0 0 5px rgb(234 244 240 / 0.1), 0 0 34px 4px var(--node, transparent); }
+.hero-nodes li:nth-child(1) { --node: rgb(37 211 102 / 0.5); }
+.hero-nodes li:nth-child(2) { --node: rgb(80 130 255 / 0.5); }
+.hero-nodes li:nth-child(3) { --node: rgb(225 48 108 / 0.5); }
+.hero-nodes li:nth-child(4) { --node: rgb(34 158 217 / 0.5); }
+.hero-nodes li:nth-child(5) { --node: rgb(246 213 138 / 0.4); }
+@media (min-width: 1280px) {
+  .hero-nodes { display: block; margin: 0; }
+  .hero-nodes li { position: absolute; }
+  .hero-nodes li:nth-child(1) { top: 88px; left: 2%; }
+  .hero-nodes li:nth-child(4) { top: 330px; left: -1.5%; }
+  .hero-nodes li:nth-child(2) { top: 64px; right: 3%; }
+  .hero-nodes li:nth-child(3) { top: 236px; right: -2.5%; }
+  .hero-nodes li:nth-child(5) { top: 400px; right: 5%; }
+}
+.hero-pause {
+  position: absolute;
+  right: 0;
+  bottom: -64px;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-night-line);
+  border-radius: 10px;
+  color: var(--color-night-text);
+  cursor: pointer;
+}
+.hero-pause[hidden] { display: none; }
+.hero-pause:hover { border-color: var(--color-night-text); }
+.hero-pause .is-play,
+.hero-pause[aria-pressed='true'] .is-pause { display: none; }
+.hero-pause[aria-pressed='true'] .is-play { display: block; }
+
+/* ---- Feature cards on threads of light, and the recommended plan ---------------------------------------- */
+.feature { position: relative; isolation: isolate; background-position: 50% 70%; }
+.feature::before { /* keeps the words clear of the light; the picture opens up below them */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(7 43 36 / 0.88), rgb(7 43 36 / 0.72) 34%, rgb(7 43 36 / 0) 78%);
+}
+@media (min-width: 1280px) {
+  /* One picture across a row of three: each card shows its own third, gaps included. */
+  .art-row > .feature { background-size: calc(300% + 48px) auto; }
+  .art-row > .feature:nth-child(1) { background-position-x: 0; }
+  .art-row > .feature:nth-child(3) { background-position-x: 100%; }
+}
+@media (min-width: 1024px) {
+  .art-row > .feature.art-reports { background-size: calc(200% + 24px) auto; }
+  .art-row > .feature.art-reports:nth-child(1) { background-position-x: 0; }
+  .art-row > .feature.art-reports:nth-child(2) { background-position-x: 100%; }
+}
+.card.card-night,
+.card.card-night:hover { border-color: var(--color-night); background: var(--color-night) url('/art/threads-close.webp') 60% 100% / auto 130%; color: var(--color-night-text); }
+.card-night { position: relative; isolation: isolate; overflow: hidden; }
+.card-night::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(7 43 36 / 0.74); }
+.card-night .plan-quiet { color: var(--color-night-muted); }
+.card-night .plan-tick { color: var(--color-glow); }
+.card-night .border-line { border-color: var(--color-night-line); }

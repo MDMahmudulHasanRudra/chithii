@@ -26,6 +26,7 @@ Open the folder in VS Code through `chithii.code-workspace`.
 | `npm run preview` | Serve the built `dist/` |
 | `npx wrangler dev` | Run the Worker + built assets locally (needs `npm run build` first; secrets in `.dev.vars`) |
 | `npm run brand` | Regenerate the logo, favicons, app icons and OG image from `scripts/brand-assets.mjs` (the mark is drawn there; masters in `logo/*.svg`) |
+| `npm run art` | Redraw the threads-of-light pictures in `public/art/` |
 
 Preview configs for Claude are in `.claude/launch.json` (`chithii-dev`, `chithii-preview`).
 
@@ -95,11 +96,13 @@ so pull before editing that file.
   (pale mint #e9f2ee) for alternate sections, night bands for the close and footer; Manrope (display 500), Noto Sans Bengali
   for Bangla. Use the tokens (`page`, `sand`, `card`, `ink`, `muted`, `line`, `brand`, `night-*`), never the removed
   old names (`tide*`, `accent*`, `mist`, `marigold*`), gradients, violet or shadows at rest.
+- **Threads of light** is the site's one picture world: live in the homepage hero (`public/js/threads.js`, WebGL2), still artwork
+  elsewhere (`public/art/`, regenerate with `npm run art` from `scripts/threads-art.mjs`; classes `art art-*`). See the design system.
 - Shared classes in `src/styles/global.css`: `container-site`, `section`, `h1`/`h2`/`h3`/`lead`/`eyebrow`, `btn btn-primary`
   / `btn-secondary` (`btn-light` / `btn-ghost-dark` on night), `card`, `card-link`, `chip-icon`, `link-arrow`, `nav-word`,
   `app-frame`. Page-only CSS goes in `src/styles/pages/<page>.css`, imported by the page.
 - Motion is the hover layer only (buttons step 1px, linked cards lift 2px, underlines draw; 140/200 ms). Nothing
-  moves on scroll. Everything rests under `prefers-reduced-motion`.
+  moves on scroll except the homepage hero's inbox tilt and the one scroll story (`home/ChatStory.astro`, `public/js/chat-story.js`; its markup is the finished picture). Everything rests under `prefers-reduced-motion`.
 - The launch popup opens after half the page or 20 s, once per phase — never on arrival.
 
 ## Conventions

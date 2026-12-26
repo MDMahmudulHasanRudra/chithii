@@ -1,6 +1,6 @@
 ---
 // The closing band: the last section on a page, on the night ground, right above the footer (a step darker),
-// so the two read as one close. Text starts on the left line; two actions at most.
+// so the two read as one close, over the threads-of-light artwork (scripts/threads-art.mjs). Text starts on the left line; two actions at most.
 import { site } from '../config/site';
 interface Props {
   title?: string;
@@ -12,13 +12,13 @@ const {
 } = Astro.props;
 ---
 
-<section class="no-print bg-night text-night-text">
-  <div class="container-site grid gap-10 py-24 sm:py-28 lg:grid-cols-12 lg:items-end">
-    <div class="lg:col-span-7">
+<section class="art art-close no-print text-night-text" data-night>
+  <div class="container-site py-28 sm:py-36 lg:py-44">
+    <div class="max-w-[34rem]">
       <h2 class="h2 text-night-text">{title}</h2>
-      <p class="mt-5 max-w-[56ch] text-lead leading-relaxed text-night-muted">{body}</p>
+      <p class="mt-5 max-w-[56ch] text-lead leading-relaxed text-night-text/85">{body}</p>
     </div>
-    <div class="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
       <a href={site.signupUrl} class="btn btn-light btn-lg">
         Start free
         <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>

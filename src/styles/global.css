@@ -40,6 +40,9 @@
   --color-night-muted: #a9c7bd;
   --color-night-line: color-mix(in oklab, #eaf4f0 20%, transparent);
 
+  /* The light in the threads: ticks and small marks on night grounds only */
+  --color-glow: #8ff0d2;
+
   /* Status, used small (a dot, a badge) */
   --color-ok: #15803d;
   --color-ok-soft: #dcefdc;
@@ -254,6 +257,19 @@
     box-shadow: 0 30px 60px -30px rgb(11 61 51 / 0.28);
   }
 
+  /* Threads of light: the dark artwork grounds (public/art, drawn by scripts/threads-art.mjs). One picture a section. */
+  .art { background: var(--color-night-deep) center / cover no-repeat; }
+  .art-ai { background-image: url('/art/threads-ai.webp'); }
+  .art-commerce { background-image: url('/art/threads-commerce.webp'); }
+  .art-reports { background-image: url('/art/threads-reports.webp'); }
+  .art-story { background-image: url('/art/threads-story.webp'); }
+  /* The words stand on the left, so the picture is darkened there. */
+  .art-close { background-image: linear-gradient(90deg, rgb(7 43 36 / 0.85) 40%, rgb(7 43 36 / 0) 68%), url('/art/threads-close.webp'); background-position: 0 0, 100% 100%; }
+  @media (max-width: 1279px) {
+    /* Narrow: the words need the whole width, so the light keeps to the foot of the band. */
+    .art-close { background-image: linear-gradient(rgb(7 43 36 / 0.78) 55%, rgb(7 43 36 / 0.2)), url('/art/threads-close.webp'); background-position: 0 0, 78% 100%; }
+  }
+
   .lead-muted { color: var(--color-muted); }
 
   /* Old gradient classes: no gradients in the redesign. Kept only until every page has moved. */
@@ -278,7 +294,17 @@
   .prose-legal .note { @apply my-6 rounded-[12px] border border-line bg-sand px-5 py-4 text-[1rem]; }
 }
 
-/* ---- Motion: only the hover layer and visitor-made changes. Nothing moves on scroll. ------------------- */
+/* ---- The header over the homepage's night hero (unlayered, so it wins over the utilities in Header.astro) ---- */
+.site-header { transition: background-color var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease); }
+.site-header.is-night { border-color: var(--color-night-line); background: var(--color-night-deep); }
+.is-night .nav-word,
+.is-night summary.btn-secondary { color: var(--color-night-text); }
+.is-night summary.btn-secondary { border-color: color-mix(in oklab, #eaf4f0 40%, transparent); }
+.is-night .btn-primary:not(.menu-panel *) { background: var(--color-night-text); color: var(--color-night); }
+.is-night .logo-day,
+.site-header:not(.is-night) .logo-night { display: none; }
+
+/* ---- Motion: only the hover layer and visitor-made changes. Only the homepage story moves on scroll. ------------------- */
 @media (prefers-reduced-motion: no-preference) {
   .menu-panel {
     transition: opacity var(--m-out) var(--m-ease), transform var(--m-out) var(--m-ease);

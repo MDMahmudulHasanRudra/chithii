@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import InboxMock from '../components/InboxMock.astro';
 import BrandMark from '../components/home/BrandMark.astro';
+import ChatStory from '../components/home/ChatStory.astro';
 import Icon from '../components/Icon.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
@@ -80,46 +81,58 @@ const faqSchema = {
   })),
 };
 
-// Shared class strings: a feature card whose panel runs off its bottom edge, the panel, and the UI on it.
-const featureCard = 'card flex flex-col overflow-hidden px-6 pt-6 sm:px-8 sm:pt-8';
-const cardTitle = 'text-[1.25rem] leading-snug font-medium';
-const cardBody = 'mt-2 text-ink/85 lg:min-h-[3.25rem]';
-const panel = 'mt-8 h-[300px] overflow-hidden rounded-t-[12px] bg-sunken/60 px-4 pt-6 sm:px-6';
+// Shared class strings. A feature card is a window onto threads-of-light artwork (scripts/threads-art.mjs): add
+// art-ai, art-commerce or art-reports. In a row, one picture runs on across all the cards (.art-row, home.css).
+const featureCard = 'feature art flex flex-col overflow-hidden rounded-[20px] px-6 pt-7 text-night-text sm:px-8 sm:pt-9';
+const cardTitle = 'text-[1.375rem] leading-snug font-medium text-night-text';
+const cardBody = 'mt-2 text-night-text/85 lg:min-h-[3.25rem]';
+const panel = 'mt-10 h-[290px] overflow-hidden text-ink';
 const fragBase = 'rounded-[12px] border border-line bg-card text-[13px] leading-[1.5] shadow-[var(--shadow-float)]';
 const frag = `max-w-[400px] ${fragBase}`;
-const panelTall = panel.replace('h-[300px]', 'h-[330px]');
+const panelTall = panel.replace('h-[290px]', 'h-[320px]');
 ---
 
-<Base jsonLd={[softwareSchema, faqSchema]}>
+<Base jsonLd={[softwareSchema, faqSchema]} nightHeader>
   <!-- Grand launch: countdown banner, then the popup (public/js/launch.js) -->
   <LaunchBanner />
 
-  <!-- Hero: the category's familiar shape (centred words, two actions, the facts), then the product at full width -->
-  <section class="bg-page pt-12 pb-20 sm:pt-16 lg:pb-28">
-    <div class="container-site">
-      <div class="mx-auto flex max-w-[62rem] flex-col items-center text-center">
-        <p class="eyebrow"><span lang="bn">চিঠি</span> · Built in Dhaka</p>
-        <h1 class="h1 mt-4">Shared inbox with AI replies in Bangla, Banglish and English</h1>
-        <p class="lead mt-6">
+  <!-- Hero: conversations as threads of light. Each channel's thread runs into the one inbox (public/js/threads.js
+       draws them on the canvas; without it the night ground, the words and the product stand on their own). -->
+  <section class="hero" data-threads data-night>
+    <canvas class="hero-threads" data-threads-canvas aria-hidden="true"></canvas>
+    <div class="container-site relative">
+      <div class="mx-auto flex max-w-[60rem] flex-col items-center pt-12 text-center sm:pt-16" data-threads-quiet>
+        <p class="eyebrow text-night-muted"><span lang="bn">চিঠি</span> · Built in Dhaka</p>
+        <h1 class="h1 mt-4 text-night-text">Shared inbox with AI replies in Bangla, Banglish and English</h1>
+        <p class="lead mt-6 text-night-text/85">
           Answer WhatsApp, Messenger, Instagram, Telegram and website chat together. Take bKash payments and book Steadfast, Pathao or RedX in the same chat.
         </p>
         <div class="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <a href={site.signupUrl} class="btn btn-primary btn-lg">
+          <a href={site.signupUrl} class="btn btn-light btn-lg">
             Start free
             <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </a>
-          <a href="/contact" class="btn btn-secondary btn-lg">Book a demo</a>
+          <a href="/contact" class="btn btn-ghost-dark btn-lg">Book a demo</a>
         </div>
-        <ul class="mt-6 flex flex-col gap-x-8 gap-y-2 text-left text-[0.9375rem] sm:flex-row sm:flex-wrap sm:justify-center">
-          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-brand" />Free plan, no card needed</li>
-          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-brand" />Paid plans from {fromPrice} a month</li>
-          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-brand" />{trialDays}-day free trial</li>
+        <ul class="mt-6 flex flex-col gap-x-8 gap-y-2 text-left text-[0.9375rem] text-night-text sm:flex-row sm:flex-wrap sm:justify-center">
+          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-glow" />Free plan, no card needed</li>
+          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-glow" />Paid plans from {fromPrice} a month</li>
+          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-glow" />{trialDays}-day free trial</li>
         </ul>
       </div>
 
-      <div class="mt-10 lg:mt-12">
+      <!-- Where the threads start: beside the words on wide screens, in a row above the inbox on smaller ones -->
+      <ul class="hero-nodes" aria-hidden="true">
+        {channels.map((c) => <li data-threads-node={c.id}><BrandMark logo={c.logo} class="size-12 rounded-[14px] xl:size-14 xl:rounded-[16px]" glyph="size-[56%]" iconSize={26} /></li>)}
+      </ul>
+
+      <div class="hero-window" data-threads-window>
         <InboxMock />
       </div>
+
+      <button type="button" class="hero-pause" data-threads-pause hidden aria-label="Pause the moving background">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path class="is-pause" d="M4 3h3v10H4zM9 3h3v10H9z"></path><path class="is-play" d="M5 3l8 5-8 5z"></path></svg>
+      </button>
     </div>
   </section>
 
@@ -150,6 +163,9 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
     </div>
   </section>
 
+  <!-- Scroll story: one chat from first message to delivery (public/js/chat-story.js) -->
+  <ChatStory />
+
   <!-- AI -->
   <section class="section bg-page">
     <div class="container-site">
@@ -158,8 +174,8 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
         <p class="lead mt-5">It replies in Bangla, English or Banglish from the answers and policies you add. Every reply carries a confidence score.</p>
       </div>
 
-      <div class="mt-14 grid gap-6 lg:grid-cols-12">
-        <article class:list={[featureCard, 'lg:col-span-6 xl:col-span-4']}>
+      <div class="art-row mt-14 grid gap-6 lg:grid-cols-12">
+        <article class:list={[featureCard, 'art-ai lg:col-span-6 xl:col-span-4']}>
           <h3 class={cardTitle}>Answers in the customer’s language</h3>
           <p class={cardBody}>From your knowledge base, in your team’s tone.</p>
           <div class={panel} aria-hidden="true">
@@ -177,7 +193,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
           </div>
         </article>
 
-        <article class:list={[featureCard, 'lg:col-span-6 xl:col-span-4']}>
+        <article class:list={[featureCard, 'art-ai lg:col-span-6 xl:col-span-4']}>
           <h3 class={cardTitle}>Hands over with the reason</h3>
           <p class={cardBody}>Below your threshold, a person takes over and sees why.</p>
           <div class={panel} aria-hidden="true">
@@ -201,7 +217,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
           </div>
         </article>
 
-        <article class:list={[featureCard, 'lg:col-span-12 xl:col-span-4']}>
+        <article class:list={[featureCard, 'art-ai lg:col-span-12 xl:col-span-4']}>
           <h3 class={cardTitle}>Uses the AI you choose</h3>
           <p class={cardBody}>Each workspace picks its provider and model, with its own encrypted key.</p>
           <div class={panel} aria-hidden="true">
@@ -243,7 +259,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
         <a href="/features#team" class="link-arrow mt-8">See team features <Icon name="arrow" size={16} /></a>
       </div>
 
-      <div class="rounded-[20px] bg-sunken/60 p-4 sm:p-8 lg:col-span-7" aria-hidden="true">
+      <div class="art art-reports rounded-[20px] p-4 sm:p-10 lg:col-span-7" aria-hidden="true">
         <div class={fragBase}>
           <div class="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-5">
             <Icon name="timer" size={16} />
@@ -287,8 +303,8 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
         <p class="lead mt-5">Create the order, take payment into your own merchant account and book the courier without leaving the conversation.</p>
       </div>
 
-      <div class="mt-14 grid gap-6 lg:grid-cols-12">
-        <article class:list={[featureCard, 'lg:col-span-6 xl:col-span-4']}>
+      <div class="art-row mt-14 grid gap-6 lg:grid-cols-12">
+        <article class:list={[featureCard, 'art-commerce lg:col-span-6 xl:col-span-4']}>
           <h3 class={cardTitle}>Creates the order</h3>
           <p class={cardBody}>Products, variants and stock from your catalogue, Shopify or WooCommerce.</p>
           <div class={panel} aria-hidden="true">
@@ -315,7 +331,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
           </div>
         </article>
 
-        <article class:list={[featureCard, 'lg:col-span-6 xl:col-span-4']}>
+        <article class:list={[featureCard, 'art-commerce lg:col-span-6 xl:col-span-4']}>
           <h3 class={cardTitle}>Takes payment in the chat</h3>
           <p class={cardBody}>A bKash or SSLCOMMERZ link that pays into your own account.</p>
           <div class={panel} aria-hidden="true">
@@ -339,7 +355,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
           </div>
         </article>
 
-        <article class:list={[featureCard, 'lg:col-span-12 xl:col-span-4']}>
+        <article class:list={[featureCard, 'art-commerce lg:col-span-12 xl:col-span-4']}>
           <h3 class={cardTitle}>Books the courier</h3>
           <p class={cardBody}>Steadfast, Pathao or RedX, booked and tracked from the order.</p>
           <div class={panel} aria-hidden="true">
@@ -394,8 +410,8 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
         <p class="lead mt-5">From a one-page executive view down to every customer wait. Pick a date range and export to CSV or Excel.</p>
       </div>
 
-      <div class="mt-14 grid gap-6 lg:grid-cols-12">
-        <article class:list={[featureCard, 'lg:col-span-6']}>
+      <div class="art-row mt-14 grid gap-6 lg:grid-cols-12">
+        <article class:list={[featureCard, 'art-reports lg:col-span-6']}>
           <h3 class={cardTitle}>Human Response SLA</h3>
           <p class={cardBody}>How fast a person, not a bot, answers, and how often within target.</p>
           <div class={panelTall} aria-hidden="true">
@@ -424,7 +440,7 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
           </div>
         </article>
 
-        <article class:list={[featureCard, 'lg:col-span-6']}>
+        <article class:list={[featureCard, 'art-reports lg:col-span-6']}>
           <h3 class={cardTitle}>Support Activity Heatmap</h3>
           <p class={cardBody}>When customers write to you, hour by hour across the week.</p>
           <div class={panelTall} aria-hidden="true">
@@ -469,17 +485,17 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
         {
           plans.map((p) => (
             <li>
-              <a href="/pricing" class:list={['card card-link flex h-full flex-col p-6 sm:p-8 xl:p-7', p.popular && 'border-brand']}>
+              <a href="/pricing" class:list={['card card-link flex h-full flex-col p-6 sm:p-8 xl:p-7', p.popular && 'card-night']}>
                 <span class="flex min-h-8 items-center justify-between gap-3">
                   <span class="text-[1.25rem] leading-snug font-medium">{p.name}</span>
-                  {p.popular && <span class="rounded-full bg-brand px-2.5 py-1 text-label font-medium text-night-text">Recommended</span>}
+                  {p.popular && <span class="rounded-full bg-glow px-2.5 py-1 text-label font-medium text-night">Recommended</span>}
                 </span>
                 <span class="mt-5 text-[2.25rem] leading-none font-medium tracking-[-0.035em] tabular-nums">{p.price ? money('bdt', p.price.bdt.monthly) : 'Custom'}</span>
-                <span class="mt-2 text-label text-muted">{!p.price ? 'By agreement' : isFree(p) ? 'Free, no time limit' : `${money('usd', p.price.usd.monthly)} a month, billed monthly`}</span>
-                <span class="mt-5 flex-1 text-[0.9375rem] leading-[1.55] text-ink/85">{p.tagline}</span>
+                <span class="mt-2 plan-quiet text-label text-muted">{!p.price ? 'By agreement' : isFree(p) ? 'Free, no time limit' : `${money('usd', p.price.usd.monthly)} a month, billed monthly`}</span>
+                <span class="mt-5 flex-1 text-[0.9375rem] leading-[1.55] opacity-85">{p.tagline}</span>
                 <span class="mt-6 flex flex-col gap-2 border-t border-line pt-5 text-[0.9375rem]">
                   {[p.limits.seats, p.limits.projects, p.limits.whatsapp].map((l) => (
-                    <span class="flex items-center gap-2"><Icon name={l.startsWith('No ') ? 'minus' : 'tick'} size={16} class={l.startsWith('No ') ? 'shrink-0 text-muted' : 'shrink-0 text-brand'} />{l}</span>
+                    <span class="flex items-center gap-2"><Icon name={l.startsWith('No ') ? 'minus' : 'tick'} size={16} class={l.startsWith('No ') ? 'plan-quiet shrink-0 text-muted' : 'plan-tick shrink-0 text-brand'} />{l}</span>
                   ))}
                 </span>
               </a>
@@ -534,4 +550,6 @@ const panelTall = panel.replace('h-[300px]', 'h-[330px]');
 
   <LaunchPopup />
   <script is:inline src="/js/launch.js" defer></script>
+  <script is:inline src="/js/threads.js" defer></script>
+  <script is:inline src="/js/chat-story.js" defer></script>
 </Base>

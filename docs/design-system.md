@@ -2,7 +2,7 @@
 
 চিঠি means "letter": **deep teal ink on clean, near-white paper with pale mint sections**, matching the teal letter-bubble logo. A calm, editorial, international SaaS look: the
 page stays 90 to 95% neutral, the product (shown as live HTML) brings the colour, and teal is the one
-accent. Tokens and shared classes live in `src/styles/global.css`; never add a second button, card,
+accent. On the homepage and the closing band the product stands in one world of its own, **threads of light** (below). Tokens and shared classes live in `src/styles/global.css`; never add a second button, card,
 radius, hairline or link style.
 
 ## Colour tokens (Tailwind names)
@@ -17,15 +17,30 @@ radius, hairline or link style.
 | `muted` | #45635b | labels, meta, a heading's quieter run-on only; never paragraphs |
 | `line`, `line-strong` | ink 14% / 30% | the one hairline / a stronger border (secondary button, hover) |
 | `brand`, `brand-hover`, `brand-soft`, `brand-line` | #0a7560, #085f4e | primary button, icon chips, selected rows |
-| `night`, `night-surface`, `night-deep`, `night-text`, `night-muted`, `night-line` | #0b3d33, #145247, #072b24 ... | dark bands: the closing CTA, the footer (night-deep), dark panels |
+| `night`, `night-surface`, `night-deep`, `night-text`, `night-muted`, `night-line` | #0b3d33, #145247, #072b24 ... | dark bands: the homepage hero and story, feature cards, the closing CTA, the footer (night-deep) |
+| `glow` | #8ff0d2 | light in the threads: ticks and small marks on night grounds only |
 | `ok`, `warn`, `alert` (+ `-soft`, `-ink`) | | status dots and badges only |
 | `wa`, `fb`, `ig`, `tg` | | real channel colours, only in product mocks beside real logos |
 
 The old colour names (`tide*`, `accent*`, `mist`, `subtle`, `marigold*`, `cobalt*`, `bg-brand-gradient`) were removed
 in December 2026 (`cobalt*` became `brand*` when the theme moved to teal): a class using them now draws nothing.
 
-Never: gradients (no `bg-brand-gradient`, no gradient text, no glow blobs), violet or lavender, pure white as
+Never: gradients outside the threads artwork (no `bg-brand-gradient`, no gradient text, no glow blobs), violet or lavender, pure white as
 a page ground, black, shadows at rest, glass or blur, coloured highlight bars behind words.
+
+## Threads of light
+
+Every conversation is a thread, and all of them run into one inbox. It is the site's one picture world; never add a second.
+
+- **Live, in the homepage hero only** (`public/js/threads.js`, WebGL2, no library): each channel's threads run from its
+  logo into the inbox window, with a bright bead for each message. Positions are read from the page. It has a pause
+  button, stops off screen, shows one still frame under `prefers-reduced-motion`, and without WebGL2 or JavaScript the
+  hero stands on plain `night-deep`. The words sit in a quiet zone where the threads are dimmed.
+- **Still, everywhere else** (`public/art/*.webp`, drawn by `scripts/threads-art.mjs`; run `npm run art` after a change):
+  `art art-ai`, `art-commerce`, `art-reports` behind feature cards (`.feature`, in an `.art-row` one picture runs across
+  the cards), `art-story` behind the scroll story, `art-close` behind the closing band on every page.
+- Text on artwork keeps 4.5:1 against the brightest thread behind it: darken the picture there, never the words.
+- A section on night carries `data-night`: on the homepage the header takes night colours while it is over one.
 
 ## Type
 
@@ -55,7 +70,7 @@ Sentence case everywhere. Nothing under 13px. Lines at most 62 characters (`meas
   alternate sides.
 - Cards rows: first card on the left line, last on the right, one height per row, every row full.
 - Homepage hero: centred words, then the product at full width (the familiar shape in this category). Other pages: left.
-- Homepage order: hero, channels, AI, team, commerce, reports, prices, solutions, FAQ. Prices stay on the homepage.
+- Homepage order: hero, channels, scroll story, AI, team, commerce, reports, prices, solutions, FAQ. Prices stay on the homepage.
 - Hero: one screen at most, h1 + one lead (15 to 30 words) + at most two buttons + the product picture.
   One hard fact on the first screen.
 
@@ -70,14 +85,20 @@ Sentence case everywhere. Nothing under 13px. Lines at most 62 characters (`meas
 - Text links: `link-arrow` (underline draws on hover, arrow moves 3px). Nav and footer words: `nav-word`.
 - Product windows: `app-frame` (16px radius, one hairline, soft shadow): the app as live HTML with real
   channel names and believable Bangladeshi conversations (Bangla and English).
-- FAQ: `<FAQ items>` shows every answer open. Closing band: `<CTA />` (night), then the footer.
+- FAQ: `<FAQ items>` shows every answer open. Closing band: `<CTA />` (threads artwork), then the footer.
 
 ## Motion
 
 Only the hover layer: buttons step 1px up and press, linked cards lift 2px, links draw an underline,
-arrows move 3px. 140ms in, 200ms out, ease `cubic-bezier(.2,.8,.2,1)`. Nothing moves on scroll: no
-reveal, fade-in, parallax, marquee or entrance. A small loop inside a product mock is allowed (2.5 to 4 s,
+arrows move 3px. 140ms in, 200ms out, ease `cubic-bezier(.2,.8,.2,1)`. Nothing moves on scroll, with
+two exceptions (below): no reveal, fade-in, parallax, marquee or entrance. A small loop inside a product mock is allowed (2.5 to 4 s,
 rests under `prefers-reduced-motion`), written in CSS in a page stylesheet, never inline.
+
+The first is the homepage hero: its threads flow, and the inbox window tilts up to straight over the first
+half screen of scroll. The second is the homepage scroll story (`src/components/home/ChatStory.astro`, `public/js/chat-story.js`): one
+pinned scene where five messages gather into the inbox, AI answers, and payment and delivery follow. The markup is
+the finished picture; the script only plays it. It stays a normal still section without JavaScript, under
+`prefers-reduced-motion` and in windows under 600px tall. Transforms and opacity only. Never add another.
 
 ## Copy (from the taste skill)
 
