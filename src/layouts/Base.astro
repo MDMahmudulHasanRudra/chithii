@@ -21,6 +21,9 @@ const fullTitle = metaTitle ?? (title ? `${title} | ${site.name}` : `${site.name
 const canonical = new URL(pagePath(Astro.url), site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
 
+// Structured data names people, so founders shown as initials are left out of it.
+const namedFounders = site.founders.filter((name) => name.length > 2);
+
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -32,7 +35,7 @@ const schema = [
     logo: new URL('/icon-512.png', site.url).href,
     email: site.email.contact,
     address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
-    founder: site.founders.map((name) => ({ '@type': 'Person', name })),
+    ...(namedFounders.length ? { founder: namedFounders.map((name) => ({ '@type': 'Person', name })) } : {}),
     contactPoint: [
       { '@type': 'ContactPoint', contactType: 'sales', email: site.email.contact },
       { '@type': 'ContactPoint', contactType: 'customer support', email: site.email.support },

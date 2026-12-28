@@ -13,7 +13,8 @@ const principles = [
   { i: 'shield', t: 'Honest about limits', b: 'AI can be wrong, so every automatic reply has a confidence check, rate limits and a kill switch.' },
 ];
 
-const personSchema = site.founders.map((name) => ({
+// Founders shown as initials get no Person data.
+const personSchema = site.founders.filter((name) => name.length > 2).map((name) => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name,
@@ -23,7 +24,7 @@ const personSchema = site.founders.map((name) => ({
 }));
 
 const initials = (n: string) =>
-  n
+  n.length <= 2 ? n : n
     .split(' ')
     .filter((w) => w.length > 2 || w === 'A')
     .slice(-2)

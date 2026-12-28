@@ -12,7 +12,7 @@ description everywhere (consistency is what search engines and AI assistants che
 **Sign-up:** https://signup.chithii.com
 **Email:** contact@chithii.com (support: support@chithii.com)
 **Location:** Dhaka, Bangladesh
-**Founders:** MD Mahmudul Hasan Rudra, Sifat A Rabbi
+**Founders:** R and S (names are not public yet; leave the field empty where a listing allows it)
 **Category:** Customer support software · Omnichannel inbox · Live chat · Conversational commerce · WhatsApp Business API
 **Logo:** `public/brand/chithii-logo.png` (wide), `public/icon-512.png` (square)
 **Social image:** `public/og-image.png` (1200×630)

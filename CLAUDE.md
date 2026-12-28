@@ -3,7 +3,7 @@
 Public website for **Chithii** (চিঠি), an omnichannel customer-conversation platform (WhatsApp, Messenger,
 Instagram, Telegram, website chat, AI, SLAs, reports, commerce) built in Dhaka, Bangladesh. Rebranded from
 Get Assist / getassist.pro in November 2026 (see `MIGRATION.md`). Founders: MD Mahmudul Hasan Rudra and
-Sifat A Rabbi. The product app itself is a separate Next.js codebase (not in this repo); this repo is only
+Sifat A Rabbi (the site shows only "R" and "S" until they ask for full names: `founders` in `src/config/site.ts`). The product app itself is a separate Next.js codebase (not in this repo); this repo is only
 the marketing site and its Cloudflare Worker.
 
 Open the folder in VS Code through `chithii.code-workspace`.
