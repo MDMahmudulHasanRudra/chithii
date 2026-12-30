@@ -26,7 +26,7 @@ export const site = {
   founders: ['R', 'S'],
   location: 'Dhaka, Bangladesh',
   // Legal pages: effective date of the original policies and date of this revision.
-  legal: { effective: '27 October 2026', updated: '20 December 2026' },
+  legal: { effective: '27 October 2026', updated: '30 December 2026' },
 } as const;
 
 export const nav = [
