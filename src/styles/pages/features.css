@@ -66,7 +66,21 @@
   }
 }
 
-/* ---- Wide feature cards on artwork: darkened on the left, where the words are. ---- */
-.wide-lit { position: relative; isolation: isolate; overflow: hidden; border-color: var(--color-night); background-color: var(--color-night-deep); background-position: 100% 60%; }
-.wide-lit::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(7 43 36 / 0.72), rgb(7 43 36 / 0) 45%), linear-gradient(90deg, rgb(7 43 36 / 0.9) 45%, rgb(7 43 36 / 0.4)); }
-@media (max-width: 1279px) { .wide-lit::before { background: rgb(7 43 36 / 0.8); } }
+/* ---- Wide feature cards: a forest card among the white ones (the .on-night class flips the
+        tokens to cream text). ---- */
+.wide-lit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgba(246, 242, 232, 0.14);
+  background:
+    radial-gradient(120% 130% at 90% 4%, rgba(127, 224, 188, 0.16) 0%, rgba(12, 47, 40, 0) 55%),
+    linear-gradient(155deg, #07231b 0%, #0c2f28 100%);
+  color: var(--color-night-text);
+  box-shadow: var(--v5-shadow-card);
+}
+.wide-lit .chip-icon {
+  background: rgba(246, 242, 232, 0.08);
+  color: #7fe0bc;
+}
+.wide-lit h3 { color: #f3f0e6; }

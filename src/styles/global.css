@@ -1,57 +1,65 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/manrope';
-@import '@fontsource-variable/noto-sans-bengali';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/hind-siliguri/400.css';
+@import '@fontsource/hind-siliguri/500.css';
+@import '@fontsource/hind-siliguri/600.css';
+@import '@fontsource/hind-siliguri/700.css';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+@import '@fontsource-variable/newsreader/wght.css';
 @import '@fontsource-variable/jetbrains-mono';
 
-/* Chithii design system (December 2026 redesign). Read docs/design-system.md before changing it.
-   চিঠি means "letter": deep teal ink on clean, near-white paper, matching the teal letter-bubble logo. The page stays
-   90 to 95% neutral (white and pale mint); teal is the one accent: text, the primary button, links, focus and the
-   dark bands. Never violet or lavender in the design itself. */
+/* Chithii design system (v5 light editorial). চিঠি means "letter": warm paper, deep forest ink, emerald
+   actions, Instrument Serif headlines and Newsreader text. The whole site shares these tokens; the
+   homepage's v5 classes and the inner-page components build on them. */
 @theme {
-  --font-sans: 'Manrope Variable', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Manrope Variable', 'Noto Sans Bengali Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-bangla: 'Noto Sans Bengali Variable', 'Manrope Variable', sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Newsreader Variable', 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-serif-display: 'Instrument Serif', 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-bangla: 'Hind Siliguri', 'Plus Jakarta Sans Variable', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* Grounds */
-  --color-page: #f8faf8; /* main ground: near-white */
-  --color-sand: #e9f2ee; /* alternate ground: pale mint */
-  --color-card: #ffffff; /* cards and frames, pure white, so they lift off the page */
-  --color-sunken: #dce8e3; /* panels inside cards, inputs, code */
-  --color-white: #ffffff; /* the card colour */
+  --color-page: #f7f4ee; /* warm paper */
+  --color-sand: #f2efe7; /* alternate ground: soft paper */
+  --color-card: #ffffff; /* cards lift off the paper */
+  --color-sunken: #ece8de; /* panels inside cards, inputs, code */
+  --color-white: #ffffff;
 
   /* Ink and lines */
-  --color-ink: #0c2f28; /* every heading and running text: deep teal ink, 13:1 on sand */
-  --color-muted: #45635b; /* labels, meta, a heading's quieter run-on: 5.8:1 on sand, 6.3:1 on page */
-  --color-line: color-mix(in oklab, #0c2f28 14%, transparent); /* the one hairline */
-  --color-line-strong: color-mix(in oklab, #0c2f28 30%, transparent);
+  --color-ink: #11231c; /* headings and running text */
+  --color-ink-soft: #33453e; /* leads and long-form copy */
+  --color-muted: #5c6b64; /* labels, meta, quieter text */
+  --color-faint: #7f8d86; /* captions and footnotes */
+  --color-line: rgba(17, 35, 28, 0.10); /* the one hairline */
+  --color-line-strong: rgba(17, 35, 28, 0.17);
 
   /* The one accent: action and its states */
-  --color-brand: #0a7560; /* a step deeper than the logo's #0d7c66, so night-text on it reads at 5:1 */
-  --color-brand-hover: #085f4e;
-  --color-brand-soft: color-mix(in oklab, #0d7c66 9%, #ffffff); /* icon chips, selected rows */
-  --color-brand-line: color-mix(in oklab, #0d7c66 28%, transparent);
+  --color-brand: #0b6b4f; /* emerald */
+  --color-brand-hover: #08563f;
+  --color-brand-soft: #e8f3ed; /* mint chips */
+  --color-brand-line: rgba(11, 107, 79, 0.16);
 
-  /* Inverse (dark) bands: the closing band, the footer, product windows' sidebars */
-  --color-night: #0b3d33;
-  --color-night-surface: #145247;
-  --color-night-deep: #072b24;
-  --color-night-text: #eaf4f0;
-  --color-night-muted: #a9c7bd;
-  --color-night-line: color-mix(in oklab, #eaf4f0 20%, transparent);
+  /* Inverse (deep forest) bands */
+  --color-night: #07231b;
+  --color-night-surface: #0c2f28;
+  --color-night-deep: #051a14;
+  --color-night-text: #f3f0e6;
+  --color-night-muted: #a8bdb4;
+  --color-night-line: rgba(243, 240, 230, 0.16);
 
-  /* The light in the threads: ticks and small marks on night grounds only */
-  --color-glow: #8ff0d2;
+  /* The light in the forest: ticks and small marks */
+  --color-glow: #7fe0bc;
 
   /* Status, used small (a dot, a badge) */
   --color-ok: #15803d;
   --color-ok-soft: #dcefdc;
   --color-ok-ink: #14532d;
-  --color-warn: #b45309;
-  --color-warn-soft: #f3dfbf;
+  --color-warn: #995010;
+  --color-warn-soft: #fbf0dd;
   --color-warn-ink: #7c3a06;
-  --color-alert: #b91c1c;
-  --color-alert-soft: #f5d9d3;
+  --color-alert: #b42318;
+  --color-alert-soft: #fbe9e7;
 
   /* Real channel colours (only inside product mocks and next to real logos) */
   --color-wa: #25d366;
@@ -59,34 +67,63 @@
   --color-ig: #e1306c;
   --color-tg: #229ed9;
 
-  /* Type scale (desktop / phone via clamp): h1 72/38, h2 48/30, h3 28/24, lead 20/18 */
-  --text-h1: clamp(2.375rem, 1.5rem + 3.2vw, 4.5rem);
-  --text-h1--line-height: 1.04;
-  --text-h2: clamp(1.875rem, 1.35rem + 1.9vw, 3rem);
-  --text-h2--line-height: 1.08;
-  --text-h3: clamp(1.5rem, 1.35rem + 0.5vw, 1.75rem);
-  --text-h3--line-height: 1.2;
-  --text-lead: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
-  --text-lead--line-height: 1.55;
+  /* Type scale: Instrument Serif display, Newsreader headings, sans body */
+  --text-h1: clamp(2.75rem, 1.8rem + 3.9vw, 5rem);
+  --text-h1--line-height: 0.98;
+  --text-h2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-h2--line-height: 1.06;
+  --text-h3: clamp(1.5rem, 1.3rem + 0.75vw, 1.95rem);
+  --text-h3--line-height: 1.16;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  --text-lead--line-height: 1.62;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.3;
 
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-btn: 10px;
+  --radius-lg: 18px;
+  --radius-btn: 999px;
 
-  --shadow-card: none;
-  --shadow-float: 0 12px 24px -12px rgb(11 61 51 / 0.16);
+  --shadow-card: 0 18px 40px -30px rgba(7, 35, 27, 0.28);
+  --shadow-float: 0 34px 70px -44px rgba(7, 35, 27, 0.34), 0 8px 22px -16px rgba(7, 35, 27, 0.12);
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 :root {
-  --nav: 72px;
-  --gut: 80px;
-  --padt: 120px;
-  --padb: 96px;
+  /* v5 palette & type (shared with home.css) */
+  --v5-paper: #f7f4ee;
+  --v5-paper-soft: #f2efe7;
+  --v5-paper-deep: #ece8de;
+  --v5-card: #ffffff;
+  --v5-ink: #11231c;
+  --v5-ink-soft: #33453e;
+  --v5-muted: #5c6b64;
+  --v5-faint: #7f8d86;
+  --v5-line: rgba(17, 35, 28, 0.10);
+  --v5-line-strong: rgba(17, 35, 28, 0.17);
+  --v5-forest: #07231b;
+  --v5-forest-2: #0c2f28;
+  --v5-emerald: #0b6b4f;
+  --v5-emerald-dark: #08563f;
+  --v5-mint: #e8f3ed;
+  --v5-mint-soft: #f1f7f3;
+  --v5-mint-line: rgba(11, 107, 79, 0.16);
+  --v5-amber: #995010;
+  --v5-amber-bg: #fbf0dd;
+  --v5-red: #b42318;
+  --v5-shadow-card: 0 34px 70px -44px rgba(7, 35, 27, 0.34), 0 8px 22px -16px rgba(7, 35, 27, 0.12);
+  --v5-shadow-soft: 0 18px 40px -30px rgba(7, 35, 27, 0.28);
+  --v5-serif-display: 'Instrument Serif', 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --v5-serif: 'Newsreader Variable', 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --v5-sans: 'Plus Jakarta Sans Variable', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+  --v5-bn: 'Hind Siliguri', 'Plus Jakarta Sans Variable', sans-serif;
+  --v5-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --nav: 68px;
+  --gut: clamp(20px, 4vw, 56px);
+  --padt: clamp(64px, 7.5vw, 108px);
+  --padb: clamp(56px, 6.5vw, 96px);
   --m-in: 140ms;
   --m-out: 200ms;
   --m-press: 90ms;
@@ -94,10 +131,10 @@
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 @media (max-width: 1023px) {
-  :root { --gut: 48px; --padt: 96px; --padb: 80px; }
+  :root { --padt: 80px; --padb: 72px; }
 }
 @media (max-width: 639px) {
-  :root { --nav: 64px; --gut: 24px; --padt: 72px; --padb: 64px; }
+  :root { --nav: 60px; --gut: 20px; --padt: 60px; --padb: 52px; }
 }
 
 @layer base {
@@ -112,32 +149,39 @@
   body {
     @apply bg-page font-sans text-ink antialiased;
     font-size: 1rem;
-    line-height: 1.625;
+    line-height: 1.65;
   }
-  h1, h2, h3, h4 {
+  h1 {
     @apply text-ink;
-    font-family: var(--font-display);
-    font-weight: 500;
+    font-family: var(--v5-serif-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1;
     text-wrap: balance;
-    letter-spacing: -0.03em;
   }
-  h1 { letter-spacing: -0.045em; }
-  h3, h4 { letter-spacing: -0.015em; }
+  h2, h3, h4 {
+    @apply text-ink;
+    font-family: var(--v5-serif);
+    font-weight: 450;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+  h3, h4 { letter-spacing: -0.01em; }
   p { text-wrap: pretty; }
   strong, b { font-weight: 600; }
-  a { @apply text-ink underline decoration-line-strong decoration-1 underline-offset-[3px]; transition: text-decoration-color var(--m-out) var(--m-ease); }
+  a { @apply text-ink underline decoration-line-strong decoration-1 underline-offset-[3px]; transition: color var(--m-out) var(--m-ease), text-decoration-color var(--m-out) var(--m-ease); }
   a:hover { @apply decoration-ink; }
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
-  ::selection { background: color-mix(in oklab, #0c2f28 18%, transparent); }
+  ::selection { background: rgba(11, 107, 79, 0.16); }
   :lang(bn), .font-bangla { font-family: var(--font-bangla); letter-spacing: 0; }
 }
 
 @layer components {
-  /* The one content width: 1280px, side gutter 80 / 48 / 24. Every section, the header and the footer. */
+  /* The one content width: 1280px, side gutter clamped 20 to 56px. Every section, the header and the footer. */
   .container-site,
   .wrap {
     width: min(100% - 2 * var(--gut), 1280px);
@@ -148,58 +192,97 @@
   .section {
     padding-block: var(--padt) var(--padb);
   }
-  .section-sand { @apply bg-sand; }
+  .section-sand {
+    background: var(--v5-paper-soft);
+    border-block: 1px solid var(--color-line);
+  }
 
   /* Type helpers */
-  .h1 { font-size: var(--text-h1); line-height: 1.04; letter-spacing: -0.045em; font-weight: 500; text-wrap: balance; }
-  .h2 { font-size: var(--text-h2); line-height: 1.08; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
-  .h3 { font-size: var(--text-h3); line-height: 1.2; letter-spacing: -0.015em; font-weight: 500; }
-  .lead { font-size: var(--text-lead); line-height: 1.55; color: var(--color-ink); max-width: 62ch; }
+  .h1 {
+    font-family: var(--v5-serif-display);
+    font-size: var(--text-h1);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  .h2 {
+    font-family: var(--v5-serif);
+    font-size: var(--text-h2);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    font-weight: 450;
+    text-wrap: balance;
+  }
+  .h3 {
+    font-family: var(--v5-serif);
+    font-size: var(--text-h3);
+    line-height: 1.16;
+    letter-spacing: -0.012em;
+    font-weight: 450;
+  }
+  .lead { font-size: var(--text-lead); line-height: 1.62; color: var(--color-ink-soft); max-width: 62ch; }
   .measure { max-width: 62ch; }
-  /* A small label above a heading: sentence case, never tracked capitals. */
+  /* A small label above a heading: tracked capitals in emerald. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-label font-medium text-muted;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--color-brand);
   }
   .muted-run { color: var(--color-muted); }
 
-  /* Buttons: one pair. 44px (48 large), 10px radius, label 16/500. Hover steps 1px up, press sinks. */
+  /* Buttons: one pair of pills, 44px (52 large), label 15/650. Hover steps 1px up, press sinks. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 font-medium no-underline select-none;
+    @apply inline-flex items-center justify-center gap-2 font-semibold no-underline select-none;
     min-height: 44px;
     padding: 0 22px;
     border-radius: var(--radius-btn);
-    font-size: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 650;
     line-height: 1;
+    letter-spacing: -0.005em;
     border: 1px solid transparent;
     transition:
       background-color var(--m-out) var(--m-ease),
       border-color var(--m-out) var(--m-ease),
       color var(--m-out) var(--m-ease),
-      transform var(--m-out) var(--m-ease);
+      transform var(--m-out) var(--m-ease),
+      box-shadow var(--m-out) var(--m-ease);
   }
-  .btn-lg { min-height: 52px; padding: 0 28px; font-size: 1.0625rem; }
+  .btn-lg { min-height: 52px; padding: 0 28px; font-size: 0.96875rem; }
   @media (hover: hover) and (pointer: fine) {
     .btn:hover { transform: translateY(-1px); transition-duration: var(--m-in); }
   }
   .btn:active { transform: translateY(1px) scale(0.985); transition-duration: var(--m-press); }
-  .btn-primary { background: var(--color-brand); color: var(--color-night-text); }
-  .btn-primary:hover { background: var(--color-brand-hover); color: var(--color-night-text); }
+  .btn-primary {
+    background: var(--color-night);
+    color: #f4f1e8;
+    box-shadow: 0 10px 24px -16px rgba(7, 35, 27, 0.7);
+  }
+  .btn-primary:hover { background: #0d3329; color: #f4f1e8; }
   .btn-secondary { background: transparent; color: var(--color-ink); border-color: var(--color-line-strong); }
-  .btn-secondary:hover { color: var(--color-ink); border-color: var(--color-ink); background: color-mix(in oklab, #0c2f28 4%, transparent); }
-  /* The same pair on a dark (night) band. */
-  .btn-light { background: var(--color-night-text); color: var(--color-night); }
-  .btn-light:hover { background: #f8faf8; color: var(--color-night); }
-  .btn-ghost-dark { background: transparent; color: var(--color-night-text); border-color: color-mix(in oklab, #eaf4f0 40%, transparent); }
-  .btn-ghost-dark:hover { color: var(--color-night-text); border-color: var(--color-night-text); background: color-mix(in oklab, #eaf4f0 8%, transparent); }
+  .btn-secondary:hover { color: var(--color-ink); border-color: var(--v5-mint-line); background: var(--v5-mint-soft); }
+  /* The same pair on a dark (forest) band. */
+  .btn-light { background: #f6f2e8; color: var(--color-night); }
+  .btn-light:hover { background: #fffdf7; color: var(--color-night); }
+  .btn-ghost-dark { background: rgba(255, 255, 255, 0.02); color: #f6f2e8; border-color: rgba(246, 242, 232, 0.34); }
+  .btn-ghost-dark:hover { color: #f6f2e8; border-color: rgba(246, 242, 232, 0.65); background: rgba(255, 255, 255, 0.06); }
   .btn svg.m-arrow { transition: transform var(--m-out) var(--m-ease); }
   .btn:hover svg.m-arrow { transform: translateX(3px); }
 
-  /* Cards: barely there. One step lighter than the page, one hairline, 20px radius, no shadow at rest. */
+  /* Cards: white on paper, one hairline, 18px radius, soft shadow. */
   .card {
-    @apply rounded-[20px] border border-line bg-card;
+    @apply rounded-[18px] border border-line bg-card;
+    box-shadow: 0 18px 44px -38px rgba(7, 35, 27, 0.25);
   }
-  .card-dark { @apply rounded-[20px] border border-night-line bg-night-surface text-night-text; }
-  /* A card that is a link: lifts 2px, its border darkens a step, a soft shadow on hover only. */
+  .card-dark { @apply rounded-[18px] border border-night-line bg-night-surface text-night-text; }
+  /* A card that is a link: lifts 2px, border takes the mint line, soft shadow on hover. */
   .card-link {
     @apply text-ink no-underline;
     transition:
@@ -207,26 +290,26 @@
       box-shadow 180ms var(--m-ease),
       border-color var(--m-out) var(--m-ease);
   }
-  .card-link:hover { @apply text-ink; border-color: var(--color-line-strong); transform: translateY(-2px); box-shadow: var(--shadow-float); }
+  .card-link:hover { @apply text-ink; border-color: var(--color-brand-line); transform: translateY(-2px); box-shadow: var(--shadow-float); }
   .card-link:active { transform: translateY(0); }
   .card-link .arrow-move { transition: transform var(--m-out) var(--m-ease); }
   .card-link:hover .arrow-move { transform: translateX(3px); }
 
-  /* An icon chip inside a card. */
-  .chip-icon { @apply flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-soft text-ink; }
+  /* An icon chip: mint ground, emerald mark. */
+  .chip-icon { @apply flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-soft text-brand; }
 
   /* Text link with an arrow (for "See all integrations" etc.). */
   .link-pill,
   .link-arrow {
-    @apply inline-flex items-center gap-1.5 font-medium text-ink no-underline;
+    @apply inline-flex items-center gap-1.5 font-semibold text-brand no-underline;
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size var(--m-out) var(--m-ease);
+    transition: background-size var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease);
   }
   .link-pill:hover,
-  .link-arrow:hover { background-size: 100% 1px; }
+  .link-arrow:hover { background-size: 100% 1px; color: var(--v5-emerald-dark); }
   .link-pill svg,
   .link-arrow svg { transition: transform var(--m-out) var(--m-ease); }
   .link-pill:hover svg,
@@ -251,120 +334,158 @@
   .nav-word:hover::after { transform: scaleX(1); transform-origin: left; }
   .nav-word[aria-current='page']::after { height: 2px; transform: scaleX(1); }
 
-  /* A product window (the app shown as live HTML): one radius, one hairline, light top bar. */
+  /* A product window (the app shown as live HTML): one radius, one hairline, white. */
   .app-frame {
-    @apply overflow-hidden rounded-[16px] border border-line-strong bg-card;
-    box-shadow: 0 30px 60px -30px rgb(11 61 51 / 0.28);
+    @apply overflow-hidden rounded-[16px] border border-line bg-card;
+    box-shadow: 0 30px 60px -30px rgba(7, 35, 27, 0.28);
   }
 
-  /* Threads of light: the dark artwork grounds (public/art, drawn by scripts/threads-art.mjs). One picture a section. */
-  .art { background: var(--color-night-deep) center / cover no-repeat; }
-  .art-ai { background-image: url('/art/threads-ai.webp'); }
-  .art-commerce { background-image: url('/art/threads-commerce.webp'); }
-  .art-reports { background-image: url('/art/threads-reports.webp'); }
-  .art-story { background-image: url('/art/threads-story.webp'); }
-  /* The words stand on the left, so the picture is darkened there. */
-  .art-close { background-image: linear-gradient(90deg, rgb(7 43 36 / 0.85) 40%, rgb(7 43 36 / 0) 68%), url('/art/threads-close.webp'); background-position: 0 0, 100% 100%; }
-  @media (max-width: 1279px) {
-    /* Narrow: the words need the whole width, so the light keeps to the foot of the band. */
-    .art-close { background-image: linear-gradient(rgb(7 43 36 / 0.78) 55%, rgb(7 43 36 / 0.2)), url('/art/threads-close.webp'); background-position: 0 0, 78% 100%; }
+  /* Dark forest ground (the চিঠি panel on /about): no pictures, just the gradient. */
+  .art {
+    background:
+      radial-gradient(120% 130% at 88% 8%, rgba(127, 224, 188, 0.16) 0%, rgba(12, 47, 40, 0) 55%),
+      linear-gradient(150deg, #07231b 0%, #0c2f28 58%, #0b3a30 100%);
+  }
+  .art-close { background: inherit; }
+
+  /* Page heads: warm paper with a mint glow, ink text. */
+  .page-head {
+    background:
+      radial-gradient(900px 460px at 88% -8%, rgba(11, 107, 79, 0.12) 0%, rgba(11, 107, 79, 0) 62%),
+      linear-gradient(180deg, #f5f1e9 0%, var(--v5-paper) 100%);
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-line);
+  }
+  /* If a page still carries on-night, the hero stays light. */
+  .page-head.on-night {
+    --color-ink: #11231c;
+    --color-muted: #5c6b64;
+    --color-line: rgba(17, 35, 28, 0.10);
+    --color-line-strong: rgba(17, 35, 28, 0.17);
+    --color-card: #ffffff;
+    --color-brand-soft: #e8f3ed;
+    color: var(--color-ink);
   }
 
-  .art-inbox { background-image: url('/art/threads-inbox.webp'); }
-
-  /* Page heads: night, the picture on the right, darkened under the words on the left. */
-  .page-head { background: var(--color-night-deep) 100% 100% / cover no-repeat; --head-art: url('/art/threads-head-page.webp'); background-image: linear-gradient(90deg, rgb(7 43 36 / 0.9) 42%, rgb(7 43 36 / 0) 72%), var(--head-art); }
-  /* Words along the foot too (the facts on /about). */
-  @media (min-width: 1280px) {
-    .page-head.is-wide { background-image: linear-gradient(0deg, rgb(7 43 36 / 0.92) 26%, rgb(7 43 36 / 0) 52%), linear-gradient(90deg, rgb(7 43 36 / 0.9) 42%, rgb(7 43 36 / 0) 72%), var(--head-art); }
-  }
-  .page-head.is-pricing { --head-art: url('/art/threads-head-pricing.webp'); }
-  .page-head.is-whatsapp { --head-art: url('/art/threads-head-whatsapp.webp'); }
-  .page-head.is-messenger { --head-art: url('/art/threads-head-messenger.webp'); }
-  .page-head.is-instagram { --head-art: url('/art/threads-head-instagram.webp'); }
-  @media (max-width: 1279px) {
-    .page-head { background-image: linear-gradient(rgb(7 43 36 / 0.8), rgb(7 43 36 / 0.8)), var(--head-art); }
-  }
-
-  /* Covers on list cards, and the channel cards on /integrations (each in its channel's light). */
-  .cover { background-position: 100% 70%; }
-  .cover-whatsapp { background-image: url('/art/threads-head-whatsapp.webp'); }
-  .channel-card.page-head { border-color: var(--color-night); background-image: linear-gradient(rgb(7 43 36 / 0.62), rgb(7 43 36 / 0.82)), var(--head-art); }
-  .channel-card.page-head,
-  .channel-card.page-head:hover { color: var(--color-ink); }
-
-  /* A dark ground: the same tokens in their night values, so ordinary markup reads on it. Cards and product
+  /* A dark ground: the same tokens in their forest values, so ordinary markup reads on it. Cards and product
      windows inside go back to day (as does anything marked on-day). */
   .on-night {
-    --color-ink: #eaf4f0;
-    --color-muted: #a9c7bd;
-    --color-line: rgb(234 244 240 / 0.2);
-    --color-line-strong: rgb(234 244 240 / 0.4);
-    --color-card: #145247;
-    --color-brand-soft: rgb(234 244 240 / 0.1);
+    --color-ink: #f3f0e6;
+    --color-muted: #a8bdb4;
+    --color-line: rgba(243, 240, 230, 0.14);
+    --color-line-strong: rgba(243, 240, 230, 0.26);
+    --color-card: #0c2f28;
+    --color-brand-soft: rgba(243, 240, 230, 0.08);
     color: var(--color-ink);
   }
   .on-night :is(.card, .app-frame, .on-day):not(.on-night) {
-    --color-ink: #0c2f28;
-    --color-muted: #45635b;
-    --color-line: rgb(12 47 40 / 0.14);
-    --color-line-strong: rgb(12 47 40 / 0.3);
+    --color-ink: #11231c;
+    --color-muted: #5c6b64;
+    --color-line: rgba(17, 35, 28, 0.10);
+    --color-line-strong: rgba(17, 35, 28, 0.17);
     --color-card: #ffffff;
-    --color-brand-soft: color-mix(in oklab, #0d7c66 9%, #ffffff);
+    --color-brand-soft: #e8f3ed;
     color: var(--color-ink);
   }
-  .on-night .btn-primary { background: #eaf4f0; color: #0b3d33; }
-  .on-night .btn-primary:hover { background: #f8faf8; color: #0b3d33; }
-  .on-night .btn-secondary:hover { background: rgb(234 244 240 / 0.08); }
+  .on-night .btn-primary { background: #f6f2e8; color: var(--color-night); box-shadow: none; }
+  .on-night .btn-primary:hover { background: #fffdf7; color: var(--color-night); }
+  .on-night .btn-secondary:hover { background: rgba(246, 242, 232, 0.06); }
   /* Buttons in a white card on a dark ground are day buttons again. */
-  .on-night :is(.card, .on-day):not(.on-night) .btn-primary { background: var(--color-brand); color: var(--color-night-text); }
-  .on-night :is(.card, .on-day):not(.on-night) .btn-primary:hover { background: var(--color-brand-hover); color: var(--color-night-text); }
-  .on-night :is(.card, .on-day):not(.on-night) .btn-secondary:hover { background: color-mix(in oklab, #0c2f28 4%, transparent); }
+  .on-night :is(.card, .on-day):not(.on-night) .btn-primary { background: var(--color-night); color: #f4f1e8; box-shadow: 0 10px 24px -16px rgba(7, 35, 27, 0.7); }
+  .on-night :is(.card, .on-day):not(.on-night) .btn-primary:hover { background: #0d3329; color: #f4f1e8; }
+  .on-night :is(.card, .on-day):not(.on-night) .btn-secondary:hover { background: var(--v5-mint-soft); }
 
   .lead-muted { color: var(--color-muted); }
 
-  /* Old gradient classes: no gradients in the redesign. Kept only until every page has moved. */
+  /* On-page index (legal pages, integration docs, guides). */
+  @media (min-width: 1024px) { .toc { max-height: calc(100vh - var(--nav) - 4rem); overflow-y: auto; } }
+  .toc a {
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color 180ms var(--m-ease);
+  }
+  .toc a:hover { color: var(--color-brand); }
 
   /* Long-form legal and trust pages */
-  /* A long index scrolls by itself while it follows the reader. */
-  @media (min-width: 1024px) { .toc { max-height: calc(100vh - var(--nav) - 4rem); overflow-y: auto; } }
   .prose-legal {
-    @apply max-w-[44rem] text-[1.0625rem] leading-[1.75] text-ink;
+    @apply max-w-[44rem] text-[1.0625rem] leading-[1.75] text-ink-soft;
   }
   .prose-legal h2 {
-    @apply mt-14 mb-3 scroll-mt-28 text-[1.5rem] leading-snug font-medium;
+    @apply mt-14 mb-3 scroll-mt-28;
+    font-family: var(--v5-serif);
+    font-size: clamp(1.65rem, 1.45rem + 0.8vw, 2.05rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-weight: 450;
+    color: var(--color-ink);
   }
   .prose-legal > h2:first-child { @apply mt-0; }
-  .prose-legal h3 { @apply mt-8 mb-2 text-lg font-medium; }
+  .prose-legal h3 {
+    @apply mt-8 mb-2;
+    font-family: var(--v5-serif);
+    font-size: 1.3rem;
+    line-height: 1.25;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
   .prose-legal p { @apply my-4; }
+  .prose-legal strong { color: var(--color-ink); }
+  .prose-legal a {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(11, 107, 79, 0.4);
+    transition: color var(--m-out) var(--m-ease), text-decoration-color var(--m-out) var(--m-ease);
+  }
+  .prose-legal a:hover { color: var(--v5-emerald-dark); text-decoration-color: currentColor; }
   .prose-legal ul, .prose-legal ol { @apply my-4 space-y-2 pl-6; }
   .prose-legal ul { @apply list-disc marker:text-muted; }
   .prose-legal ol { @apply list-decimal marker:text-muted; }
-  .prose-legal table { @apply my-6 w-full border-collapse text-left text-[0.97rem]; }
-  .prose-legal th { @apply border-b border-line-strong px-3 py-2.5 font-medium; }
+  .prose-legal li::marker { color: var(--color-brand); }
+  .prose-legal table {
+    @apply my-6 w-full border-collapse text-left;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+  }
+  .prose-legal th {
+    @apply border-b border-line-strong px-3 py-2.5 align-top;
+    font-family: var(--v5-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    background: var(--v5-paper-soft);
+  }
   .prose-legal td { @apply border-b border-line px-3 py-3 align-top; }
+  .prose-legal tr:last-child td { border-bottom: 0; }
   .prose-legal code { @apply rounded bg-sunken px-1.5 py-0.5 font-mono text-[0.86em] text-ink [overflow-wrap:anywhere]; }
-  .prose-legal .note { @apply my-6 rounded-[12px] border border-line bg-sand px-5 py-4 text-[1rem]; }
+  .prose-legal .note {
+    @apply my-6 rounded-[14px] px-5 py-4 text-[1rem];
+    border: 1px solid var(--color-brand-line);
+    background: var(--color-brand-soft);
+    color: var(--color-ink);
+    line-height: 1.65;
+  }
+  .prose-legal .note a { color: var(--color-brand); }
 }
 
 /* ---- The recommended plan (homepage and /pricing) ---- */
 .card.card-night,
-.card.card-night:hover { border-color: var(--color-night); background: var(--color-night) url('/art/threads-close.webp') 60% 100% / auto 130%; color: var(--color-night-text); }
+.card.card-night:hover {
+  border-color: rgba(246, 242, 232, 0.14);
+  background:
+    radial-gradient(120% 120% at 90% 0%, #145244 0%, rgba(12, 47, 40, 0) 55%),
+    linear-gradient(160deg, #07231b 0%, #0c2f28 100%);
+  color: var(--color-night-text);
+}
 .card-night { position: relative; isolation: isolate; overflow: hidden; }
-.card-night::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(7 43 36 / 0.74); }
-.card-night .plan-quiet { color: var(--color-night-muted); }
+.card-night .plan-quiet { color: rgba(243, 240, 230, 0.62); }
 .card-night .plan-tick { color: var(--color-glow); }
-.card-night .border-line { border-color: var(--color-night-line); }
-
-/* ---- The header over a night section (public/js/header-night.js; unlayered, so it wins over the utilities in Header.astro) ---- */
-.site-header { transition: background-color var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease); }
-.site-header.is-night { border-color: var(--color-night-line); background: var(--color-night-deep); }
-.is-night .nav-word,
-.is-night summary.btn-secondary { color: var(--color-night-text); }
-.is-night summary.btn-secondary { border-color: color-mix(in oklab, #eaf4f0 40%, transparent); }
-.is-night .btn-primary:not(.menu-panel *) { background: var(--color-night-text); color: var(--color-night); }
-.is-night .logo-day,
-.site-header:not(.is-night) .logo-night { display: none; }
+.card-night .border-line { border-color: rgba(246, 242, 232, 0.14); }
 
 /* ---- Motion: only the hover layer and visitor-made changes. Only the homepage story moves on scroll. ------------------- */
 @media (prefers-reduced-motion: no-preference) {

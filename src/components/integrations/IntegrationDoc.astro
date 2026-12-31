@@ -25,7 +25,7 @@ const { title, metaTitle, description, intro, logo, breadcrumbs, toc, facts, cta
 ---
 
 <Base title={title} metaTitle={metaTitle} description={description} breadcrumbs={breadcrumbs}>
-  <section class:list={['page-head on-night pt-12 pb-20 sm:pt-16 lg:pt-20 lg:pb-28', `is-${logo}`]} data-night>
+  <section class="page-head pt-12 pb-20 sm:pt-16 lg:pt-20 lg:pb-28">
     <div class="container-site grid gap-14 lg:grid-cols-12 lg:gap-6">
       <div class="lg:col-span-6">
         <Breadcrumbs items={breadcrumbs} />
@@ -43,7 +43,7 @@ const { title, metaTitle, description, intro, logo, breadcrumbs, toc, facts, cta
                 <dd class="mt-1 font-medium">
                   {i === 0 ? (
                     <span class="inline-flex items-center gap-2">
-                      <span class="size-2 rounded-full bg-glow" aria-hidden="true" />
+                      <span class="size-2 rounded-full bg-brand" aria-hidden="true" />
                       {f.value}
                     </span>
                   ) : (
@@ -64,13 +64,13 @@ const { title, metaTitle, description, intro, logo, breadcrumbs, toc, facts, cta
   <div class="section-sand">
     <div class="container-site grid grid-cols-1 gap-12 py-16 lg:grid-cols-12 lg:gap-6 lg:py-24">
       <aside class="no-print lg:col-span-3">
-        <nav aria-label="On this page" class="border-t border-line-strong pt-5 lg:sticky lg:top-[calc(var(--nav)+2rem)]">
-          <p class="text-label font-medium text-muted">On this page</p>
-          <ol class="mt-4 space-y-2.5 text-[0.95rem]">
+        <nav aria-label="On this page" class="toc border-t border-line-strong pt-5 lg:sticky lg:top-[calc(var(--nav)+2rem)]">
+          <p class="eyebrow">On this page</p>
+          <ol class="mt-4 space-y-2.5 text-[0.9rem]">
             {
               toc.map((t) => (
                 <li>
-                  <a href={`#${t.id}`} class="nav-word font-normal">
+                  <a href={`#${t.id}`} class="block leading-snug">
                     {t.label}
                   </a>
                 </li>

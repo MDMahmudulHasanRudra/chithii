@@ -37,7 +37,7 @@ function spans(n: number): string[] {
   metaTitle="Integrations: WhatsApp, Shopify, bKash, couriers | Chithii"
   description="Connect WhatsApp, Messenger, Instagram, Telegram, website chat, your AI provider, Shopify, WooCommerce, bKash, SSLCOMMERZ, Steadfast, Pathao, RedX and more."
 >
-  <section class="page-head on-night section" data-night>
+  <section class="page-head section">
     <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
       <div class="lg:col-span-6">
         <p class="eyebrow">Integrations</p>
@@ -96,7 +96,7 @@ function spans(n: number): string[] {
                     <h3 class="mt-8 text-[1.25rem] leading-snug font-medium tracking-[-0.015em]">{i.name}</h3>
                     <p class="mt-2 text-ink/85">{i.body}</p>
                     {i.href && (
-                      <span class="mt-auto inline-flex items-center gap-1.5 pt-6 font-medium">
+                      <span class="mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold text-brand">
                         See permissions and setup <Icon name="arrow" size={16} class="arrow-move" />
                       </span>
                     )}
@@ -105,11 +105,11 @@ function spans(n: number): string[] {
                 return (
                   <li id={i.id} class:list={['scroll-mt-28', s[k], odd && k === g.items.length - 1 && 'sm:col-span-2']}>
                     {i.href ? (
-                      <a href={i.href} class:list={['card card-link channel-card page-head on-night flex h-full flex-col p-6 sm:p-8', `is-${i.logo}`]}>
+                      <a href={i.href} class="v5-int-card card card-link flex h-full flex-col p-6 sm:p-8">
                         {inner}
                       </a>
                     ) : (
-                      <div class="card flex h-full flex-col p-6 sm:p-8">{inner}</div>
+                      <div class="v5-int-card card flex h-full flex-col p-6 sm:p-8">{inner}</div>
                     )}
                   </li>
                 );

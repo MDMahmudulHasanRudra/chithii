@@ -1,0 +1,48 @@
+---
+// Sticky light navigation for the v5 design, shared by the homepage and every inner page.
+// Phones fold the links into a native <details> menu (public/js/home.js closes it after a tap,
+// on outside click or Esc). On inner pages the section links point back to the homepage anchors.
+import Logo from '../Logo.astro';
+import { pagePath, site } from '../../config/site';
+
+const pathname = pagePath(Astro.url);
+const isHome = pathname === '/';
+const home = (hash: string) => (isHome ? hash : `/${hash}`);
+const links = [
+  { href: home('#inbox'), label: 'Features', match: null as string | null },
+  { href: home('#solutions'), label: 'Solutions', match: null as string | null },
+  { href: '/integrations', label: 'Integrations', match: '/integrations' },
+  { href: home('#pricing'), label: 'Pricing', match: null as string | null },
+  { href: home('#faq'), label: 'FAQ', match: null as string | null },
+];
+const isCurrent = (l: (typeof links)[number]) => !!l.match && (pathname === l.match || pathname.startsWith(`${l.match}/`));
+---
+
+<header class="v5-header">
+  <div class="v5-wrap v5-nav">
+    <a href={isHome ? '#top' : '/'} class="v5-brand" aria-label={`${site.name} home`}>
+      <Logo tone="dark" class="v5-brand-logo" />
+    </a>
+    <nav class="v5-nav-links" aria-label="Primary">
+      {links.map((l) => <a href={l.href} aria-current={isCurrent(l) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="v5-nav-actions">
+      <a href={site.appUrl} class="v5-nav-signin">Sign in</a>
+      <a href={site.signupUrl} class="v5-btn v5-btn-dark v5-btn-sm">
+        Start free
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <details class="v5-nav-menu">
+        <summary aria-label="Menu">
+          Menu
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <nav class="v5-nav-menu-panel" aria-label="Mobile">
+          {links.map((l) => <a href={l.href} aria-current={isCurrent(l) ? 'page' : undefined}>{l.label}</a>)}
+          <a href={site.appUrl} class="v5-menu-signin">Sign in</a>
+          <a href={site.signupUrl} class="v5-btn v5-btn-dark v5-btn-sm v5-menu-cta">Start free</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

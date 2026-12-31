@@ -52,7 +52,7 @@ const today = [
   description={`${site.name} (চিঠি) is customer conversation and support software built in ${site.location} by its founders, ${site.founders.join(' and ')}.`}
   jsonLd={personSchema}
 >
-  <section class="page-head is-wide on-night section" data-night>
+  <section class="page-head section">
     <div class="container-site">
       <p class="eyebrow">About {site.name}</p>
       <h1 class="h1 mt-4 max-w-[18ch]">Customer conversation software, built in Dhaka</h1>
@@ -75,7 +75,7 @@ const today = [
 
   <section class="section section-sand">
     <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-6">
-      <p class="art art-inbox flex min-h-[18rem] items-center justify-center rounded-[20px] font-bangla text-[7rem] leading-none font-medium text-night-text sm:text-[10rem] lg:col-span-6 lg:text-[8rem] xl:text-[11rem]" lang="bn" aria-hidden="true">চিঠি</p>
+      <p class="art flex min-h-[18rem] items-center justify-center rounded-[20px] font-bangla text-[7rem] leading-none font-medium text-night-text sm:text-[10rem] lg:col-span-6 lg:text-[8rem] xl:text-[11rem]" lang="bn" aria-hidden="true">চিঠি</p>
       <div class="lg:col-span-5 lg:col-start-8 lg:py-10">
         <p class="eyebrow">The name</p>
         <h2 class="h2 mt-4">Every message is a letter someone is waiting on</h2>
@@ -97,7 +97,7 @@ const today = [
             today.map((t, i) => (
               <div class:list={['flex flex-col-reverse py-6', i > 1 && 'border-t border-line', i % 2 === 1 && 'border-l border-line pl-6']}>
                 <dt class="text-label font-medium text-muted">{t.k}</dt>
-                <dd class="mb-2 text-[2.25rem] leading-none font-medium tracking-[-0.03em]">{t.v}</dd>
+                <dd class="font-display mb-2 text-[2.25rem] leading-none font-medium tracking-[-0.02em]">{t.v}</dd>
               </div>
             ))
           }
@@ -138,7 +138,7 @@ const today = [
         }
       </ul>
       <p class="mt-8 text-ink/85">
-        Write to the founders at <a href={`mailto:${site.email.contact}`}>{site.email.contact}</a>.
+        Write to the founders at <a href={`mailto:${site.email.contact}`} class="v5-inline-link">{site.email.contact}</a>.
       </p>
     </div>
   </section>

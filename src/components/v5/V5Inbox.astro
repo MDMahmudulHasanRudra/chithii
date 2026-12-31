@@ -1,0 +1,226 @@
+---
+// Stop 02: the live inbox ("Five channels, one calm workspace"). The server renders the default
+// conversation (Nusrat Jahan) so the section is complete without JavaScript; public/js/home.js
+// reads #inbox-data and drives tabs, search, replies, Copilot, bKash links, settlement and
+// courier booking. Keep the markup in sync with the templates in public/js/home.js.
+import V5ChannelIcon from './V5ChannelIcon.astro';
+import { demoCouriers, inboxDemo } from '../../data/inboxDemo';
+
+const threads = inboxDemo.threads;
+const active = threads[0];
+const mine = threads.filter((t) => t.assignee === 'Rakib').length;
+const unassigned = threads.filter((t) => !t.assignee).length;
+const bn = (n: number) => '৳' + new Intl.NumberFormat('en-IN').format(n);
+const order = active.order!;
+const json = JSON.stringify({ workspace: inboxDemo.workspace, couriers: demoCouriers, threads });
+---
+
+<section id="inbox" class="v5-sec v5-inbox-sec">
+  <div class="v5-wrap">
+    <div class="v5-sec-head" data-reveal>
+      <div class="v5-sec-head-main">
+        <p class="v5-kicker">Stop 02 · “Where do all my customer messages actually go?”</p>
+        <h2 class="v5-h2">Five channels, one calm workspace</h2>
+        <p class="v5-sub">
+          Switch between WhatsApp, Messenger, Instagram, Telegram and website chat. Use Copilot, send a bKash payment link, confirm settlement, and book Steadfast, Pathao or RedX.
+        </p>
+      </div>
+      <div class="v5-inbox-actions">
+        <a class="v5-link-arrow" href="/integrations" data-guide-open="arch">Architecture guide <span aria-hidden="true">→</span></a>
+        <button type="button" class="v5-reset-btn" id="ib-reset">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"></path><path d="M3 3v5h5"></path></svg>
+          Reset inbox
+        </button>
+      </div>
+    </div>
+
+    <div class="ib-inbox" id="ib-root" data-reveal>
+      <div class="ib-topbar">
+        <div class="ib-topbar-left">
+          <span class="ib-url mono">{inboxDemo.workspace}</span>
+          <span class="ib-live">
+            <span class="ib-live-dot" aria-hidden="true"></span>
+            <span id="ib-live-count">{threads.length} active threads</span>
+          </span>
+        </div>
+        <label class="ib-search">
+          <span class="v5-sr">Search conversations</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.4-3.4"></path></svg>
+          <input id="ib-search" type="search" placeholder="Search name, channel or bKash..." autocomplete="off" spellcheck="false" />
+        </label>
+      </div>
+
+      <div class="ib-body">
+        <aside class="ib-list-col" aria-label="Conversations">
+          <div class="ib-tabs" id="ib-tabs" role="group" aria-label="Filter conversations">
+            <button type="button" class="ib-tab active" data-tab="all" aria-pressed="true">All <span>({threads.length})</span></button>
+            <button type="button" class="ib-tab" data-tab="mine" aria-pressed="false">Mine <span>({mine})</span></button>
+            <button type="button" class="ib-tab" data-tab="unassigned" aria-pressed="false">Unassigned <span>({unassigned})</span></button>
+          </div>
+          <div class="ib-list" id="ib-list">
+            {threads.map((t, i) => (
+              <button
+                type="button"
+                class:list={['ib-row', { active: i === 0 }]}
+                data-thread={t.id}
+                aria-current={i === 0 ? 'true' : undefined}
+              >
+                <span class={`ib-avatar av-${t.avatar}`}>
+                  <span class="ib-avatar-ini">{t.initials}</span>
+                  <span class={`ib-avatar-ch ch-${t.channel}`}><V5ChannelIcon name={t.channel} size={11} variant="glyph" /></span>
+                </span>
+                <span class="ib-row-main">
+                  <span class="ib-row-top">
+                    <strong class="ib-row-name">{t.name}</strong>
+                    <time class="ib-row-time mono">{t.time}</time>
+                  </span>
+                  <span class="ib-row-prev">{t.preview}</span>
+                  <span class={`ib-row-meta tone-${t.metaTone}`}>{t.channelShort} · {t.meta}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        <section class="ib-conv" aria-label="Conversation">
+          <div class="ib-conv-head" id="ib-center-head">
+            <div class="ib-conv-who">
+              <span class="ib-ch-badge ch-whatsapp"><V5ChannelIcon name={active.channel} size={15} variant="glyph" /></span>
+              <div>
+                <strong class="ib-conv-name">{active.name} · {active.channelLabel}</strong>
+                <span class="ib-conv-sub">{active.sub}</span>
+              </div>
+            </div>
+            <div class="ib-conv-tools">
+              <span class="ib-sla-pill tone-warn">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                {active.sla.label}
+              </span>
+              <span class="ib-assignee-pill">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M5 20c.8-3.4 3.4-5 7-5s6.2 1.6 7 5"></path></svg>
+                {active.assignee}
+              </span>
+            </div>
+          </div>
+
+          <div class="ib-messages" id="ib-messages" role="region" aria-label="Messages" tabindex="0">
+            {active.messages.map((m) => {
+              if (m.from === 'customer') {
+                return (
+                  <div class="ib-msg in">
+                    <div class="ib-bubble in">{m.text}</div>
+                    <span class="ib-msg-time mono">{m.time}</span>
+                  </div>
+                );
+              }
+              if (m.from === 'ai') {
+                return (
+                  <div class="ib-msg out">
+                    <div class="ib-bubble ai">
+                      <div class="ib-bubble-head">
+                        <span class="ib-ai-tag">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>
+                          AI reply
+                        </span>
+                        <span class="ib-confidence">{m.conf}% sure</span>
+                      </div>
+                      <p class="ib-ai-text bn">{m.text}</p>
+                      <span class="ib-ai-source">{m.meta} · {m.time}</span>
+                    </div>
+                  </div>
+                );
+              }
+              return null;
+            })}
+          </div>
+
+          <div class="ib-center-empty" id="ib-center-empty" hidden>
+            <span class="ib-empty-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.4-3.4"></path></svg>
+            </span>
+            <strong>No conversation selected</strong>
+            <p>Try another name, channel or order number.</p>
+          </div>
+
+          <div class="ib-composer" id="ib-composer">
+            <div class="ib-copilot" id="ib-copilot">
+              <span class="ib-copilot-ico" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
+              </span>
+              <div class="ib-copilot-text">
+                <span class="ib-copilot-label">Copilot suggestion</span>
+                <span class="ib-copilot-line">{active.suggestion}</span>
+              </div>
+              <button type="button" class="ib-use-btn" id="ib-use-reply" data-action="use-reply">Use reply</button>
+            </div>
+
+            <div class="ib-compose-tabs" role="tablist" aria-label="Composer mode">
+              <button type="button" class="ib-ctab active" id="ib-tab-reply" role="tab" aria-selected="true">Reply on {active.channelLabel}</button>
+              <button type="button" class="ib-ctab" id="ib-tab-note" role="tab" aria-selected="false">Internal note</button>
+            </div>
+
+            <div class="ib-compose-row">
+              <label class="v5-sr" for="ib-input">Message</label>
+              <input id="ib-input" class="ib-input" type="text" placeholder="Write in Bangla, Banglish or English..." autocomplete="off" maxlength="600" />
+              <button type="button" class="v5-btn v5-btn-dark ib-send-btn" id="ib-send">
+                <span id="ib-send-label">Send</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"></path></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="ib-context" id="ib-context" aria-label="Conversation details">
+          <div class="ib-ctx-block">
+            <span class="ib-ctx-label">Assignee</span>
+            <div class="ib-ctx-person">
+              <span class="ib-ctx-avatar">R</span>
+              <div>
+                <strong>{active.assignee}</strong>
+                <span>{active.assignedLine}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ib-ctx-block">
+            <div class="ib-ctx-sla-row">
+              <span class="ib-ctx-label">First reply SLA</span>
+              <span class="ib-sla-pill tone-warn">{active.sla.label}</span>
+            </div>
+            <p class="ib-ctx-note">{active.sla.note}</p>
+          </div>
+
+          <div class="ib-ctx-block">
+            <span class="ib-ctx-label">Labels</span>
+            <div class="ib-labels">
+              {active.labels.map((l) => <span class={`ib-label lbl-${l.tone}`}>{l.text}</span>)}
+            </div>
+          </div>
+
+          <div class="ib-order">
+            <div class="ib-order-head">
+              <strong class="ib-order-id">Order {order.id}</strong>
+              <span class="ib-pill pill-draft">Draft</span>
+            </div>
+            <div class="ib-order-prod">
+              <strong>{order.qty} × {order.item}</strong>
+              <span>{order.sku} · {order.stock}</span>
+            </div>
+            <div class="ib-lines">
+              <div class="ib-line"><span>Subtotal</span><span class="mono">{bn(order.subtotal)}</span></div>
+              {order.discount > 0 && (
+                <div class="ib-line disc"><span>Discount {order.discountPct}%</span><span class="mono">−{bn(order.discount)}</span></div>
+              )}
+              <div class="ib-line"><span>Delivery <em class="ib-dest">{order.city}</em></span><span class="mono">{bn(order.delivery)}</span></div>
+              <div class="ib-line total"><span>Total</span><span class="mono">{bn(order.total)}</span></div>
+            </div>
+            <button type="button" class="ib-order-btn" data-action="send_link">Send bKash link ({bn(order.linkAmount)})</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="v5-sr" id="ib-live" aria-live="polite" aria-atomic="true"></div>
+  <script is:inline type="application/json" id="inbox-data" set:html={json}></script>
+</section>

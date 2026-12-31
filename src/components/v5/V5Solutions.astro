@@ -1,0 +1,33 @@
+---
+// Stop 07: solutions grid. Links to the real /solutions/<slug> pages, with their first problem as the card copy.
+import Icon from '../Icon.astro';
+import { solutions } from '../../data/solutions';
+---
+
+<section id="solutions" class="v5-sec v5-solutions">
+  <div class="v5-wrap">
+    <div class="v5-sec-head" data-reveal>
+      <div class="v5-sec-head-main">
+        <p class="v5-kicker">Stop 07 · Solutions</p>
+        <h2 class="v5-h2">Solutions for common jobs</h2>
+        <p class="v5-sub">Five starting points, each with the problems it solves and how Chithii handles them.</p>
+      </div>
+      <div class="v5-sec-head-side">
+        <a class="v5-link-arrow" href="/solutions">All solutions <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="v5-sol-grid" data-reveal-stagger>
+      {solutions.map((s) => (
+        <a class="v5-sol-card" href={`/solutions/${s.slug}`} data-reveal>
+          <div>
+            <span class="v5-sol-ico"><Icon name={s.icon} size={17} /></span>
+            <h3>{s.name}</h3>
+            <p>{s.problems[0] ?? s.description}</p>
+          </div>
+          <span class="v5-sol-more">Explore solution <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

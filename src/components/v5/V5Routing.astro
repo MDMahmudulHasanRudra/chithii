@@ -1,0 +1,87 @@
+---
+// Stop 04: routing and SLAs. The table is rendered here; public/js/home.js filters All / Overdue.
+import V5ChannelIcon from './V5ChannelIcon.astro';
+
+interface Row {
+  name: string;
+  icon: string;
+  assignee: string;
+  due: string;
+  status: string;
+  cls: 'b-ok' | 'b-warn' | 'b-bad';
+  overdue: boolean;
+}
+
+const rows: Row[] = [
+  { name: 'Sadia Islam', icon: 'whatsapp', assignee: 'Arif Hasan', due: '10:31', status: '12:10 left', cls: 'b-ok', overdue: false },
+  { name: 'Tanvir Ahmed', icon: 'messenger', assignee: 'Nadia Rahman', due: '10:22', status: '03:24 left', cls: 'b-warn', overdue: false },
+  { name: 'Website visitor', icon: 'webchat', assignee: 'Tania Akter', due: '10:14', status: 'Overdue 04:51', cls: 'b-bad', overdue: true },
+  { name: 'Imran Kabir', icon: 'instagram', assignee: 'Admins', due: '09:58', status: 'Escalated', cls: 'b-bad', overdue: true },
+  { name: 'Rafiq Hossain', icon: 'telegram', assignee: 'Rakib', due: '09:47', status: 'Answered, 6 min', cls: 'b-ok', overdue: false },
+];
+---
+
+<section id="routing" class="v5-sec v5-routing">
+  <div class="v5-wrap v5-sla-grid">
+    <div class="v5-routing-copy" data-reveal>
+      <p class="v5-kicker">Stop 04 · Team accountability</p>
+      <h2 class="v5-h2">Routing and SLAs for the whole team</h2>
+      <p class="v5-sub">Each new conversation goes to one person. Every wait has a due time, and overdue ones reach a manager before the customer chases.</p>
+      <div class="v5-sla-bullets">
+        <div class="v5-sla-bullet">
+          <span class="v5-sla-ico" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M8.5 6H14a3 3 0 0 1 3 3v6.5"></path></svg>
+          </span>
+          <span>Round robin or least busy, respecting the roster and leave</span>
+        </div>
+        <div class="v5-sla-bullet">
+          <span class="v5-sla-ico" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          </span>
+          <span>Overdue waits alert managers, then escalate to admins</span>
+        </div>
+        <div class="v5-sla-bullet">
+          <span class="v5-sla-ico" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+          </span>
+          <span>Shifts, roster and leave in the same place</span>
+        </div>
+      </div>
+      <a class="v5-link-arrow" href="/security" data-guide-open="sec">See team &amp; security features <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="v5-sla-card" data-reveal>
+      <div class="v5-sla-card-head">
+        <div class="v5-sla-card-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          Support assignment
+        </div>
+        <div class="v5-sla-card-tools">
+          <span class="v5-tag v5-tag-green">Today</span>
+          <span class="v5-tag v5-tag-neutral">15 min SLA</span>
+          <div class="sla-filter-btns" role="group" aria-label="Filter support assignment">
+            <button type="button" class="sla-fbtn active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="sla-fbtn" data-filter="overdue" aria-pressed="false">Overdue</button>
+          </div>
+        </div>
+      </div>
+      <div class="v5-sla-table-wrap">
+        <table class="sla-table">
+          <thead>
+            <tr><th>Customer</th><th>Assignee</th><th>Due</th><th class="sla-th-r">SLA</th></tr>
+          </thead>
+          <tbody id="sla-tbody">
+            {rows.map((r) => (
+              <tr data-overdue={r.overdue ? 'true' : 'false'}>
+                <td><div class="sla-cust"><V5ChannelIcon name={r.icon} size={19} /><span>{r.name}</span></div></td>
+                <td class="sla-td-assignee">{r.assignee}</td>
+                <td class="mono sla-due">{r.due}</td>
+                <td class="sla-status"><span class={`v5-badge-mono ${r.cls}`}>{r.status}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

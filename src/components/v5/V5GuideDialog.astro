@@ -1,0 +1,80 @@
+---
+// Deep-dive guide drawer: a native <dialog> that slides in from the right. The four guides live in
+// <template> elements; public/js/home.js clones one into the dialog when a [data-guide-open] link
+// is clicked (plain click only; modified or no-JS clicks follow the link's real href).
+---
+
+<dialog id="guide-dialog" class="v5-guide-dialog" aria-labelledby="guide-title">
+</dialog>
+
+<template id="guide-tpl-arch">
+  <div class="guide-panel">
+    <div class="guide-head">
+      <span class="guide-kicker">Guide 01 · Architecture</span>
+      <button type="button" class="guide-close" data-guide-close>Close ✕</button>
+    </div>
+    <h2 id="guide-title" class="v5-guide-title">Five channels &amp; unified inbox architecture</h2>
+    <div class="guide-body">
+      <p>Every WhatsApp Cloud API, Messenger, Instagram DM, Telegram bot, and website chat message normalizes into one conversation timeline on <strong>yourshop.chithii.com</strong>.</p>
+      <p>Teams collaborate with internal notes, round-robin routing, shift rosters, tags, and live SLA escalation timers without sharing personal Meta logins.</p>
+    </div>
+    <div class="guide-foot">
+      <a class="v5-btn v5-btn-dark" href="/contact#demo">Book a walkthrough</a>
+      <button type="button" class="v5-btn v5-btn-ghost" data-guide-close>Back to journey</button>
+    </div>
+  </div>
+</template>
+
+<template id="guide-tpl-ai">
+  <div class="guide-panel">
+    <div class="guide-head">
+      <span class="guide-kicker">Guide 02 · AI &amp; BYOK Safety</span>
+      <button type="button" class="guide-close" data-guide-close>Close ✕</button>
+    </div>
+    <h2 id="guide-title" class="v5-guide-title">Bangla AI guardrails &amp; provider flexibility</h2>
+    <div class="guide-body">
+      <p>Connect your own encrypted key for <strong>Anthropic Claude, OpenAI, Google Gemini, OpenRouter</strong>, or a self-hosted <strong>Ollama</strong> server.</p>
+      <p>Every automatic reply clears your confidence threshold (e.g. 75%), rate limit, and cooldown. Discounts or low-confidence questions always hand off to a teammate with a draft and exact reason, plus a single global kill switch.</p>
+    </div>
+    <div class="guide-foot">
+      <a class="v5-btn v5-btn-dark" href="/contact#demo">Book a walkthrough</a>
+      <button type="button" class="v5-btn v5-btn-ghost" data-guide-close>Back to journey</button>
+    </div>
+  </div>
+</template>
+
+<template id="guide-tpl-reports">
+  <div class="guide-panel">
+    <div class="guide-head">
+      <span class="guide-kicker">Guide 03 · Commerce &amp; Reports</span>
+      <button type="button" class="guide-close" data-guide-close>Close ✕</button>
+    </div>
+    <h2 id="guide-title" class="v5-guide-title">All 23 ready-made reports &amp; chat commerce</h2>
+    <div class="guide-body">
+      <p><strong>Executive &amp; Intelligence:</strong> Executive Support Health, Executive Support Intelligence, Employee Effectiveness, Support Cases, Human Response SLA, Customer Appreciation.</p>
+      <p><strong>Performance, Duty &amp; Volume:</strong> Team Report, CSAT, Response SLA, Missed Support, Support Assignment, Duty History, Workload Distribution, Group Activity Trend, Support Activity Heatmap, and Call Activity — exportable to CSV or Excel.</p>
+    </div>
+    <div class="guide-foot">
+      <a class="v5-btn v5-btn-dark" href="/contact#demo">Book a walkthrough</a>
+      <button type="button" class="v5-btn v5-btn-ghost" data-guide-close>Back to journey</button>
+    </div>
+  </div>
+</template>
+
+<template id="guide-tpl-sec">
+  <div class="guide-panel">
+    <div class="guide-head">
+      <span class="guide-kicker">Guide 04 · Security &amp; Subprocessors</span>
+      <button type="button" class="guide-close" data-guide-close>Close ✕</button>
+    </div>
+    <h2 id="guide-title" class="v5-guide-title">Data protection &amp; honest commitments</h2>
+    <div class="guide-body">
+      <p>Strict workspace isolation over HTTPS with 30-day rolling backups and encrypted BYOK keys &amp; channel tokens. Zero third-party analytics trackers inside the app workspace.</p>
+      <p>Hosted on <strong>Hostinger (Kuala Lumpur, Malaysia)</strong> with <strong>Cloudflare DNS</strong>. Official Meta OAuth — revoke anytime inside Meta Business.</p>
+    </div>
+    <div class="guide-foot">
+      <a class="v5-btn v5-btn-dark" href="/contact#demo">Book a walkthrough</a>
+      <button type="button" class="v5-btn v5-btn-ghost" data-guide-close>Back to journey</button>
+    </div>
+  </div>
+</template>

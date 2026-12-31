@@ -11,13 +11,6 @@ import { solutions } from '../../data/solutions';
 import { featureGroups, totalFeatures } from '../../data/features';
 
 const crumbs = [{ name: 'Solutions', href: '/solutions' }];
-const art: Record<string, string> = {
-  'whatsapp-customer-support': 'cover-whatsapp',
-  'shared-inbox': 'art-inbox',
-  'bangla-ai-chatbot': 'art-ai',
-  'customer-support-software-bangladesh': 'art-reports',
-  'conversational-commerce': 'art-commerce',
-};
 ---
 
 <Base
@@ -26,7 +19,7 @@ const art: Record<string, string> = {
   description="How teams use Chithii: WhatsApp customer support, a shared inbox for every channel, Bangla AI support and selling in the chat with bKash and couriers."
   breadcrumbs={crumbs}
 >
-  <section class="page-head on-night" data-night>
+  <section class="page-head">
     <div class="container-site pt-10 pb-16 sm:pt-12 sm:pb-20">
       <Breadcrumbs items={crumbs} />
       <div class="mt-10 max-w-[52rem] lg:mt-14">
@@ -46,7 +39,7 @@ const art: Record<string, string> = {
         {
           solutions.map((s, i) => (
             <li class={rowSpan(i, solutions.length)}>
-              <CoverCard href={`/solutions/${s.slug}`} icon={s.icon} title={s.name} body={s.description} action="See how it works" art={art[s.slug] ?? 'art-inbox'} />
+              <CoverCard href={`/solutions/${s.slug}`} icon={s.icon} title={s.name} body={s.description} action="See how it works" />
             </li>
           ))
         }

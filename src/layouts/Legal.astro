@@ -26,7 +26,7 @@ const { title, metaTitle, description, intro, toc = [], dated = true, meta, eyeb
 ---
 
 <Base title={title} metaTitle={metaTitle} description={description} breadcrumbs={breadcrumbs} jsonLd={jsonLd}>
-  <div class="page-head on-night" data-night>
+  <div class="page-head">
     <div class="container-site pt-16 pb-14 sm:pt-24 sm:pb-20">
       {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
       <p class="eyebrow">{eyebrow}</p>
@@ -57,11 +57,11 @@ const { title, metaTitle, description, intro, toc = [], dated = true, meta, eyeb
       toc.length > 0 ? (
         <aside class="no-print lg:col-span-3">
           <nav aria-label="On this page" class="toc border-t border-line-strong pt-5 lg:sticky lg:top-[calc(var(--nav)+2rem)]">
-            <p class="text-label font-medium text-muted">On this page</p>
-            <ol class="mt-4 space-y-2.5 text-[0.95rem]">
+            <p class="eyebrow">On this page</p>
+            <ol class="mt-4 space-y-2.5 text-[0.9rem]">
               {toc.map((t) => (
                 <li>
-                  <a href={`#${t.id}`} class="nav-word font-normal">
+                  <a href={`#${t.id}`} class="block leading-snug">
                     {t.label}
                   </a>
                 </li>

@@ -1,0 +1,23 @@
+---
+// Quiet journey progress rail (wide desktop). The homepage passes its eight stops explicitly; inner pages
+// render it dynamic and public/js/home.js fills the dots from the page's own sections.
+interface Props {
+  stops?: { id: string; label: string }[];
+  dynamic?: boolean;
+}
+const { stops = [], dynamic = false } = Astro.props;
+---
+
+<nav class:list={['stop-rail', { 'is-dynamic': dynamic }]} aria-label="Journey stops">
+  {
+    stops.map((s, i) => (
+      <button
+        type="button"
+        class:list={['stop-dot', { active: i === 0 }]}
+        data-target={s.id}
+        aria-label={s.label}
+        title={s.label}
+      />
+    ))
+  }
+</nav>

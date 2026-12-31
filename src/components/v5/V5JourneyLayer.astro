@@ -1,0 +1,27 @@
+---
+// Scroll-linked floating letter journey overlay, shared by the homepage and every inner page.
+// public/js/home.js builds the path from the page height and moves the envelope along it while scrolling;
+// src/styles/pages/home.css holds the styling. The layer is decorative (aria-hidden, pointer-events: none).
+---
+
+<div id="journey-layer" aria-hidden="true">
+  <svg id="journey-svg" fill="none" viewBox="0 0 1905 7473">
+    <defs>
+      <linearGradient id="j-trail-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2F8F70"></stop>
+        <stop offset="0.55" stop-color="#0B6B4F"></stop>
+        <stop offset="1" stop-color="#07231B"></stop>
+      </linearGradient>
+    </defs>
+    <path id="j-guide" stroke="#0B6B4F" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="5 9" stroke-linecap="round" d=""></path>
+    <path id="j-trail" stroke="url(#j-trail-grad)" stroke-opacity="0.58" stroke-width="2" stroke-linecap="round" d=""></path>
+    <g id="j-nodes"></g>
+  </svg>
+  <div id="floating-env">
+    <svg width="23" height="23" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <rect x="2.5" y="6" width="23" height="16" rx="2.6" fill="#FBF8F2" stroke="#07231B" stroke-width="1.7"></rect>
+      <path d="M3.5 7.2 14 15.2 24.5 7.2" stroke="#07231B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="14" cy="15.2" r="2.7" fill="#0B6B4F"></circle>
+    </svg>
+  </div>
+</div>

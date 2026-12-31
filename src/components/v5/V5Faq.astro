@@ -1,0 +1,25 @@
+---
+// Stop 08: questions and answers from src/data/homeFaq.ts, with the real links from the site.
+import { site } from '../../config/site';
+import { faqs } from '../../data/homeFaq';
+---
+
+<section id="faq" class="v5-sec v5-faq">
+  <div class="v5-wrap v5-faq-wrap">
+    <div class="v5-sec-head" data-reveal>
+      <div class="v5-sec-head-main">
+        <p class="v5-kicker">Stop 08 · Questions &amp; answers</p>
+        <h2 class="v5-h2">Questions and answers</h2>
+        <p class="v5-sub">Anything else? Email <a class="v5-inline-link" href={`mailto:${site.email.contact}`}>{site.email.contact}</a>.</p>
+      </div>
+    </div>
+    <div class="v5-faq-grid" data-reveal-stagger>
+      {faqs.map((f) => (
+        <div class="v5-faq-item" data-reveal>
+          <h3>{f.q}</h3>
+          <p set:html={f.a} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+---
+// Stop 06: plans and prices. Prices come from src/data/pricing.ts; the BDT / USD toggle reads the
+// data-bdt and data-usd values and swaps the text (public/js/home.js).
+import { site } from '../../config/site';
+import { isFree, money, plans, trialDays } from '../../data/pricing';
+
+const cards = plans.map((plan) => {
+  const free = isFree(plan);
+  const price = plan.price!;
+  return {
+    id: plan.id,
+    name: plan.name,
+    popular: !!plan.popular,
+    desc: plan.tagline,
+    items: plan.highlights,
+    ctaLabel: plan.cta.label,
+    href: free ? site.signupUrl : `${site.signupUrl}/signup?plan=${encodeURIComponent(plan.id)}`,
+    meta: free ? 'Free, no time limit' : 'a month, billed monthly',
+    priceBdt: money('bdt', price.bdt.monthly),
+    priceUsd: money('usd', price.usd.monthly),
+  };
+});
+---
+
+<section id="pricing" class="v5-sec v5-pricing">
+  <div class="v5-wrap">
+    <div class="v5-sec-head" data-reveal>
+      <div class="v5-sec-head-main">
+        <p class="v5-kicker">Stop 06 · Transparent pricing</p>
+        <h2 class="v5-h2">Plans and prices</h2>
+        <p class="v5-sub">AI is included in every paid plan, with no charge per AI reply. Try any of them free for {trialDays} days.</p>
+      </div>
+      <div class="v5-pricing-tools">
+        <div class="v5-cur-toggle" role="group" aria-label="Currency">
+          <button type="button" class="cur-btn active" id="cur-bdt" aria-pressed="true">BDT (৳)</button>
+          <button type="button" class="cur-btn" id="cur-usd" aria-pressed="false">USD ($)</button>
+        </div>
+        <a class="v5-link-arrow" href="/pricing">Compare all features <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="v5-pricing-grid" id="pricing-grid" data-reveal-stagger>
+      {cards.map((p) => (
+        <article class:list={['v5-pcard', { rec: p.popular }]} data-plan={p.id} data-reveal>
+          <div class="v5-pcard-top">
+            <strong class="v5-pname">{p.name}</strong>
+            {p.popular && <span class="v5-prec-badge">Recommended</span>}
+          </div>
+          <div class="p-price" data-bdt={p.priceBdt} data-usd={p.priceUsd}>{p.priceBdt}</div>
+          <div class="v5-pmeta">{p.meta}</div>
+          <p class="v5-pdesc">{p.desc}</p>
+          <ul class="v5-plist">
+            {p.items.map((it) => (
+              <li>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+                <span>{it}</span>
+              </li>
+            ))}
+          </ul>
+          <a class:list={['v5-btn', p.popular ? 'v5-btn-cream' : 'v5-btn-dark', 'v5-pcard-cta']} href={p.href}>{p.ctaLabel}</a>
+        </article>
+      ))}
+    </div>
+    <p class="v5-pricing-note" data-reveal>Prices in BDT for Bangladesh and USD elsewhere. Yearly billing saves 20%, and every paid plan starts with a {trialDays}-day free trial. <a href="/pricing">See the full comparison</a>.</p>
+  </div>
+</section>

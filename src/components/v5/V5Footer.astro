@@ -1,0 +1,34 @@
+---
+// Light footer for the v5 homepage. Columns come from footerNav in src/config/site.ts, so every
+// link goes to a real page on the site.
+import Logo from '../Logo.astro';
+import { footerNav, pagePath, site } from '../../config/site';
+
+const year = new Date().getFullYear();
+const founders = site.founders.length > 1 ? `${site.founders.slice(0, -1).join(', ')} and ${site.founders[site.founders.length - 1]}` : site.founders.join('');
+const isHome = pagePath(Astro.url) === '/';
+---
+
+<footer class="v5-footer">
+  <div class="v5-wrap">
+    <div class="v5-ft-grid">
+      <div class="v5-ft-brand">
+        <a href={isHome ? '#top' : '/'} class="v5-brand" aria-label={`${site.name} home`}>
+          <Logo tone="dark" class="v5-ft-logo" />
+        </a>
+        <p class="v5-ft-tagline">{site.tagline}</p>
+        <p class="v5-ft-about">Customer conversations, support operations and AI, built in Dhaka, Bangladesh.</p>
+      </div>
+      {footerNav.map((col) => (
+        <div class="v5-ft-col">
+          <h4>{col.title}</h4>
+          {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </div>
+      ))}
+    </div>
+    <div class="v5-ft-bottom">
+      <p>© {year} {site.name}. Run by its founders, {founders}, from {site.location}.</p>
+      <p>WhatsApp, Facebook, Messenger and Instagram are trademarks of Meta Platforms, Inc. Telegram and other product names and logos are trademarks of their owners. Chithii is not affiliated with or endorsed by Meta or any other platform listed on this site.</p>
+    </div>
+  </div>
+</footer>

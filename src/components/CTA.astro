@@ -1,6 +1,6 @@
 ---
-// The closing band: the last section on a page, on the night ground, right above the footer (a step darker),
-// so the two read as one close, over the threads-of-light artwork (scripts/threads-art.mjs). Text starts on the left line; two actions at most.
+// The closing band shared by inner pages: the same forest card as the homepage's V5Cta, with
+// room for a page-specific title and body.
 import { site } from '../config/site';
 interface Props {
   title?: string;
@@ -12,18 +12,28 @@ const {
 } = Astro.props;
 ---
 
-<section class="art art-close no-print text-night-text" data-night>
-  <div class="container-site py-28 sm:py-36 lg:py-44">
-    <div class="max-w-[34rem]">
-      <h2 class="h2 text-night-text">{title}</h2>
-      <p class="mt-5 max-w-[56ch] text-lead leading-relaxed text-night-text/85">{body}</p>
-    </div>
-    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-      <a href={site.signupUrl} class="btn btn-light btn-lg">
-        Start free
-        <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      </a>
-      <a href="/contact#demo" class="btn btn-ghost-dark btn-lg">Book a demo</a>
+<section class="v5-cta-sec v5-inner-cta no-print">
+  <div class="v5-wrap">
+    <div class="v5-cta-band" data-reveal>
+      <svg class="v5-cta-art" viewBox="0 0 320 240" fill="none" aria-hidden="true">
+        <path d="M12 204 C 78 148, 118 196, 168 132 C 208 82, 250 96, 308 38" stroke="#7fe0bc" stroke-opacity="0.32" stroke-width="1.6" stroke-dasharray="5 8" stroke-linecap="round"></path>
+        <circle cx="12" cy="204" r="4" fill="#0b2e25" stroke="#7fe0bc" stroke-opacity="0.6" stroke-width="2"></circle>
+        <circle cx="168" cy="132" r="4" fill="#0b2e25" stroke="#7fe0bc" stroke-opacity="0.6" stroke-width="2"></circle>
+        <circle cx="308" cy="38" r="4" fill="#0b2e25" stroke="#7fe0bc" stroke-opacity="0.6" stroke-width="2"></circle>
+      </svg>
+      <div class="v5-cta-copy">
+        <p class="v5-cta-kicker">Ready when you are</p>
+        <h2 class="v5-cta-title">{title}</h2>
+        <p class="v5-cta-lead">{body}</p>
+        <div class="v5-cta-actions">
+          <a href={site.signupUrl} class="v5-btn v5-btn-cream v5-btn-lg">
+            Start free
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a href="/contact#demo" class="v5-btn v5-btn-outline-light v5-btn-lg">Book a demo</a>
+        </div>
+        <p class="v5-cta-note">Free forever plan · No card needed · Set up in minutes</p>
+      </div>
     </div>
   </div>
 </section>

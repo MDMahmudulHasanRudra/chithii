@@ -49,9 +49,9 @@ const views: { key: keyof typeof show; c: Currency; yearly: boolean }[] = [
   { key: 'usd-yearly', c: 'usd', yearly: true },
 ];
 
-// One segmented-control style for both switches. The selected segment is the card colour with a hairline.
-const segGroup = 'on-day inline-flex flex-wrap rounded-[12px] border border-line bg-sand p-1';
-const seg = 'min-h-10 cursor-pointer items-center gap-2 rounded-[9px] px-4 text-[0.9375rem] font-medium whitespace-nowrap text-muted transition-colors duration-200 hover:text-ink';
+// One segmented-control style for both switches. The selected segment is a white pill with a hairline.
+const segGroup = 'v5-seg on-day';
+const seg = 'min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-[0.9375rem] font-semibold whitespace-nowrap text-muted transition-colors duration-200 hover:text-ink';
 // Written out in full so Tailwind can see every class (it does not read classes built from a template).
 const on = {
   bm: 'group-has-[#bm:checked]/p:bg-card group-has-[#bm:checked]/p:text-ink group-has-[#bm:checked]/p:ring-1 group-has-[#bm:checked]/p:ring-line-strong group-has-[#bm:focus-visible]/p:outline-2 group-has-[#bm:focus-visible]/p:outline-offset-2 group-has-[#bm:focus-visible]/p:outline-brand',
@@ -67,7 +67,7 @@ const stepBtn =
   'hidden size-11 items-center justify-center rounded-[9px] text-[1.25rem] leading-none text-ink transition-colors duration-200 hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent [.js_&]:flex';
 const countOut = 'min-w-10 px-1 text-center font-medium tabular-nums';
 
-const priceBig = 'text-[2.5rem] leading-none font-medium tracking-[-0.035em] tabular-nums';
+const priceBig = 'font-display text-[2.6rem] leading-none font-medium tracking-[-0.02em] tabular-nums';
 const perLabel = 'text-label text-muted';
 
 // What the Custom card's script needs to suggest a cheaper standard plan: each plan's price, seats
@@ -113,7 +113,7 @@ const faqSchema = {
     <input type="radio" name="currency" id="cl" class="sr-only" />
 
     <!-- Plans -->
-    <section class="page-head on-night is-pricing pt-14 pb-40 sm:pt-20 lg:pt-24 lg:pb-52" data-night>
+    <section class="page-head pt-14 pb-16 sm:pt-20 lg:pt-24 lg:pb-20">
       <div class="container-site">
         <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
           <div class="lg:col-span-7">
@@ -146,8 +146,8 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- The cards rise out of the night head -->
-    <section class="-mt-28 pb-20 lg:-mt-40 lg:pb-[var(--padb)]" aria-label="Plans">
+    <!-- The plan cards, on the paper ground below the hero -->
+    <section class="pb-20 lg:pb-[var(--padb)]" aria-label="Plans">
       <div class="container-site">
         <!-- Four plans in one row; each card is a subgrid so names, prices, counters and buttons line up. -->
         <ul class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -164,7 +164,7 @@ const faqSchema = {
                 >
                   <div>
                     <div class="flex items-center justify-between gap-3">
-                      <h2 class="text-[1.25rem] leading-tight font-medium">{plan.name}</h2>
+                      <h2 class="font-display text-[1.35rem] leading-tight font-medium">{plan.name}</h2>
                       {plan.popular && (
                         <span class="rounded-full bg-glow px-2.5 py-1 text-label font-medium text-night">Recommended</span>
                       )}
@@ -284,9 +284,9 @@ const faqSchema = {
 
         <!-- Custom: build a plan option by option. Totals are worked out by /js/pricing-custom.js. -->
         <details id="custom" class="group/c card mt-12 scroll-mt-24">
-        <summary class="flex cursor-pointer list-none items-center gap-4 rounded-[20px] p-6 transition-colors duration-200 hover:bg-brand-soft sm:p-8 lg:px-10 [&::-webkit-details-marker]:hidden">
+        <summary class="flex cursor-pointer list-none items-center gap-4 rounded-[18px] p-6 transition-colors duration-200 hover:bg-brand-soft sm:p-8 lg:px-10 [&::-webkit-details-marker]:hidden">
           <span class="min-w-0 flex-1">
-            <span class="block text-[1.25rem] leading-tight font-medium">Build your own plan</span>
+            <span class="font-display block text-[1.35rem] leading-tight font-medium">Build your own plan</span>
             <span class="mt-2 block text-[0.9375rem] leading-relaxed text-ink/85">
               Tick only the channels and features you need, from <span class={showInline.bdt}>{money('bdt', custom.base.bdt)}</span><span class={showInline.usd} data-usd={custom.base.usd}>{money('usd', custom.base.usd)}</span> a month.
             </span>
@@ -309,7 +309,7 @@ const faqSchema = {
         >
           <div class="lg:col-span-4 lg:pr-6">
             <div class="flex items-center justify-between gap-3">
-              <h2 class="text-[1.25rem] leading-tight font-medium">Custom</h2>
+              <h2 class="font-display text-[1.35rem] leading-tight font-medium">Custom</h2>
               <span class="rounded-full border border-brand-line bg-brand-soft px-2.5 py-1 text-label font-medium text-ink">Build your own</span>
             </div>
             <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink/85">Tick only the channels and features you need, and see your price.</p>
@@ -616,7 +616,7 @@ const faqSchema = {
       <h2 id="pricing-faq" class="h2 max-w-[46rem]">Questions about pricing</h2>
       <div class="mt-12"><FAQ items={pricingFaqs} /></div>
       <p class="mt-8 max-w-[62ch] text-ink/85">
-        Something not covered? Email <a href={`mailto:${site.email.contact}`}>{site.email.contact}</a> and we will answer, in writing, before you pay.
+        Something not covered? Email <a href={`mailto:${site.email.contact}`} class="v5-inline-link">{site.email.contact}</a> and we will answer, in writing, before you pay.
       </p>
     </div>
   </section>

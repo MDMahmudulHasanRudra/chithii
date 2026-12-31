@@ -1,555 +1,65 @@
 ---
+// v5 homepage: the light, editorial "live inbox" design. The shared layout keeps the live Chithii
+// webchat widget, GTM, skip link and JSON-LD; this page supplies its own header, letter journey
+// and footer. Interactivity lives in public/js/home.js and public/js/launch.js (strict CSP: no
+// inline scripts or style attributes).
 import Base from '../layouts/Base.astro';
-import InboxMock from '../components/InboxMock.astro';
-import BrandMark from '../components/home/BrandMark.astro';
-import ChatStory from '../components/home/ChatStory.astro';
-import Icon from '../components/Icon.astro';
-import FAQ from '../components/FAQ.astro';
-import CTA from '../components/CTA.astro';
-import LaunchBanner from '../components/LaunchBanner.astro';
 import LaunchPopup from '../components/LaunchPopup.astro';
-import { site } from '../config/site';
+import V5Header from '../components/v5/V5Header.astro';
+import V5Hero from '../components/v5/V5Hero.astro';
+import V5Inbox from '../components/v5/V5Inbox.astro';
+import V5Ai from '../components/v5/V5Ai.astro';
+import V5Routing from '../components/v5/V5Routing.astro';
+import V5Reports from '../components/v5/V5Reports.astro';
+import V5Pricing from '../components/v5/V5Pricing.astro';
+import V5Solutions from '../components/v5/V5Solutions.astro';
+import V5Faq from '../components/v5/V5Faq.astro';
+import V5Cta from '../components/v5/V5Cta.astro';
+import V5Footer from '../components/v5/V5Footer.astro';
+import V5StopRail from '../components/v5/V5StopRail.astro';
+import V5JourneyLayer from '../components/v5/V5JourneyLayer.astro';
+import V5GuideDialog from '../components/v5/V5GuideDialog.astro';
 import { softwareSchema } from '../config/schema';
-import { totalReports } from '../data/features';
-import { integrationGroups } from '../data/integrations';
-import { isFree, money, plans, trialDays } from '../data/pricing';
-import { solutions } from '../data/solutions';
-import '../styles/pages/home.css';
+import { faqSchema } from '../data/homeFaq';
 
-const starter = plans.find((p) => p.price && !isFree(p))!;
-const fromPrice = `${money('bdt', starter.price!.bdt.monthly)} (${money('usd', starter.price!.usd.monthly)})`;
-const group = (id: string) => integrationGroups.find((g) => g.id === id)!.items;
-const channels = group('channels');
-const aiProviders = group('ai');
-const commerce = group('commerce');
-
-// Short status beside each channel (CLAUDE.md: WhatsApp only via the official Cloud API; Messenger and Instagram are Meta-approved and live).
-const channelNote: Record<string, string> = {
-  whatsapp: 'Official Cloud API',
-  messenger: 'Meta approved',
-  instagram: 'Meta approved',
-  telegram: 'Your bot',
-  'website-chat': 'Your website',
-};
-
-type Tone = 'ok' | 'warn' | 'alert';
-const slaTone: Record<Tone, string> = {
-  ok: 'bg-ok-soft text-ok-ink',
-  warn: 'bg-warn-soft text-warn-ink',
-  alert: 'bg-alert-soft text-alert',
-};
-const queue: { name: string; logo?: string; who: string; due: string; sla: string; tone: Tone }[] = [
-  { name: 'Sadia Islam', logo: 'whatsapp', who: 'Arif Hasan', due: '10:31', sla: '12:10 left', tone: 'ok' },
-  { name: 'Tanvir Ahmed', logo: 'messenger', who: 'Nadia Rahman', due: '10:22', sla: '03:24 left', tone: 'warn' },
-  { name: 'Website visitor', who: 'Tania Akter', due: '10:14', sla: 'Overdue 04:51', tone: 'alert' },
-  { name: 'Imran Kabir', logo: 'instagram', who: 'Admins', due: '09:58', sla: 'Escalated', tone: 'alert' },
-  { name: 'Rafiq Hossain', logo: 'telegram', who: 'Rakib', due: '09:47', sla: 'Answered, 6 min', tone: 'ok' },
+const stops = [
+  { id: 'top', label: '01 · Hero' },
+  { id: 'inbox', label: '02 · Live inbox' },
+  { id: 'ai', label: '03 · Bangla AI' },
+  { id: 'routing', label: '04 · Routing & SLAs' },
+  { id: 'reports', label: '05 · Reports' },
+  { id: 'pricing', label: '06 · Pricing' },
+  { id: 'solutions', label: '07 · Solutions' },
+  { id: 'faq', label: '08 · FAQ' },
 ];
-
-const slaBars = [
-  { n: 'Rakib', v: 96, w: 'w-[96%]' },
-  { n: 'Nadia Rahman', v: 91, w: 'w-[91%]' },
-  { n: 'Arif Hasan', v: 84, w: 'w-[84%]' },
-  { n: 'Tania Akter', v: 72, w: 'w-[72%]' },
-];
-const heat = ['bg-brand/10', 'bg-brand/20', 'bg-brand/35', 'bg-brand/55', 'bg-brand/75', 'bg-brand'];
-const days = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-const hours = Array.from({ length: 12 }, (_, i) => i);
-const heatAt = (d: number, h: number) => {
-  const peak = h >= 2 && h <= 4 ? 2 : h >= 8 && h <= 10 ? 3 : 0;
-  return Math.min(5, ((d * 3 + h * 7) % 3) + peak + (d === 6 ? 0 : 1));
-};
-
-const faqs = [
-  { q: 'Which channels does Chithii work with?', a: 'WhatsApp (through the official WhatsApp Business Platform), Facebook Messenger, Instagram Direct Messages, Telegram and a chat box for your own website. All of them arrive in one shared inbox.' },
-  { q: 'Does the AI reply without anyone checking?', a: 'Only if you set it up that way. AI can draft replies for your team to approve, or answer on its own when it is confident enough. Below your confidence threshold it hands the conversation to a person and explains why. Rate limits, cooldowns and a kill switch apply to every automatic reply.' },
-  { q: 'Which AI model does Chithii use?', a: 'The one you choose. Each workspace connects its own provider and model: Anthropic Claude, OpenAI, Google Gemini, OpenRouter, or a self-hosted model through Ollama. Your keys are stored encrypted. <a href="/ai-transparency">Read our AI transparency page</a>.' },
-  { q: 'Does it understand Bangla and Banglish?', a: 'Yes. Chithii is built in Dhaka and understands Bangla, English and romanised Bangla (Banglish) such as “bill kivabe generate korbo?” or “call koren”, and can reply in the customer’s language.' },
-  { q: 'What kind of Instagram account do I need?', a: 'An Instagram professional account (business or creator) linked to a Facebook Page you manage. Personal accounts cannot be connected.' },
-  { q: 'Can I take payments and book deliveries from a chat?', a: 'Yes. Send a bKash or SSLCOMMERZ payment link into your own merchant account, create the order, and book Steadfast, Pathao or RedX delivery, all from the conversation. Shopify and WooCommerce stores stay in sync.' },
-  { q: 'How do I start, and where do I sign in?', a: `Create a free account at <a href="${site.signupUrl}">signup.chithii.com</a> with Google or your email: your workspace opens on its own address (for example yourshop.chithii.com), which we also email you. To come back, use <a href="${site.appUrl}">Sign in</a>. It works on desktop and mobile, and can be added to your phone’s home screen.` },
-  { q: 'How much does Chithii cost?', a: `There is a free plan for one person. Paid plans start at ${money('bdt', starter.price!.bdt.monthly)} (${money('usd', starter.price!.usd.monthly)}) a month, with AI included and no charge per AI reply, and each can be tried free for ${trialDays} days. <a href="/pricing">See all plans and prices</a>.` },
-];
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
-  })),
-};
-
-// Shared class strings. A feature card is a window onto threads-of-light artwork (scripts/threads-art.mjs): add
-// art-ai, art-commerce or art-reports. In a row, one picture runs on across all the cards (.art-row, home.css).
-const featureCard = 'feature art flex flex-col overflow-hidden rounded-[20px] px-6 pt-7 text-night-text sm:px-8 sm:pt-9';
-const cardTitle = 'text-[1.375rem] leading-snug font-medium text-night-text';
-const cardBody = 'mt-2 text-night-text/85 lg:min-h-[3.25rem]';
-const panel = 'mt-10 h-[290px] overflow-hidden text-ink';
-const fragBase = 'rounded-[12px] border border-line bg-card text-[13px] leading-[1.5] shadow-[var(--shadow-float)]';
-const frag = `max-w-[400px] ${fragBase}`;
-const panelTall = panel.replace('h-[290px]', 'h-[320px]');
 ---
 
-<Base jsonLd={[softwareSchema, faqSchema]}>
-  <!-- Grand launch: countdown banner, then the popup (public/js/launch.js) -->
-  <LaunchBanner />
+<Base standalone jsonLd={[faqSchema, softwareSchema]}>
+  <V5Header />
 
-  <!-- Hero: conversations as threads of light. Each channel's thread runs into the one inbox (public/js/threads.js
-       draws them on the canvas; without it the night ground, the words and the product stand on their own). -->
-  <section class="hero" data-threads data-night>
-    <canvas class="hero-threads" data-threads-canvas aria-hidden="true"></canvas>
-    <div class="container-site relative">
-      <div class="mx-auto flex max-w-[60rem] flex-col items-center pt-12 text-center sm:pt-16" data-threads-quiet>
-        <p class="eyebrow text-night-muted"><span lang="bn">চিঠি</span> · Built in Dhaka</p>
-        <h1 class="h1 mt-4 text-night-text">Shared inbox with AI replies in Bangla, Banglish and English</h1>
-        <p class="lead mt-6 text-night-text/85">
-          Answer WhatsApp, Messenger, Instagram, Telegram and website chat together. Take bKash payments and book Steadfast, Pathao or RedX in the same chat.
-        </p>
-        <div class="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <a href={site.signupUrl} class="btn btn-light btn-lg">
-            Start free
-            <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          </a>
-          <a href="/contact#demo" class="btn btn-ghost-dark btn-lg">Book a demo</a>
-        </div>
-        <ul class="mt-6 flex flex-col gap-x-8 gap-y-2 text-left text-[0.9375rem] text-night-text sm:flex-row sm:flex-wrap sm:justify-center">
-          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-glow" />Free plan, no card needed</li>
-          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-glow" />Paid plans from {fromPrice} a month</li>
-          <li class="flex items-center gap-2"><Icon name="tick" size={16} class="shrink-0 text-glow" />{trialDays}-day free trial</li>
-        </ul>
-      </div>
+  <!-- Quiet journey progress rail (wide desktop) -->
+  <V5StopRail stops={stops} />
 
-      <!-- Where the threads start: beside the words on wide screens, in a row above the inbox on smaller ones -->
-      <ul class="hero-nodes" aria-hidden="true">
-        {channels.map((c) => <li data-threads-node={c.id}><BrandMark logo={c.logo} class="size-12 rounded-[14px] xl:size-14 xl:rounded-[16px]" glyph="size-[56%]" iconSize={26} /></li>)}
-      </ul>
+  <main id="main" class="v5-main" data-journey-main>
+    <!-- Scroll-linked floating letter (চিঠি) zigzag path overlay -->
+    <V5JourneyLayer />
 
-      <div class="hero-window" data-threads-window>
-        <InboxMock />
-      </div>
+    <V5Hero />
+    <V5Inbox />
+    <V5Ai />
+    <V5Routing />
+    <V5Reports />
+    <V5Pricing />
+    <V5Solutions />
+    <V5Faq />
+    <V5Cta />
+  </main>
 
-      <button type="button" class="hero-pause" data-threads-pause hidden aria-label="Pause the moving background">
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path class="is-pause" d="M4 3h3v10H4zM9 3h3v10H9z"></path><path class="is-play" d="M5 3l8 5-8 5z"></path></svg>
-      </button>
-    </div>
-  </section>
-
-  <!-- Channels: one compact row, so the second screen already shows everything that connects -->
-  <section class="section section-sand">
-    <div class="container-site">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-[46rem]">
-          <h2 class="h2">Five channels, one inbox</h2>
-          <p class="lead mt-5">Customers write where they already are. Every message lands in the same list, with its whole history.</p>
-        </div>
-        <a href="/integrations" class="link-arrow shrink-0">See all integrations <Icon name="arrow" size={16} /></a>
-      </div>
-      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5" aria-label="Messaging channels">
-        {
-          channels.map((c, i) => (
-            <li class:list={[i < 3 ? 'lg:col-span-2' : 'lg:col-span-3', 'xl:col-span-1', i === channels.length - 1 && 'sm:max-lg:col-span-2']}>
-              <a href={c.href ?? `/integrations#${c.id}`} class="card card-link flex h-full flex-col p-6">
-                <BrandMark logo={c.logo} class="size-11 rounded-[12px]" glyph="size-6" iconSize={22} />
-                <span class="mt-5 text-[1.125rem] leading-snug font-medium">{c.name}</span>
-                <span class="mt-1 text-label text-muted">{channelNote[c.id ?? '']}</span>
-                <span class="mt-3 text-[0.9375rem] leading-[1.55] text-ink/85">{c.body}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- Scroll story: one chat from first message to delivery (public/js/chat-story.js) -->
-  <ChatStory />
-
-  <!-- AI -->
-  <section class="section bg-page">
-    <div class="container-site">
-      <div class="max-w-[46rem]">
-        <h2 class="h2">AI that answers from your knowledge <span class="muted-run">and hands over when it is not sure</span></h2>
-        <p class="lead mt-5">It replies in Bangla, English or Banglish from the answers and policies you add. Every reply carries a confidence score.</p>
-      </div>
-
-      <div class="art-row mt-14 grid gap-6 lg:grid-cols-12">
-        <article class:list={[featureCard, 'art-ai lg:col-span-6 xl:col-span-4']}>
-          <h3 class={cardTitle}>Answers in the customer’s language</h3>
-          <p class={cardBody}>From your knowledge base, in your team’s tone.</p>
-          <div class={panel} aria-hidden="true">
-            <div class:list={[frag, 'space-y-3 p-4']}>
-              <div class="flex items-center gap-2 text-[12px] text-muted"><BrandMark logo="messenger" class="size-4 rounded-[5px]" /> Tanvir Ahmed · Messenger</div>
-              <p class="w-fit rounded-[12px] rounded-tl-[4px] border border-line px-3 py-2">Chattogram e delivery charge koto?</p>
-              <div class="ml-auto w-fit max-w-[92%] rounded-[12px] rounded-tr-[4px] border border-brand-line bg-brand-soft px-3 py-2">
-                <p class="flex items-center gap-1.5 text-[12px] font-medium"><Icon name="sparkles" size={12} /> AI reply <span class="font-mono text-muted">94%</span></p>
-                <p class="mt-1 font-bangla">চট্টগ্রামে ডেলিভারি চার্জ ৳১২০, ২–৩ দিনে পৌঁছে যাবে।</p>
-              </div>
-              <div class="flex flex-wrap gap-1.5 text-[12px]">
-                <span class="rounded bg-sunken/70 px-1.5 py-px">Source: Delivery policy</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class:list={[featureCard, 'art-ai lg:col-span-6 xl:col-span-4']}>
-          <h3 class={cardTitle}>Hands over with the reason</h3>
-          <p class={cardBody}>Below your threshold, a person takes over and sees why.</p>
-          <div class={panel} aria-hidden="true">
-            <div class={frag}>
-              <div class="flex items-center gap-2 border-b border-line px-4 py-3">
-                <span class="flex size-7 items-center justify-center rounded-md bg-warn-soft text-warn-ink"><Icon name="bell" size={15} /></span>
-                <span class="font-medium">AI assistance required</span>
-                <span class="ml-auto font-mono text-[12px] text-muted">10:04</span>
-              </div>
-              <dl class="grid grid-cols-[6.5rem_1fr] gap-y-2.5 px-4 py-3.5">
-                <dt class="text-muted">Customer</dt>
-                <dd class="flex min-w-0 items-center gap-1.5"><BrandMark logo="whatsapp" class="size-4 rounded-[5px]" /><span class="truncate">Nusrat Jahan</span></dd>
-                <dt class="text-muted">Confidence</dt>
-                <dd><span class="rounded bg-warn-soft px-1.5 py-px font-mono font-medium text-warn-ink">58%</span> <span class="text-muted">of 75% needed</span></dd>
-                <dt class="text-muted">Reason</dt>
-                <dd>Discounts need a person to approve</dd>
-                <dt class="text-muted">Assigned</dt>
-                <dd>Rakib · Sales team</dd>
-              </dl>
-            </div>
-          </div>
-        </article>
-
-        <article class:list={[featureCard, 'art-ai lg:col-span-12 xl:col-span-4']}>
-          <h3 class={cardTitle}>Uses the AI you choose</h3>
-          <p class={cardBody}>Each workspace picks its provider and model, with its own encrypted key.</p>
-          <div class={panel} aria-hidden="true">
-            <div class={frag}>
-              <p class="border-b border-line px-4 py-3 font-medium">AI provider</p>
-              <ul class="px-2 py-1.5">
-                {
-                  aiProviders.map((p, i) => (
-                    <li class:list={['flex items-center gap-2.5 rounded-[8px] px-2 py-1.5', i === 0 && 'bg-brand-soft']}>
-                      <BrandMark logo={p.logo} class="size-6 rounded-[6px]" />
-                      <span class="truncate">{p.name}</span>
-                      <span class:list={['ml-auto flex size-4 shrink-0 items-center justify-center rounded-full border', i === 0 ? 'border-brand' : 'border-line-strong']}>
-                        {i === 0 && <span class="size-2 rounded-full bg-brand" />}
-                      </span>
-                    </li>
-                  ))
-                }
-              </ul>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <a href="/features#ai" class="link-arrow mt-10">See AI and automation <Icon name="arrow" size={16} /></a>
-    </div>
-  </section>
-
-  <!-- Team and SLAs -->
-  <section class="section section-sand">
-    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-6">
-      <div class="lg:col-span-5 lg:pr-8">
-        <h2 class="h2">Routing and SLAs for the whole team</h2>
-        <p class="lead mt-5">Each new conversation goes to one person. Every wait has a due time, and overdue ones reach a manager before the customer chases.</p>
-        <ul class="mt-8 space-y-4">
-          <li class="flex gap-4"><span class="chip-icon"><Icon name="route" /></span><span class="pt-2">Round robin or least busy, respecting the roster and leave</span></li>
-          <li class="flex gap-4"><span class="chip-icon"><Icon name="timer" /></span><span class="pt-2">Overdue waits alert managers, then escalate to admins</span></li>
-          <li class="flex gap-4"><span class="chip-icon"><Icon name="calendar" /></span><span class="pt-2">Shifts, roster and leave in the same place</span></li>
-        </ul>
-        <a href="/features#team" class="link-arrow mt-8">See team features <Icon name="arrow" size={16} /></a>
-      </div>
-
-      <div class="art art-reports rounded-[20px] p-4 sm:p-10 lg:col-span-7" aria-hidden="true">
-        <div class={fragBase}>
-          <div class="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-5">
-            <Icon name="timer" size={16} />
-            <span class="text-[14px] font-medium">Support assignment</span>
-            <span class="ml-auto flex gap-1.5 text-[12px] font-medium">
-              <span class="rounded-md bg-brand px-2 py-0.5 text-night-text">Today</span>
-              <span class="hidden rounded-md border border-line px-2 py-0.5 sm:inline">15 min SLA</span>
-            </span>
-          </div>
-          <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 border-b border-line px-4 py-2 text-[12px] text-muted sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_3.5rem_auto] sm:px-5">
-            <span>Customer</span><span class="hidden sm:block">Assignee</span><span class="hidden sm:block">Due</span><span class="text-right">SLA</span>
-          </div>
-          <ul>
-            {
-              queue.map((r) => (
-                <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b border-line px-4 py-3 last:border-b-0 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_3.5rem_auto] sm:px-5">
-                  <span class="flex min-w-0 items-center gap-2.5">
-                    <BrandMark logo={r.logo} class="size-5 rounded-[6px]" iconSize={12} />
-                    <span class="min-w-0">
-                      <span class="block truncate font-medium">{r.name}</span>
-                      <span class="block truncate text-[12px] text-muted sm:hidden">{r.who}</span>
-                    </span>
-                  </span>
-                  <span class="hidden truncate sm:block">{r.who}</span>
-                  <span class="hidden font-mono text-[12px] text-muted sm:block">{r.due}</span>
-                  <span class:list={['justify-self-end rounded px-1.5 py-px font-mono text-[12px] font-medium whitespace-nowrap', slaTone[r.tone]]}>{r.sla}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Commerce -->
-  <section class="section bg-page">
-    <div class="container-site">
-      <div class="max-w-[46rem]">
-        <h2 class="h2">Orders, payments and delivery in the chat</h2>
-        <p class="lead mt-5">Create the order, take payment into your own merchant account and book the courier without leaving the conversation.</p>
-      </div>
-
-      <div class="art-row mt-14 grid gap-6 lg:grid-cols-12">
-        <article class:list={[featureCard, 'art-commerce lg:col-span-6 xl:col-span-4']}>
-          <h3 class={cardTitle}>Creates the order</h3>
-          <p class={cardBody}>Products, variants and stock from your catalogue, Shopify or WooCommerce.</p>
-          <div class={panel} aria-hidden="true">
-            <div class:list={[frag, 'p-4']}>
-              <div class="flex items-baseline justify-between">
-                <span class="font-medium">Order <span class="font-mono">#1042</span></span>
-                <span class="rounded bg-ok-soft px-1.5 py-px text-[12px] font-medium text-ok-ink">Confirmed</span>
-              </div>
-              <div class="mt-3 flex items-center gap-3 rounded-[8px] bg-sunken/50 p-2.5">
-                <span class="flex size-9 items-center justify-center rounded-md bg-brand-soft"><Icon name="bag" size={16} /></span>
-                <span class="min-w-0 flex-1">
-                  <span class="block truncate font-medium">Blue kurti, M</span>
-                  <span class="block font-mono text-[12px] text-muted">KRT-BLU-M · 14 in stock</span>
-                </span>
-                <span class="font-mono">× 3</span>
-              </div>
-              <dl class="mt-3 space-y-1.5">
-                <div class="flex justify-between"><dt>Subtotal</dt><dd class="font-mono">৳4,350</dd></div>
-                <div class="flex justify-between"><dt>Discount 10%</dt><dd class="font-mono">−৳435</dd></div>
-                <div class="flex justify-between"><dt>Delivery</dt><dd class="font-mono">৳60</dd></div>
-                <div class="flex justify-between border-t border-line pt-1.5 font-medium"><dt>Total</dt><dd class="font-mono">৳3,975</dd></div>
-              </dl>
-            </div>
-          </div>
-        </article>
-
-        <article class:list={[featureCard, 'art-commerce lg:col-span-6 xl:col-span-4']}>
-          <h3 class={cardTitle}>Takes payment in the chat</h3>
-          <p class={cardBody}>A bKash or SSLCOMMERZ link that pays into your own account.</p>
-          <div class={panel} aria-hidden="true">
-            <div class="max-w-[400px] space-y-2.5 text-[13px] leading-[1.5]">
-              <div class="ml-auto w-fit max-w-[88%] rounded-[12px] rounded-tr-[4px] bg-brand px-3 py-2 text-night-text">৳500 advance bKash e din, baki ta cash on delivery.</div>
-              <div class:list={[frag, 'ml-auto max-w-[88%] p-3']}>
-                <div class="flex items-center gap-2.5">
-                  <BrandMark logo="bkash" class="size-8 rounded-[8px]" glyph="size-5" />
-                  <span class="min-w-0">
-                    <span class="block font-medium">bKash payment</span>
-                    <span class="block text-[12px] text-muted">Order <span class="font-mono">#1042</span></span>
-                  </span>
-                  <span class="ml-auto font-mono font-medium">৳500</span>
-                </div>
-                <div class="mt-2.5 flex items-center gap-2 rounded-[8px] bg-ok-soft px-2.5 py-1.5 text-[12px] font-medium text-ok-ink">
-                  <span class="size-1.5 rounded-full bg-ok"></span> Paid <span class="font-mono">10:07</span> · invoice settled
-                </div>
-              </div>
-              <p class="w-fit rounded-[12px] rounded-tl-[4px] border border-line bg-card px-3 py-2">Pay korlam, thank you</p>
-            </div>
-          </div>
-        </article>
-
-        <article class:list={[featureCard, 'art-commerce lg:col-span-12 xl:col-span-4']}>
-          <h3 class={cardTitle}>Books the courier</h3>
-          <p class={cardBody}>Steadfast, Pathao or RedX, booked and tracked from the order.</p>
-          <div class={panel} aria-hidden="true">
-            <div class={frag}>
-              <p class="border-b border-line px-4 py-3 font-medium">Book delivery · <span class="font-mono">#1042</span></p>
-              <ul class="px-2 py-1.5">
-                {
-                  [
-                    { logo: 'steadfast', n: 'Steadfast', on: true },
-                    { logo: 'pathao', n: 'Pathao Courier' },
-                    { logo: 'redx', n: 'RedX' },
-                  ].map((c) => (
-                    <li class:list={['flex items-center gap-2.5 rounded-[8px] px-2 py-2', c.on && 'bg-brand-soft']}>
-                      <BrandMark logo={c.logo} class="size-7 rounded-[7px]" />
-                      <span>{c.n}</span>
-                      <span class:list={['ml-auto flex size-4 items-center justify-center rounded-full border', c.on ? 'border-brand' : 'border-line-strong']}>
-                        {c.on && <span class="size-2 rounded-full bg-brand" />}
-                      </span>
-                    </li>
-                  ))
-                }
-              </ul>
-              <div class="mx-4 mb-4 flex items-center gap-2 rounded-[8px] bg-ok-soft px-2.5 py-1.5 text-[12px] font-medium text-ok-ink">
-                <Icon name="truck" size={14} /> Pickup booked · tracking added
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="mt-12 flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10">
-        <p class="shrink-0 text-label font-medium text-muted">Works with</p>
-        <ul class="flex flex-wrap gap-x-7 gap-y-4" aria-label="Commerce, payment and delivery integrations">
-          {
-            commerce.map((c) => (
-              <li class="flex items-center gap-2.5">
-                <BrandMark logo={c.logo} class="size-7 rounded-[7px]" />
-                <span class="font-medium">{c.name}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Reports -->
-  <section class="section section-sand">
-    <div class="container-site">
-      <div class="max-w-[46rem]">
-        <h2 class="h2">{totalReports} ready-made reports</h2>
-        <p class="lead mt-5">From a one-page executive view down to every customer wait. Pick a date range and export to CSV or Excel.</p>
-      </div>
-
-      <div class="art-row mt-14 grid gap-6 lg:grid-cols-12">
-        <article class:list={[featureCard, 'art-reports lg:col-span-6']}>
-          <h3 class={cardTitle}>Human Response SLA</h3>
-          <p class={cardBody}>How fast a person, not a bot, answers, and how often within target.</p>
-          <div class={panelTall} aria-hidden="true">
-            <div class:list={[fragBase, 'max-w-[460px] p-5']}>
-              <div class="flex items-baseline justify-between">
-                <span class="font-medium">Within target · this week</span>
-                <span class="font-mono text-[12px] text-muted">15 min</span>
-              </div>
-              <div class="mt-4 space-y-3.5">
-                {
-                  slaBars.map((r, i) => (
-                    <div>
-                      <div class="flex justify-between">
-                        <span>{r.n}</span>
-                        <span class="font-mono font-medium">{r.v}%</span>
-                      </div>
-                      <div class="mt-1.5 h-2 rounded-full bg-sunken/70">
-                        <div class:list={['h-2 rounded-full', i === 0 ? 'bg-brand' : 'bg-brand/45', r.w]} />
-                      </div>
-                    </div>
-                  ))
-                }
-              </div>
-              <p class="mt-4 text-[12px] text-muted">AI and rule replies are shown but never counted.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class:list={[featureCard, 'art-reports lg:col-span-6']}>
-          <h3 class={cardTitle}>Support Activity Heatmap</h3>
-          <p class={cardBody}>When customers write to you, hour by hour across the week.</p>
-          <div class={panelTall} aria-hidden="true">
-            <div class:list={[fragBase, 'max-w-[460px] p-5']}>
-              <div class="flex items-baseline justify-between">
-                <span class="font-medium">Messages received</span>
-                <span class="font-mono text-[12px] text-muted">9am–9pm</span>
-              </div>
-              <div class="mt-4 grid grid-cols-[2.25rem_repeat(12,minmax(0,1.25rem))] gap-1 text-[12px] text-muted">
-                {
-                  days.map((d, di) => (
-                    <>
-                      <span class="self-center">{d}</span>
-                      {hours.map((h) => <span class:list={['aspect-square rounded-[3px]', heat[heatAt(di, h)]]} />)}
-                    </>
-                  ))
-                }
-              </div>
-              <div class="mt-2 grid grid-cols-[2.25rem_repeat(12,minmax(0,1.25rem))] gap-1 font-mono text-[12px] text-muted">
-                <span></span><span class="col-span-3">9</span><span class="col-span-3">12</span><span class="col-span-3">15</span><span class="col-span-3">18</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <a href="/features#reports" class="link-arrow mt-10">See all {totalReports} reports <Icon name="arrow" size={16} /></a>
-    </div>
-  </section>
-
-  <!-- Pricing: buyers look for the price first, so the plans are here as well as on /pricing. Numbers from pricing.json. -->
-  <section class="section bg-page">
-    <div class="container-site">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-[46rem]">
-          <h2 class="h2">Plans and prices</h2>
-          <p class="lead mt-5">AI is included in every paid plan, with no charge per AI reply. Try any of them free for {trialDays} days.</p>
-        </div>
-        <a href="/pricing" class="link-arrow shrink-0">Compare all plans <Icon name="arrow" size={16} /></a>
-      </div>
-      <ul class="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {
-          plans.map((p) => (
-            <li>
-              <a href="/pricing" class:list={['card card-link flex h-full flex-col p-6 sm:p-8 xl:p-7', p.popular && 'card-night']}>
-                <span class="flex min-h-8 items-center justify-between gap-3">
-                  <span class="text-[1.25rem] leading-snug font-medium">{p.name}</span>
-                  {p.popular && <span class="rounded-full bg-glow px-2.5 py-1 text-label font-medium text-night">Recommended</span>}
-                </span>
-                <span class="mt-5 text-[2.25rem] leading-none font-medium tracking-[-0.035em] tabular-nums">{p.price ? money('bdt', p.price.bdt.monthly) : 'Custom'}</span>
-                <span class="mt-2 plan-quiet text-label text-muted">{!p.price ? 'By agreement' : isFree(p) ? 'Free, no time limit' : `${money('usd', p.price.usd.monthly)} a month, billed monthly`}</span>
-                <span class="mt-5 flex-1 text-[0.9375rem] leading-[1.55] opacity-85">{p.tagline}</span>
-                <span class="mt-6 flex flex-col gap-2 border-t border-line pt-5 text-[0.9375rem]">
-                  {[p.limits.seats, p.limits.projects, p.limits.whatsapp].map((l) => (
-                    <span class="flex items-center gap-2"><Icon name={l.startsWith('No ') ? 'minus' : 'tick'} size={16} class={l.startsWith('No ') ? 'plan-quiet shrink-0 text-muted' : 'plan-tick shrink-0 text-brand'} />{l}</span>
-                  ))}
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- Solutions -->
-  <section class="section section-sand">
-    <div class="container-site">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-[46rem]">
-          <h2 class="h2">Solutions for common jobs</h2>
-          <p class="lead mt-5">Five starting points, each with the problems it solves and how Chithii handles them.</p>
-        </div>
-        <a href="/solutions" class="link-arrow shrink-0">See all solutions <Icon name="arrow" size={16} /></a>
-      </div>
-      <ul class="mt-14 grid gap-6 lg:grid-cols-12">
-        {
-          solutions.map((s, i) => (
-            <li class:list={[i < 2 ? 'lg:col-span-6' : 'lg:col-span-4']}>
-              <a href={`/solutions/${s.slug}`} class="card card-link flex h-full flex-col p-6 sm:p-8">
-                <span class="chip-icon"><Icon name={s.icon} /></span>
-                <span class="mt-6 text-[1.25rem] leading-snug font-medium">{s.name}</span>
-                <span class="mt-2 flex-1 text-ink/85">{s.problems[0]}</span>
-                <Icon name="arrow" size={18} class="arrow-move mt-6" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section bg-page">
-    <div class="container-site">
-      <div class="max-w-[46rem]">
-        <h2 class="h2">Questions and answers</h2>
-        <p class="lead mt-5">Anything else? Email <a href={`mailto:${site.email.contact}`}>{site.email.contact}</a>.</p>
-      </div>
-      <div class="mt-12">
-        <FAQ items={faqs} />
-      </div>
-    </div>
-  </section>
-
-  <CTA />
-
+  <V5Footer />
+  <V5GuideDialog />
   <LaunchPopup />
+
+  <!-- Existing launch countdown/popup logic and the homepage interactions (external files: CSP). -->
   <script is:inline src="/js/launch.js" defer></script>
-  <script is:inline src="/js/threads.js" defer></script>
-  <script is:inline src="/js/chat-story.js" defer></script>
+  <script is:inline src="/js/home.js" defer></script>
 </Base>
